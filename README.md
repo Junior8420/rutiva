@@ -54,7 +54,7 @@ Si el proyecto crece y requiere procesos más complejos, el backend puede separa
 
 - Next.js 16 con App Router, React 19, TypeScript y Tailwind CSS.
 - Rutas base: `/` (inicio), `/destinos` y `/destinos/[slug]`, `/explorar`, `/mapa`, `/planificador`, `/exploradores`, `/album`, `/estampitas`, `/comunidad` y `/perfil`.
-- Estructura por capas: `app/`, `components/`, `lib/` y `types/`; `services/` y `hooks/` quedan para la próxima fase.
+- Estructura por capas: `app/`, `components/`, `lib/`, `types/` y `public/`; `services/` y `hooks/` están creados como marcadores para la próxima fase.
 - Tipos principales de dominio en `types/index.ts` (destinos, rutas, descubrimientos y roles).
 - Los módulos muestran una vista base; no consumen datos ni servicios externos todavía.
 
