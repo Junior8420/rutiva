@@ -4,7 +4,7 @@
 
 Página web de turismo y exploración de los destinos del Perú. Su propósito es ayudar a las personas a descubrir atractivos, playas, paisajes naturales, sitios culturales, restaurantes y hospedajes, y a organizar viajes de forma sencilla según sus intereses, presupuesto, tiempo disponible y medio de transporte.
 
-**Estado actual:** documentación de proyecto (presentación y arquitectura técnica). No hay código implementado todavía.
+**Estado actual:** scaffold de Next.js implementado (estructura base y navegación). Los datos, autenticación, mapas y despliegue están pendientes.
 
 ## Qué propone la plataforma
 
@@ -49,6 +49,37 @@ Página web de turismo y exploración de los destinos del Perú. Su propósito e
 | Despliegue | Servicio compatible con Next.js (por definir) |
 
 Si el proyecto crece y requiere procesos más complejos, el backend puede separarse en un servicio independiente.
+
+## Scaffold implementado
+
+- Next.js 16 con App Router, React 19, TypeScript y Tailwind CSS.
+- Rutas base: `/` (inicio), `/destinos` y `/destinos/[slug]`, `/explorar`, `/mapa`, `/planificador`, `/exploradores`, `/album`, `/estampitas`, `/comunidad` y `/perfil`.
+- Estructura por capas: `app/`, `components/`, `lib/` y `types/`; `services/` y `hooks/` quedan para la próxima fase.
+- Tipos principales de dominio en `types/index.ts` (destinos, rutas, descubrimientos y roles).
+- Los módulos muestran una vista base; no consumen datos ni servicios externos todavía.
+
+## Cómo ejecutar
+
+```bash
+npm install
+npm run dev
+```
+
+Build de producción:
+
+```bash
+npm run build
+npm run start
+```
+
+Typecheck y lint:
+
+```bash
+npm run typecheck
+npm run lint
+```
+
+El scaffold no requiere variables de entorno. `.env.example` documenta las variables de Supabase para la siguiente fase.
 
 ## Modelo de datos (tablas propuestas)
 
@@ -115,5 +146,6 @@ Los endpoints son propuesta inicial y se definirán formalmente durante la imple
 
 ## Próximos pasos
 
-- Confirmar el stack final, el proveedor de mapas y el servicio de despliegue.
-- Crear el scaffold de Next.js y el esquema inicial en Supabase.
+- Conectar Supabase (base de datos, autenticación y almacenamiento) y definir el esquema inicial.
+- Elegir e integrar el proveedor de mapas y el servicio de despliegue.
+- Migrar los módulos de la vista base a datos reales y primeras pantallas de Piura.
