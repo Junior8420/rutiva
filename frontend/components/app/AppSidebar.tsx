@@ -34,6 +34,7 @@ export function AppSidebar() {
 
       <NavSection label="Descubrir">
         <NavLink href="/album" label="Mi Álbum" icon="album" />
+        <NavLink href="/favoritos" label="Favoritos" icon="heart" />
         <NavLink href="/estampitas" label="Stickers" icon="sticker" />
         <NavLink href="/comunidad" label="Comunidad" icon="community" />
         <NavLink href="/empresas" label="Empresas" icon="store" />

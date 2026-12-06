@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { MobileMenu } from "./MobileMenu";
+import { FAVORITES } from "@/lib/rutivaData";
 
 export function Topbar() {
   return (
@@ -30,6 +31,16 @@ export function Topbar() {
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <Link
+          href="/favoritos"
+          aria-label={`Favoritos, ${FAVORITES.length} guardados`}
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface transition hover:bg-surface-container-low"
+        >
+          <Icon name="heart" className="h-5 w-5" />
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-[10px] font-semibold text-on-error">
+            {FAVORITES.length}
+          </span>
+        </Link>
         <button
           type="button"
           aria-label="Notificaciones, 2 sin leer"
