@@ -40,7 +40,6 @@ Página web de turismo y exploración de los destinos del Perú. Su propósito e
 │   ├── types/
 │   ├── package.json
 │   └── README.md
-├── .github/workflows/ci.yml
 ├── ARCHITECTURE.md
 ├── DOCUMENTACION_TECNICA.md
 ├── README.md
@@ -168,4 +167,4 @@ La ubicación del usuario es opcional y requiere permiso. Para proteger sitios p
 
 ## CI
 
-El workflow `.github/workflows/ci.yml` instala y verifica frontend y backend en cada push y pull request: typecheck, lint y build.
+El workflow `.github/workflows/ci.yml` está preparado localmente. GitHub no lo pudo recibir en el push porque el token actual no tiene el scope `workflow`; al agregarlo, ejecutará typecheck, lint y build de frontend y backend.
