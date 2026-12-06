@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "./Icon";
 import { MobileMenu } from "./MobileMenu";
 
@@ -19,6 +20,14 @@ export function Topbar() {
           />
         </button>
       </div>
+
+      <Link
+        href="/rutas"
+        className="hidden items-center gap-2 rounded-full border border-outline-variant bg-white px-3 text-sm font-medium text-on-surface shadow-sm transition hover:bg-surface-container-low sm:inline-flex"
+      >
+        <Icon name="route" className="h-4 w-4 shrink-0 text-tertiary" />
+        Rutas
+      </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">
         <button

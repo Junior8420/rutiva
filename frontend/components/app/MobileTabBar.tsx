@@ -12,7 +12,7 @@ const tabs: Array<{
   { href: "/", label: "Inicio", icon: "home" },
   { href: "/explorar", label: "Explorar", icon: "compass" },
   { href: "/mapa", label: "Mapa", icon: "map" },
-  { href: "/planificador", label: "Rutas", icon: "route" },
+  { href: "/rutas", label: "Rutas", icon: "route" },
   { href: "/perfil", label: "Perfil", icon: "user" },
 ];
 

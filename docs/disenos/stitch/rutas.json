@@ -1,0 +1,389 @@
+{
+  "id": 2,
+  "jsonrpc": "2.0",
+  "result": {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+        "visibility": [
+          "model"
+        ]
+      }
+    },
+    "content": [
+      {
+        "text": "{\"projectId\":\"17988550829546362783\",\"sessionId\":\"12149662163612153199\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/17988550829546362783/files/f330bc518a79473bac15bae58d55f412\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/17988550829546362783/files/f330bc518a79473bac15bae58d55f412:download\"},\"htmlCode\":{\"name\":\"projects/17988550829546362783/files/84f653d8d42048d9b826a6c478c5c9e8\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/17988550829546362783/files/84f653d8d42048d9b826a6c478c5c9e8:download\",\"mimeType\":\"text/html\"},\"id\":\"ecf11d6c326c48adaa4e5ea525bebf86\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"3040\",\"title\":\"Rutas sugeridas - Rutiva\",\"prompt\":\"Pantalla de alta fidelidad «Rutas sugeridas» para Rutiva, web de turismo y exploración en Piura, Perú. Tono cálido, editorial, aventurero, confiable y cercano.\\n\\nSHELL VISUAL Y LAYOUT:\\n- Sidebar oscuro verde profundo (#031D1A) fijo a la izquierda de 240 px con marca «Rutiva» y navegación: Inicio, Explorar, Mapa, Rutas (estado activo), Exploradores, Mi Álbum, Stickers, Comunidad, Empresas y Perfil.\\n- Topbar de 56 px con selector de ubicación «Piura», icono de notificaciones y avatar de perfil.\\n- Contenido principal sobre fondo crema (#FBF9F2), ancho máximo 1200 px, márgenes de 24 px.\\n- Tipografía: Playfair Display 700 para títulos; Poppins 400/500/600/700 para interfaz.\\n- Tarjetas blancas (#FFFFFF) con radio de 24 px, borde de 1 px (#C1C8C7) y sombras suaves. Iconos SVG lineales con trazo 1.75.\\n- Paleta: forest-deep #031D1A, forest-base #062726, primary-container #173534, amber-vivid #F28C18, amber-gold #F5A623, sky #2B9EE0, purple #7C3AED, emerald #1B7A5E, cream #FBF9F2, white #FFFFFF, ink #1B1C18, muted #414847, border #C1C8C7.\\n\\nHEADER DE PANTALLA:\\n- Eyebrow: «Planifica»\\n- Título grande en Playfair Display 700: «Rutas sugeridas»\\n- Descripción: «Recorre rutas curadas por tiempo, transporte y presupuesto.»\\n- Acciones a la derecha: botón primario «Guardar en planificador» y botón secundario «Crear ruta».\\n\\nBARRA DE FILTROS:\\n- Buscador con placeholder «Busca una ruta o un lugar» y botón de filtros para móvil.\\n- Chips/selectores organizados por:\\n  - Transporte: Todos (seleccionado), Motero, Auto, Caminante, Turismo, Público\\n  - Duración: 1–2 h, Medio día, Día completo\\n  - Presupuesto: Gratis, S/ 1–50, S/ 51–150, S/ 150+\\n  - Intereses: Naturaleza, Cultura, Gastronomía, Playas, Fotografía\\n\\nCONTENIDO PRINCIPAL EN DOS COLUMNAS (~70/30):\\n1. Columna izquierda (~70%): rejilla de 3 columnas con 6 tarjetas de ruta de ejemplo (datos mock de Piura, Perú):\\n   - Tarjeta 1: «Aventura Cultural en Catacaos» | Chip: Cultura | Meta: 4 paradas, 6 h, S/ 67 aprox., ★ 4.8 | Transporte: Motero\\n   - Tarjeta 2: «Catarata Escondida de Morropón» | Chip: Naturaleza | Meta: 3 paradas, 5 h, S/ 95 aprox., ★ 4.9 | Transporte: Auto\\n   - Tarjeta 3: «Ruta del Chabé» | Chip: Naturaleza | Meta: 3 paradas, 3 h, Gratis, ★ 4.7 | Transporte: Caminante\\n   - Tarjeta 4: «Playas de Verloren al atardecer» | Chip: Playas | Meta: 3 paradas, 4 h, S/ 45 aprox., ★ 4.8 | Transporte: Turismo\\n   - Tarjeta 5: «Cerámica y Café en Catacaos» | Chip: Gastronomía | Meta: 4 paradas, 4 h, S/ 55 aprox., ★ 4.8 | Transporte: Auto\\n   - Tarjeta 6: «Ruta del Motor por la costa» | Chip: Motero | Meta: 5 paradas, Día completo, S/ 180 aprox., ★ 4.9 | Transporte: Motero\\n   Cada tarjeta incluye: imagen superior auténtica de paisajes/cultura de Piura, chip de categoría, botón corazón para guardar, título, descripción de dos líneas, fila meta con iconos (paradas, duración, precio aproximado, rating) y botón/enlace «Ver ruta».\\n\\n2. Columna derecha (panel destacado de 320 px):\\n   - Foto superior de Catacaos, Piura.\\n   - Etiqueta «Ruta destacada».\\n   - Título: «Aventura Cultural en Catacaos» y descripción breve.\\n   - Línea de tiempo estilizada con 4 paradas y horarios (ej. 09:00 Plaza de Armas de Catacaos, 10:30 Taller de Filigrana, 12:30 Almuerzo típico en picantería, 14:30 Complejo Arqueológico Narihualá).\\n   - Resumen de costo: Transporte S/ 25, Guía S/ 30, Almuerzo S/ 12 — Total S/ 67 aprox.\\n   - Badges: «Estimado» y «Verificado».\\n   - Botón primario «Guardar en planificador» y enlace «Ver itinerario completo».\\n\\nRESPONSIVIDAD Y ACCESIBILIDAD:\\n- En móvil (390 px), sidebar y panel derecho se colapsan; filtros con scroll horizontal; tarjetas a una columna; bottom tab bar de 5 pestañas.\\n- Estados interactivos claros (hover, foco visible, seleccionado, deshabilitado) y áreas táctiles mínimas de 44 px.\",\"name\":\"projects/17988550829546362783/screens/ecf11d6c326c48adaa4e5ea525bebf86\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"PLAYFAIR_DISPLAY\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#062726\",\"headlineFont\":\"PLAYFAIR_DISPLAY\",\"namedColors\":{\"secondary\":\"#8e4e00\",\"background\":\"#fbf9f2\",\"error\":\"#ba1a1a\",\"surface_dim\":\"#dcdad3\",\"surface_variant\":\"#e4e2dc\",\"surface_container_highest\":\"#e4e2dc\",\"on_error_container\":\"#93000a\",\"tertiary_fixed\":\"#9cf4d1\",\"surface\":\"#fbf9f2\",\"on_error\":\"#ffffff\",\"on_surface\":\"#1b1c18\",\"on_tertiary_fixed_variant\":\"#00513c\",\"surface_container\":\"#f0eee7\",\"surface_container_low\":\"#f5f4ed\",\"secondary_fixed\":\"#ffdcc1\",\"on_primary_container\":\"#70908e\",\"on_secondary_container\":\"#653600\",\"on_surface_variant\":\"#414847\",\"error_container\":\"#ffdad6\",\"primary_fixed\":\"#c8e9e7\",\"tertiary_fixed_dim\":\"#81d7b6\",\"inverse_on_surface\":\"#f3f1ea\",\"on_primary\":\"#ffffff\",\"on_primary_fixed_variant\":\"#2e4c4b\",\"outline_variant\":\"#c1c8c7\",\"primary_container\":\"#062726\",\"tertiary_container\":\"#00281c\",\"on_tertiary\":\"#ffffff\",\"surface_bright\":\"#fbf9f2\",\"tertiary\":\"#000f09\",\"on_secondary_fixed\":\"#2e1500\",\"outline\":\"#717878\",\"secondary_container\":\"#fd9423\",\"surface_tint\":\"#466462\",\"inverse_surface\":\"#30312c\",\"on_background\":\"#1b1c18\",\"surface_container_high\":\"#eae8e1\",\"on_secondary\":\"#ffffff\",\"inverse_primary\":\"#accdcb\",\"on_primary_fixed\":\"#00201f\",\"surface_container_lowest\":\"#ffffff\",\"on_secondary_fixed_variant\":\"#6c3a00\",\"on_tertiary_container\":\"#41987a\",\"on_tertiary_fixed\":\"#002116\",\"primary\":\"#000f0f\",\"secondary_fixed_dim\":\"#ffb779\",\"primary_fixed_dim\":\"#accdcb\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#062726\",\"overrideSecondaryColor\":\"#f28c18\",\"overrideTertiaryColor\":\"#1b7a5e\",\"overrideNeutralColor\":\"#fbf9f2\",\"spacingScale\":2,\"typography\":{\"label-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.01em\"},\"headline-md\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"24px\",\"fontWeight\":\"700\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"display-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"title-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"headline-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"36px\",\"fontWeight\":\"700\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"label-sm\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.04em\"},\"body-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"headline-sm\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"20px\",\"fontWeight\":\"700\",\"lineHeight\":\"28px\"},\"body-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"label-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.02em\"},\"display-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.015em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"28px\",\"fontWeight\":\"700\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.01em\"}},\"spacing\":{\"space-xs\":\"0.25rem\",\"space-md\":\"1rem\",\"space-lg\":\"1.5rem\",\"space-xl\":\"2rem\",\"space-sm\":\"0.5rem\",\"gutter\":\"1.5rem\",\"margin\":\"2rem\"},\"headlineFontFamily\":\"Playfair Display\",\"bodyFontFamily\":\"Poppins\",\"labelFontFamily\":\"Poppins\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/64ff6db6c95044dbbc6dc308e053830c\",\"designSystem\":{\"displayName\":\"Rutiva Editorial\",\"styleGuidelines\":\"## Brand & Style\\n\\nEste sistema de diseño da forma a **Rutiva**, una plataforma de turismo y exploración enfocada en Piura, Perú, dirigida a viajeros peruanos y nacionales que buscan descubrir rutas auténticas, gastronomía local y paisajes costeros o serranos con información confiable.\\n\\nLa personalidad de la marca combina un espíritu **editorial, aventurero, confiable y cercano**. La interfaz debe evocar la calidez de una guía de viaje impresa contemporánea: invita a explorar con calma, transmite seguridad en la planificación y celebra la identidad regional sin caer en clichés turísticos.\\n\\nEl estilo visual fusiona **Minimalismo Editorial** con **Moderno Corporativo**:\\n- **Minimalismo Editorial:** Amplio espacio negativo sobre fondos crema cálidos, tipografía con serifa de alto contraste para titulares que narran historias y jerarquías claras de lectura.\\n- **Moderno Corporativo:** Estructura funcional con barra lateral oscura de alto contraste, tarjetas limpias con bordes definidos, iconografía lineal uniforme y estados interactivos accesibles que garantizan una navegación fluida en cualquier dispositivo.\\n\\n## Layout & Spacing\\n\\nEl sistema utiliza una **cuadrícula fluida de 12 columnas** que se adapta al área de contenido principal junto a la barra lateral de navegación fija en escritorio.\\n\\n### Ritmo y adaptación por dispositivo\\n- **Escritorio (\\u003e= 1024 px):** Barra lateral fija a la izquierda (`forest-deep`) y cuadrícula fluida de 12 columnas con canaletas (`gutter`) de `1.5rem` (24 px) y márgenes exteriores (`margin`) de `2rem` (32 px). Las tarjetas de rutas suelen ocupar 4 o 6 columnas.\\n- **Tableta (768 px - 1023 px):** La barra lateral se colapsa en un cajón deslizable (drawer) o barra compacta. La cuadrícula pasa a 8 columnas manteniendo `gutter` de `1.5rem` y `margin` de `1.5rem`.\\n- **Móvil (\\u003c 768 px):** Navegación superior compacta o barra inferior. Cuadrícula de 4 columnas con `gutter` de `1rem` (16 px) y `margin` de `1rem` (16 px). Las tarjetas se apilan en una sola columna de ancho completo.\\n\\n### Escala de espaciado\\n- `space-xs` (`0.25rem` / 4 px): Separación mínima entre iconos y texto en insignias o chips.\\n- `space-sm` (`0.5rem` / 8 px): Espacio entre elementos relacionados dentro de un mismo grupo (ej. título y subtítulo).\\n- `space-md` (`1rem` / 16 px): Relleno interno estándar de botones, campos de texto y separación entre elementos de lista.\\n- `space-lg` (`1.5rem` / 24 px): Relleno interno de tarjetas y separación entre bloques de contenido.\\n- `space-xl` (`2rem` / 32 px): Separación entre secciones editoriales principales.\\n\\n## Elevation & Depth\\n\\nLa jerarquía visual se construye mediante **superficies tonales contrastadas**, **bordes sutiles de 1 px** y **sombras ambientales suaves** que aportan ligereza sin recargar la estética editorial.\\n\\n- **Nivel 0 (Lienzo):** Fondo `cream` (`#FBF9F2`) sin sombras.\\n- **Nivel 1 (Tarjetas y Contenedores):** Superficie `white` (`#FFFFFF`) con borde de 1 px sólido en `border` (`#C1C8C7`) y sombra ambiental difusa (`0 4px 16px rgba(3, 29, 26, 0.06)`).\\n- **Nivel 2 (Elementos interactivos en hover / Menús desplegables):** La sombra se intensifica ligeramente (`0 8px 24px rgba(3, 29, 26, 0.10)`) manteniendo el borde definido.\\n- **Nivel 3 (Modales y Cajones de navegación):** Sombra profunda (`0 16px 40px rgba(3, 29, 26, 0.16)`) acompañada de un velo translúcido sobre el contenido inferior.\\n\\n## Components\\n\\nTodos los componentes deben cumplir con un **área táctil mínima de 44 × 44 px**, utilizar **iconografía SVG lineal con trazo de 1.75 px** (`stroke-linecap=\\\"round\\\"`, `stroke-linejoin=\\\"round\\\"`) y presentar estados accesibles claros:\\n- **Hover:** Cambio sutil de tono o elevación.\\n- **Foco visible (`:focus-visible`):** Anillo exterior de 2 px sólido en `amber-vivid` (`#F28C18`) con desplazamiento de 2 px.\\n- **Seleccionado:** Fondo `primary-container` (`#173534`) en barra lateral o borde `amber-vivid` en tarjetas/chips.\\n- **Deshabilitado:** Opacidad al 45 %, cursor `not-allowed` y sin respuesta al puntero.\\n\\n### Componentes principales\\n- **Botones:**\\n  - *Primario:* Fondo `amber-vivid` (`#F28C18`), texto `ink` (`#1B1C18`) en `label-lg` (Poppins 600), altura mínima 44 px, radio 12 px. Hover en `amber-gold` (`#F5A623`).\\n  - *Secundario:* Fondo `white`, borde 1 px `border` (`#C1C8C7`), texto `forest-base` (`#062726`).\\n  - *Terciario / Ghost:* Sin fondo ni borde, texto `forest-base` con subrayado sutil o fondo `cream` en hover.\\n- **Tarjetas de Destino y Ruta:** Superficie `white`, radio de **24 px**, borde 1 px `border` (`#C1C8C7`), sombra suave y relleno interno `space-lg` (24 px). Incluyen imagen superior recortada al radio de la tarjeta, título en `Playfair Display 700` (`headline-md`), metadatos en `muted` y chip de categoría.\\n- **Chips de Categoría y Filtro:** Altura mínima 36 px (con área táctil de 44 px), forma de píldora, borde 1 px `border`. En estado seleccionado utilizan `forest-base` (`#062726`) con texto `white`, o colores semánticos (`emerald`, `sky`, `purple`) en variantes informativas.\\n- **Campos de Entrada (Inputs):** Fondo `white`, borde 1 px `border` (`#C1C8C7`), altura mínima 44 px, radio 12 px, texto `ink` y placeholder en `muted`. En foco muestran borde `forest-base` y anillo `amber-vivid`.\\n- **Checkboxes y Radio Buttons:** Área táctil de 44 × 44 px centrada sobre el control visual de 20 × 20 px. Borde 1.5 px en `border`, estado marcado en `amber-vivid` o `forest-base` con icono de verificación blanco.\\n- **Listas y Barra Lateral:** Ítems de navegación en la barra lateral (`forest-deep` `#031D1A`) con altura mínima 44 px, icono lineal de 1.75 px y texto en `white`. El ítem activo se destaca con fondo `primary-container` (`#173534`) e indicador lateral en `amber-vivid`.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"PLAYFAIR_DISPLAY\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#062726\",\"headlineFont\":\"PLAYFAIR_DISPLAY\",\"namedColors\":{\"on_secondary_fixed\":\"#2e1500\",\"tertiary_container\":\"#00281c\",\"on_error\":\"#ffffff\",\"on_primary\":\"#ffffff\",\"outline\":\"#717878\",\"tertiary_fixed_dim\":\"#81d7b6\",\"inverse_on_surface\":\"#f3f1ea\",\"surface_container_lowest\":\"#ffffff\",\"on_surface_variant\":\"#414847\",\"secondary\":\"#8e4e00\",\"on_tertiary\":\"#ffffff\",\"surface_variant\":\"#e4e2dc\",\"on_background\":\"#1b1c18\",\"on_surface\":\"#1b1c18\",\"on_primary_container\":\"#70908e\",\"tertiary\":\"#000f09\",\"primary_container\":\"#062726\",\"error_container\":\"#ffdad6\",\"surface_dim\":\"#dcdad3\",\"surface\":\"#fbf9f2\",\"on_tertiary_container\":\"#41987a\",\"outline_variant\":\"#c1c8c7\",\"on_error_container\":\"#93000a\",\"surface_container_high\":\"#eae8e1\",\"background\":\"#fbf9f2\",\"secondary_fixed\":\"#ffdcc1\",\"error\":\"#ba1a1a\",\"surface_container\":\"#f0eee7\",\"inverse_surface\":\"#30312c\",\"surface_tint\":\"#466462\",\"primary\":\"#000f0f\",\"on_secondary_container\":\"#653600\",\"on_tertiary_fixed_variant\":\"#00513c\",\"on_primary_fixed_variant\":\"#2e4c4b\",\"on_secondary_fixed_variant\":\"#6c3a00\",\"tertiary_fixed\":\"#9cf4d1\",\"on_primary_fixed\":\"#00201f\",\"secondary_container\":\"#fd9423\",\"primary_fixed_dim\":\"#accdcb\",\"surface_container_low\":\"#f5f4ed\",\"secondary_fixed_dim\":\"#ffb779\",\"on_tertiary_fixed\":\"#002116\",\"inverse_primary\":\"#accdcb\",\"on_secondary\":\"#ffffff\",\"surface_bright\":\"#fbf9f2\",\"primary_fixed\":\"#c8e9e7\",\"surface_container_highest\":\"#e4e2dc\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#062726\",\"overrideSecondaryColor\":\"#f28c18\",\"overrideTertiaryColor\":\"#1b7a5e\",\"overrideNeutralColor\":\"#fbf9f2\",\"spacingScale\":2,\"typography\":{\"label-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.02em\"},\"headline-sm\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"20px\",\"fontWeight\":\"700\",\"lineHeight\":\"28px\"},\"display-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"label-sm\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.04em\"},\"display-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.015em\"},\"body-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"body-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"36px\",\"fontWeight\":\"700\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"title-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"headline-md\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"24px\",\"fontWeight\":\"700\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"28px\",\"fontWeight\":\"700\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.01em\"},\"label-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.01em\"}},\"spacing\":{\"space-sm\":\"0.5rem\",\"space-xl\":\"2rem\",\"space-lg\":\"1.5rem\",\"space-md\":\"1rem\",\"space-xs\":\"0.25rem\",\"margin\":\"2rem\",\"gutter\":\"1.5rem\"},\"headlineFontFamily\":\"Playfair Display\",\"bodyFontFamily\":\"Poppins\",\"labelFontFamily\":\"Poppins\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"He diseñado la pantalla de alta fidelidad **«Rutas sugeridas»** para **Rutiva**, manteniendo el shell editorial y la identidad visual de Piura, Perú:\\n\\n- **Estructura y navegación**: Sidebar oscuro verde profundo (`#031D1A`) de 240 px con la marca Rutiva y las 10 secciones (con *Rutas* activa), topbar de 56 px con ubicación *Piura*, notificaciones y perfil, y área de contenido sobre fondo crema (`#FBF9F2`) con ancho máximo de 1200 px.\\n- **Encabezado y filtros**: Eyebrow *Planifica*, título en *Playfair Display 700*, descripción y acciones (*Guardar en planificador* y *Crear ruta*). Debajo, buscador *«Busca una ruta o un lugar»* y chips de filtro por **Transporte**, **Duración**, **Presupuesto** e **Intereses**.\\n- **Rejilla de rutas (70%)**: 6 tarjetas con radio de 24 px, bordes de 1 px (`#C1C8C7`), imágenes de Piura, chip de categoría, botón corazón, metadatos (paradas, duración, costo aproximado y rating) y acción *Ver ruta*:\\n  1. *Aventura Cultural en Catacaos*\\n  2. *Catarata Escondida de Morropón*\\n  3. *Ruta del Chabé*\\n  4. *Playas de Verloren al atardecer*\\n  5. *Cerámica y Café en Catacaos*\\n  6. *Ruta del Motor por la costa*\\n- **Panel destacado (30% / 320 px)**: Foto de Catacaos, etiqueta *Ruta destacada*, línea de tiempo con 4 paradas y horarios, resumen de costo estimado (*S/ 67 aprox.*), badges *Estimado* y *Verificado*, botón *Guardar en planificador* y enlace *Ver itinerario completo*.\\n\\n¿Te gustaría que diseñemos la vista móvil (390 px) con el bottom tab bar, o prefieres pasar a la pantalla de detalle de itinerario?\"},{\"suggestion\":\"Diseñar la versión móvil (390 px)\"},{\"suggestion\":\"Crear la pantalla de detalle de ruta e itinerario\"},{\"suggestion\":\"Ajustar los colores o textos de alguna tarjeta\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Rutiva Editorial",
+                    "styleGuidelines": "## Brand & Style\n\nEste sistema de diseño da forma a **Rutiva**, una plataforma de turismo y exploración enfocada en Piura, Perú, dirigida a viajeros peruanos y nacionales que buscan descubrir rutas auténticas, gastronomía local y paisajes costeros o serranos con información confiable.\n\nLa personalidad de la marca combina un espíritu **editorial, aventurero, confiable y cercano**. La interfaz debe evocar la calidez de una guía de viaje impresa contemporánea: invita a explorar con calma, transmite seguridad en la planificación y celebra la identidad regional sin caer en clichés turísticos.\n\nEl estilo visual fusiona **Minimalismo Editorial** con **Moderno Corporativo**:\n- **Minimalismo Editorial:** Amplio espacio negativo sobre fondos crema cálidos, tipografía con serifa de alto contraste para titulares que narran historias y jerarquías claras de lectura.\n- **Moderno Corporativo:** Estructura funcional con barra lateral oscura de alto contraste, tarjetas limpias con bordes definidos, iconografía lineal uniforme y estados interactivos accesibles que garantizan una navegación fluida en cualquier dispositivo.\n\n## Layout & Spacing\n\nEl sistema utiliza una **cuadrícula fluida de 12 columnas** que se adapta al área de contenido principal junto a la barra lateral de navegación fija en escritorio.\n\n### Ritmo y adaptación por dispositivo\n- **Escritorio (>= 1024 px):** Barra lateral fija a la izquierda (`forest-deep`) y cuadrícula fluida de 12 columnas con canaletas (`gutter`) de `1.5rem` (24 px) y márgenes exteriores (`margin`) de `2rem` (32 px). Las tarjetas de rutas suelen ocupar 4 o 6 columnas.\n- **Tableta (768 px - 1023 px):** La barra lateral se colapsa en un cajón deslizable (drawer) o barra compacta. La cuadrícula pasa a 8 columnas manteniendo `gutter` de `1.5rem` y `margin` de `1.5rem`.\n- **Móvil (< 768 px):** Navegación superior compacta o barra inferior. Cuadrícula de 4 columnas con `gutter` de `1rem` (16 px) y `margin` de `1rem` (16 px). Las tarjetas se apilan en una sola columna de ancho completo.\n\n### Escala de espaciado\n- `space-xs` (`0.25rem` / 4 px): Separación mínima entre iconos y texto en insignias o chips.\n- `space-sm` (`0.5rem` / 8 px): Espacio entre elementos relacionados dentro de un mismo grupo (ej. título y subtítulo).\n- `space-md` (`1rem` / 16 px): Relleno interno estándar de botones, campos de texto y separación entre elementos de lista.\n- `space-lg` (`1.5rem` / 24 px): Relleno interno de tarjetas y separación entre bloques de contenido.\n- `space-xl` (`2rem` / 32 px): Separación entre secciones editoriales principales.\n\n## Elevation & Depth\n\nLa jerarquía visual se construye mediante **superficies tonales contrastadas**, **bordes sutiles de 1 px** y **sombras ambientales suaves** que aportan ligereza sin recargar la estética editorial.\n\n- **Nivel 0 (Lienzo):** Fondo `cream` (`#FBF9F2`) sin sombras.\n- **Nivel 1 (Tarjetas y Contenedores):** Superficie `white` (`#FFFFFF`) con borde de 1 px sólido en `border` (`#C1C8C7`) y sombra ambiental difusa (`0 4px 16px rgba(3, 29, 26, 0.06)`).\n- **Nivel 2 (Elementos interactivos en hover / Menús desplegables):** La sombra se intensifica ligeramente (`0 8px 24px rgba(3, 29, 26, 0.10)`) manteniendo el borde definido.\n- **Nivel 3 (Modales y Cajones de navegación):** Sombra profunda (`0 16px 40px rgba(3, 29, 26, 0.16)`) acompañada de un velo translúcido sobre el contenido inferior.\n\n## Components\n\nTodos los componentes deben cumplir con un **área táctil mínima de 44 × 44 px**, utilizar **iconografía SVG lineal con trazo de 1.75 px** (`stroke-linecap=\"round\"`, `stroke-linejoin=\"round\"`) y presentar estados accesibles claros:\n- **Hover:** Cambio sutil de tono o elevación.\n- **Foco visible (`:focus-visible`):** Anillo exterior de 2 px sólido en `amber-vivid` (`#F28C18`) con desplazamiento de 2 px.\n- **Seleccionado:** Fondo `primary-container` (`#173534`) en barra lateral o borde `amber-vivid` en tarjetas/chips.\n- **Deshabilitado:** Opacidad al 45 %, cursor `not-allowed` y sin respuesta al puntero.\n\n### Componentes principales\n- **Botones:**\n  - *Primario:* Fondo `amber-vivid` (`#F28C18`), texto `ink` (`#1B1C18`) en `label-lg` (Poppins 600), altura mínima 44 px, radio 12 px. Hover en `amber-gold` (`#F5A623`).\n  - *Secundario:* Fondo `white`, borde 1 px `border` (`#C1C8C7`), texto `forest-base` (`#062726`).\n  - *Terciario / Ghost:* Sin fondo ni borde, texto `forest-base` con subrayado sutil o fondo `cream` en hover.\n- **Tarjetas de Destino y Ruta:** Superficie `white`, radio de **24 px**, borde 1 px `border` (`#C1C8C7`), sombra suave y relleno interno `space-lg` (24 px). Incluyen imagen superior recortada al radio de la tarjeta, título en `Playfair Display 700` (`headline-md`), metadatos en `muted` y chip de categoría.\n- **Chips de Categoría y Filtro:** Altura mínima 36 px (con área táctil de 44 px), forma de píldora, borde 1 px `border`. En estado seleccionado utilizan `forest-base` (`#062726`) con texto `white`, o colores semánticos (`emerald`, `sky`, `purple`) en variantes informativas.\n- **Campos de Entrada (Inputs):** Fondo `white`, borde 1 px `border` (`#C1C8C7`), altura mínima 44 px, radio 12 px, texto `ink` y placeholder en `muted`. En foco muestran borde `forest-base` y anillo `amber-vivid`.\n- **Checkboxes y Radio Buttons:** Área táctil de 44 × 44 px centrada sobre el control visual de 20 × 20 px. Borde 1.5 px en `border`, estado marcado en `amber-vivid` o `forest-base` con icono de verificación blanco.\n- **Listas y Barra Lateral:** Ítems de navegación en la barra lateral (`forest-deep` `#031D1A`) con altura mínima 44 px, icono lineal de 1.75 px y texto en `white`. El ítem activo se destaca con fondo `primary-container` (`#173534`) e indicador lateral en `amber-vivid`.",
+                    "theme": {
+                      "bodyFontFamily": "Poppins",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#062726",
+                      "font": "PLAYFAIR_DISPLAY",
+                      "headlineFont": "PLAYFAIR_DISPLAY",
+                      "headlineFontFamily": "Playfair Display",
+                      "labelFontFamily": "Poppins",
+                      "namedColors": {
+                        "background": "#fbf9f2",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f3f1ea",
+                        "inverse_primary": "#accdcb",
+                        "inverse_surface": "#30312c",
+                        "on_background": "#1b1c18",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#70908e",
+                        "on_primary_fixed": "#00201f",
+                        "on_primary_fixed_variant": "#2e4c4b",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#653600",
+                        "on_secondary_fixed": "#2e1500",
+                        "on_secondary_fixed_variant": "#6c3a00",
+                        "on_surface": "#1b1c18",
+                        "on_surface_variant": "#414847",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#41987a",
+                        "on_tertiary_fixed": "#002116",
+                        "on_tertiary_fixed_variant": "#00513c",
+                        "outline": "#717878",
+                        "outline_variant": "#c1c8c7",
+                        "primary": "#000f0f",
+                        "primary_container": "#062726",
+                        "primary_fixed": "#c8e9e7",
+                        "primary_fixed_dim": "#accdcb",
+                        "secondary": "#8e4e00",
+                        "secondary_container": "#fd9423",
+                        "secondary_fixed": "#ffdcc1",
+                        "secondary_fixed_dim": "#ffb779",
+                        "surface": "#fbf9f2",
+                        "surface_bright": "#fbf9f2",
+                        "surface_container": "#f0eee7",
+                        "surface_container_high": "#eae8e1",
+                        "surface_container_highest": "#e4e2dc",
+                        "surface_container_low": "#f5f4ed",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#dcdad3",
+                        "surface_tint": "#466462",
+                        "surface_variant": "#e4e2dc",
+                        "tertiary": "#000f09",
+                        "tertiary_container": "#00281c",
+                        "tertiary_fixed": "#9cf4d1",
+                        "tertiary_fixed_dim": "#81d7b6"
+                      },
+                      "overrideNeutralColor": "#fbf9f2",
+                      "overridePrimaryColor": "#062726",
+                      "overrideSecondaryColor": "#f28c18",
+                      "overrideTertiaryColor": "#1b7a5e",
+                      "roundness": "ROUND_EIGHT",
+                      "spacing": {
+                        "gutter": "1.5rem",
+                        "margin": "2rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "16px",
+                          "fontWeight": "400",
+                          "lineHeight": "24px"
+                        },
+                        "body-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "14px",
+                          "fontWeight": "400",
+                          "lineHeight": "22px"
+                        },
+                        "display-lg": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "48px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "56px"
+                        },
+                        "display-lg-mobile": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "32px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-lg": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "36px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "44px"
+                        },
+                        "headline-lg-mobile": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "28px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "36px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "24px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "20px",
+                          "fontWeight": "700",
+                          "lineHeight": "28px"
+                        },
+                        "label-lg": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "14px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "20px"
+                        },
+                        "label-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "12px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "16px"
+                        },
+                        "label-sm": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "11px",
+                          "fontWeight": "700",
+                          "letterSpacing": "0.04em",
+                          "lineHeight": "14px"
+                        },
+                        "title-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "18px",
+                          "fontWeight": "600",
+                          "lineHeight": "26px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/64ff6db6c95044dbbc6dc308e053830c",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "3040",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/17988550829546362783/files/84f653d8d42048d9b826a6c478c5c9e8:download",
+                  "mimeType": "text/html",
+                  "name": "projects/17988550829546362783/files/84f653d8d42048d9b826a6c478c5c9e8"
+                },
+                "id": "ecf11d6c326c48adaa4e5ea525bebf86",
+                "name": "projects/17988550829546362783/screens/ecf11d6c326c48adaa4e5ea525bebf86",
+                "prompt": "Pantalla de alta fidelidad «Rutas sugeridas» para Rutiva, web de turismo y exploración en Piura, Perú. Tono cálido, editorial, aventurero, confiable y cercano.\n\nSHELL VISUAL Y LAYOUT:\n- Sidebar oscuro verde profundo (#031D1A) fijo a la izquierda de 240 px con marca «Rutiva» y navegación: Inicio, Explorar, Mapa, Rutas (estado activo), Exploradores, Mi Álbum, Stickers, Comunidad, Empresas y Perfil.\n- Topbar de 56 px con selector de ubicación «Piura», icono de notificaciones y avatar de perfil.\n- Contenido principal sobre fondo crema (#FBF9F2), ancho máximo 1200 px, márgenes de 24 px.\n- Tipografía: Playfair Display 700 para títulos; Poppins 400/500/600/700 para interfaz.\n- Tarjetas blancas (#FFFFFF) con radio de 24 px, borde de 1 px (#C1C8C7) y sombras suaves. Iconos SVG lineales con trazo 1.75.\n- Paleta: forest-deep #031D1A, forest-base #062726, primary-container #173534, amber-vivid #F28C18, amber-gold #F5A623, sky #2B9EE0, purple #7C3AED, emerald #1B7A5E, cream #FBF9F2, white #FFFFFF, ink #1B1C18, muted #414847, border #C1C8C7.\n\nHEADER DE PANTALLA:\n- Eyebrow: «Planifica»\n- Título grande en Playfair Display 700: «Rutas sugeridas»\n- Descripción: «Recorre rutas curadas por tiempo, transporte y presupuesto.»\n- Acciones a la derecha: botón primario «Guardar en planificador» y botón secundario «Crear ruta».\n\nBARRA DE FILTROS:\n- Buscador con placeholder «Busca una ruta o un lugar» y botón de filtros para móvil.\n- Chips/selectores organizados por:\n  - Transporte: Todos (seleccionado), Motero, Auto, Caminante, Turismo, Público\n  - Duración: 1–2 h, Medio día, Día completo\n  - Presupuesto: Gratis, S/ 1–50, S/ 51–150, S/ 150+\n  - Intereses: Naturaleza, Cultura, Gastronomía, Playas, Fotografía\n\nCONTENIDO PRINCIPAL EN DOS COLUMNAS (~70/30):\n1. Columna izquierda (~70%): rejilla de 3 columnas con 6 tarjetas de ruta de ejemplo (datos mock de Piura, Perú):\n   - Tarjeta 1: «Aventura Cultural en Catacaos» | Chip: Cultura | Meta: 4 paradas, 6 h, S/ 67 aprox., ★ 4.8 | Transporte: Motero\n   - Tarjeta 2: «Catarata Escondida de Morropón» | Chip: Naturaleza | Meta: 3 paradas, 5 h, S/ 95 aprox., ★ 4.9 | Transporte: Auto\n   - Tarjeta 3: «Ruta del Chabé» | Chip: Naturaleza | Meta: 3 paradas, 3 h, Gratis, ★ 4.7 | Transporte: Caminante\n   - Tarjeta 4: «Playas de Verloren al atardecer» | Chip: Playas | Meta: 3 paradas, 4 h, S/ 45 aprox., ★ 4.8 | Transporte: Turismo\n   - Tarjeta 5: «Cerámica y Café en Catacaos» | Chip: Gastronomía | Meta: 4 paradas, 4 h, S/ 55 aprox., ★ 4.8 | Transporte: Auto\n   - Tarjeta 6: «Ruta del Motor por la costa» | Chip: Motero | Meta: 5 paradas, Día completo, S/ 180 aprox., ★ 4.9 | Transporte: Motero\n   Cada tarjeta incluye: imagen superior auténtica de paisajes/cultura de Piura, chip de categoría, botón corazón para guardar, título, descripción de dos líneas, fila meta con iconos (paradas, duración, precio aproximado, rating) y botón/enlace «Ver ruta».\n\n2. Columna derecha (panel destacado de 320 px):\n   - Foto superior de Catacaos, Piura.\n   - Etiqueta «Ruta destacada».\n   - Título: «Aventura Cultural en Catacaos» y descripción breve.\n   - Línea de tiempo estilizada con 4 paradas y horarios (ej. 09:00 Plaza de Armas de Catacaos, 10:30 Taller de Filigrana, 12:30 Almuerzo típico en picantería, 14:30 Complejo Arqueológico Narihualá).\n   - Resumen de costo: Transporte S/ 25, Guía S/ 30, Almuerzo S/ 12 — Total S/ 67 aprox.\n   - Badges: «Estimado» y «Verificado».\n   - Botón primario «Guardar en planificador» y enlace «Ver itinerario completo».\n\nRESPONSIVIDAD Y ACCESIBILIDAD:\n- En móvil (390 px), sidebar y panel derecho se colapsan; filtros con scroll horizontal; tarjetas a una columna; bottom tab bar de 5 pestañas.\n- Estados interactivos claros (hover, foco visible, seleccionado, deshabilitado) y áreas táctiles mínimas de 44 px.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/17988550829546362783/files/f330bc518a79473bac15bae58d55f412:download",
+                  "name": "projects/17988550829546362783/files/f330bc518a79473bac15bae58d55f412"
+                },
+                "theme": {
+                  "bodyFontFamily": "Poppins",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#062726",
+                  "font": "PLAYFAIR_DISPLAY",
+                  "headlineFont": "PLAYFAIR_DISPLAY",
+                  "headlineFontFamily": "Playfair Display",
+                  "labelFontFamily": "Poppins",
+                  "namedColors": {
+                    "background": "#fbf9f2",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f3f1ea",
+                    "inverse_primary": "#accdcb",
+                    "inverse_surface": "#30312c",
+                    "on_background": "#1b1c18",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#70908e",
+                    "on_primary_fixed": "#00201f",
+                    "on_primary_fixed_variant": "#2e4c4b",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#653600",
+                    "on_secondary_fixed": "#2e1500",
+                    "on_secondary_fixed_variant": "#6c3a00",
+                    "on_surface": "#1b1c18",
+                    "on_surface_variant": "#414847",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#41987a",
+                    "on_tertiary_fixed": "#002116",
+                    "on_tertiary_fixed_variant": "#00513c",
+                    "outline": "#717878",
+                    "outline_variant": "#c1c8c7",
+                    "primary": "#000f0f",
+                    "primary_container": "#062726",
+                    "primary_fixed": "#c8e9e7",
+                    "primary_fixed_dim": "#accdcb",
+                    "secondary": "#8e4e00",
+                    "secondary_container": "#fd9423",
+                    "secondary_fixed": "#ffdcc1",
+                    "secondary_fixed_dim": "#ffb779",
+                    "surface": "#fbf9f2",
+                    "surface_bright": "#fbf9f2",
+                    "surface_container": "#f0eee7",
+                    "surface_container_high": "#eae8e1",
+                    "surface_container_highest": "#e4e2dc",
+                    "surface_container_low": "#f5f4ed",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#dcdad3",
+                    "surface_tint": "#466462",
+                    "surface_variant": "#e4e2dc",
+                    "tertiary": "#000f09",
+                    "tertiary_container": "#00281c",
+                    "tertiary_fixed": "#9cf4d1",
+                    "tertiary_fixed_dim": "#81d7b6"
+                  },
+                  "overrideNeutralColor": "#fbf9f2",
+                  "overridePrimaryColor": "#062726",
+                  "overrideSecondaryColor": "#f28c18",
+                  "overrideTertiaryColor": "#1b7a5e",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1.5rem",
+                    "margin": "2rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "22px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "48px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "56px"
+                    },
+                    "display-lg-mobile": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "32px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "24px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "20px",
+                      "fontWeight": "700",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "12px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "11px",
+                      "fontWeight": "700",
+                      "letterSpacing": "0.04em",
+                      "lineHeight": "14px"
+                    },
+                    "title-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "18px",
+                      "fontWeight": "600",
+                      "lineHeight": "26px"
+                    }
+                  }
+                },
+                "title": "Rutas sugeridas - Rutiva",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "He diseñado la pantalla de alta fidelidad **«Rutas sugeridas»** para **Rutiva**, manteniendo el shell editorial y la identidad visual de Piura, Perú:\n\n- **Estructura y navegación**: Sidebar oscuro verde profundo (`#031D1A`) de 240 px con la marca Rutiva y las 10 secciones (con *Rutas* activa), topbar de 56 px con ubicación *Piura*, notificaciones y perfil, y área de contenido sobre fondo crema (`#FBF9F2`) con ancho máximo de 1200 px.\n- **Encabezado y filtros**: Eyebrow *Planifica*, título en *Playfair Display 700*, descripción y acciones (*Guardar en planificador* y *Crear ruta*). Debajo, buscador *«Busca una ruta o un lugar»* y chips de filtro por **Transporte**, **Duración**, **Presupuesto** e **Intereses**.\n- **Rejilla de rutas (70%)**: 6 tarjetas con radio de 24 px, bordes de 1 px (`#C1C8C7`), imágenes de Piura, chip de categoría, botón corazón, metadatos (paradas, duración, costo aproximado y rating) y acción *Ver ruta*:\n  1. *Aventura Cultural en Catacaos*\n  2. *Catarata Escondida de Morropón*\n  3. *Ruta del Chabé*\n  4. *Playas de Verloren al atardecer*\n  5. *Cerámica y Café en Catacaos*\n  6. *Ruta del Motor por la costa*\n- **Panel destacado (30% / 320 px)**: Foto de Catacaos, etiqueta *Ruta destacada*, línea de tiempo con 4 paradas y horarios, resumen de costo estimado (*S/ 67 aprox.*), badges *Estimado* y *Verificado*, botón *Guardar en planificador* y enlace *Ver itinerario completo*.\n\n¿Te gustaría que diseñemos la vista móvil (390 px) con el bottom tab bar, o prefieres pasar a la pantalla de detalle de itinerario?"
+        },
+        {
+          "suggestion": "Diseñar la versión móvil (390 px)"
+        },
+        {
+          "suggestion": "Crear la pantalla de detalle de ruta e itinerario"
+        },
+        {
+          "suggestion": "Ajustar los colores o textos de alguna tarjeta"
+        }
+      ],
+      "projectId": "17988550829546362783",
+      "sessionId": "12149662163612153199"
+    }
+  }
+}

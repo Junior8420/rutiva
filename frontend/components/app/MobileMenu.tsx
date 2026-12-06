@@ -60,7 +60,7 @@ export function MobileMenu() {
               <NavLink href="/" label="Inicio" icon="home" />
               <NavLink href="/explorar" label="Explorar" icon="compass" />
               <NavLink href="/mapa" label="Mapa" icon="map" />
-              <NavLink href="/planificador" label="Rutas" icon="route" />
+              <NavLink href="/rutas" label="Rutas" icon="route" />
               <NavLink href="/exploradores" label="Exploradores" icon="users" />
               <NavLink href="/album" label="Mi Álbum" icon="album" />
               <NavLink href="/estampitas" label="Stickers" icon="sticker" />

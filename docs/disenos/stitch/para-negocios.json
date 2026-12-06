@@ -1,0 +1,389 @@
+{
+  "id": 2,
+  "jsonrpc": "2.0",
+  "result": {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+        "visibility": [
+          "model"
+        ]
+      }
+    },
+    "content": [
+      {
+        "text": "{\"projectId\":\"17988550829546362783\",\"sessionId\":\"16383742132323562999\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/17988550829546362783/files/787d5fee85e8445da445433221d4c0f6\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/17988550829546362783/files/787d5fee85e8445da445433221d4c0f6:download\"},\"htmlCode\":{\"name\":\"projects/17988550829546362783/files/7b762e6d0e3f4493b991dbf3847edb9e\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/17988550829546362783/files/7b762e6d0e3f4493b991dbf3847edb9e:download\",\"mimeType\":\"text/html\"},\"id\":\"e0cf2b1f6a1a452b8671b0cd98f87f63\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"5940\",\"title\":\"Para negocios — Rutiva\",\"prompt\":\"Diseña la pantalla de alta fidelidad \\\"Para negocios\\\" para Rutiva, plataforma editorial de turismo y exploración en Piura, Perú.\\n\\nUsa el mismo shell visual de Rutiva:\\n- Sidebar oscuro verde profundo (#031D1A / #062726) a la izquierda (240 px) con isotipo y título \\\"Rutiva / Piura, Perú\\\", y navegación: Inicio, Explorar, Mapa, Rutas, Exploradores, Mi Álbum, Stickers, Comunidad, Empresas (activa), Perfil.\\n- Topbar de 56 px con indicador de ubicación \\\"Piura\\\", icono de notificaciones y avatar de perfil.\\n- Contenido sobre fondo crema #FBF9F2, ancho máximo 1200 px, márgenes de 24 px.\\n- En móvil (390 px), el sidebar se colapsa, las tarjetas y el formulario pasan a una columna, botones a ancho completo y se muestra el BottomNavBar de 5 pestañas.\\n- Tarjetas blancas (#FFFFFF) con radio de 24 px, borde de 1 px #C1C8C7 y sombras suaves. Iconos SVG lineales con trazo 1.75. Tipografía Playfair Display 700 para títulos y Poppins 400/500/600/700 para interfaz.\\n\\nEstructura y contenido exacto en español:\\n1. Header:\\n   - Eyebrow: \\\"Para negocios\\\"\\n   - Título (Playfair Display 700): \\\"Haz que tu negocio sea parte de Rutiva\\\"\\n   - Descripción: \\\"Publica tu ficha, muestra tus servicios y recibe visitantes que ya están planificando su viaje por Piura.\\\"\\n   - Acciones: botón secundario \\\"Ver ejemplos\\\" y botón primario naranja (#F28C18) \\\"Solicitar acceso\\\".\\n\\n2. Fila de tres beneficios (3 tarjetas):\\n   - \\\"Ficha con tu información\\\": icono, título y texto breve.\\n   - \\\"Visitas que ya buscan\\\": icono, título y texto breve.\\n   - \\\"Sin costo para empezar\\\": icono, título y texto breve.\\n\\n3. Sección \\\"Cómo funciona\\\" con 4 pasos numerados:\\n   - 01. Crea tu perfil\\n   - 02. Sube fotos y servicios\\n   - 03. Recibe consultas\\n   - 04. Mejora con feedback\\n   Cada paso con descripción clara y una nota destacando que la ficha puede actualizarse cuando quieras.\\n\\n4. Sección \\\"Qué puedes publicar\\\" con 6 categorías (grid de tarjetas):\\n   - Restaurantes (ejemplos de servicios: carta regional, reservas, horarios)\\n   - Transporte (ejemplos: traslados, rutas locales, tarifas referenciales)\\n   - Tours (ejemplos: guiados de día completo, salidas grupales)\\n   - Alojamiento (ejemplos: hospedajes, cabañas, disponibilidad)\\n   - Artesanía (ejemplos: cerámica, paja toquilla, punto de venta)\\n   - Talleres (ejemplos: clases vivenciales, experiencias culturales)\\n   Cada categoría con icono lineal y ejemplos de servicios.\\n\\n5. Sección \\\"Elige el formato que necesitas\\\" con 3 opciones comparativas (sin precios oficiales ni cifras de retorno):\\n   - Ficha básica (incluidos claros + botón \\\"Elegir este formato\\\")\\n   - Ficha completa (destacada visualmente, incluidos claros + botón \\\"Elegir este formato\\\")\\n   - Taller o tour (incluidos claros + botón \\\"Elegir este formato\\\")\\n\\n6. Formulario de interés (tarjeta editorial):\\n   - Campos: Nombre del negocio, Categoría (select), Correo, WhatsApp, Descripción breve (textarea), casilla de aceptación de términos.\\n   - Mensaje de ayuda claro.\\n   - Botón primario \\\"Enviar solicitud\\\".\\n   - Interactividad JS: al enviar el formulario, mostrar un mensaje de éxito simulado: \\\"Gracias, revisaremos tu solicitud y te contactaremos.\\\"\\n\\n7. CTA final (banner oscuro #031D1A):\\n   - \\\"¿Ya eres viajero? Explora los negocios publicados\\\" enlazado a /empresas, y botón/enlace \\\"Volver a Rutiva\\\" al inicio.\\n\\nRestricciones: No incluir cifras de retorno, testimonios inventados, precios oficiales ni promesas de resultados. Áreas táctiles mínimas de 44 px y estados hover, focus, seleccionado y disabled bien definidos.\",\"name\":\"projects/17988550829546362783/screens/e0cf2b1f6a1a452b8671b0cd98f87f63\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"PLAYFAIR_DISPLAY\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#062726\",\"headlineFont\":\"PLAYFAIR_DISPLAY\",\"namedColors\":{\"on_secondary_container\":\"#653600\",\"on_tertiary\":\"#ffffff\",\"tertiary_fixed_dim\":\"#81d7b6\",\"on_primary_fixed_variant\":\"#2e4c4b\",\"on_surface\":\"#1b1c18\",\"on_background\":\"#1b1c18\",\"tertiary_container\":\"#00281c\",\"on_primary_fixed\":\"#00201f\",\"on_secondary_fixed\":\"#2e1500\",\"on_error_container\":\"#93000a\",\"surface_dim\":\"#dcdad3\",\"secondary_container\":\"#fd9423\",\"surface_variant\":\"#e4e2dc\",\"surface_container\":\"#f0eee7\",\"background\":\"#fbf9f2\",\"tertiary\":\"#000f09\",\"on_surface_variant\":\"#414847\",\"primary\":\"#000f0f\",\"on_secondary_fixed_variant\":\"#6c3a00\",\"error_container\":\"#ffdad6\",\"primary_fixed_dim\":\"#accdcb\",\"on_tertiary_fixed\":\"#002116\",\"error\":\"#ba1a1a\",\"inverse_on_surface\":\"#f3f1ea\",\"primary_fixed\":\"#c8e9e7\",\"inverse_surface\":\"#30312c\",\"on_primary\":\"#ffffff\",\"primary_container\":\"#062726\",\"on_tertiary_fixed_variant\":\"#00513c\",\"outline\":\"#717878\",\"surface\":\"#fbf9f2\",\"surface_container_low\":\"#f5f4ed\",\"surface_bright\":\"#fbf9f2\",\"surface_container_lowest\":\"#ffffff\",\"on_error\":\"#ffffff\",\"tertiary_fixed\":\"#9cf4d1\",\"on_secondary\":\"#ffffff\",\"surface_container_high\":\"#eae8e1\",\"secondary_fixed_dim\":\"#ffb779\",\"secondary\":\"#8e4e00\",\"outline_variant\":\"#c1c8c7\",\"secondary_fixed\":\"#ffdcc1\",\"surface_tint\":\"#466462\",\"on_tertiary_container\":\"#41987a\",\"inverse_primary\":\"#accdcb\",\"on_primary_container\":\"#70908e\",\"surface_container_highest\":\"#e4e2dc\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#062726\",\"overrideSecondaryColor\":\"#f28c18\",\"overrideTertiaryColor\":\"#1b7a5e\",\"overrideNeutralColor\":\"#fbf9f2\",\"spacingScale\":2,\"typography\":{\"label-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.02em\"},\"body-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"display-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.015em\"},\"display-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"label-sm\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.04em\"},\"headline-md\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"24px\",\"fontWeight\":\"700\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"label-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.01em\"},\"headline-sm\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"20px\",\"fontWeight\":\"700\",\"lineHeight\":\"28px\"},\"title-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"headline-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"28px\",\"fontWeight\":\"700\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.01em\"},\"body-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"36px\",\"fontWeight\":\"700\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"}},\"spacing\":{\"space-xl\":\"2rem\",\"gutter\":\"1.5rem\",\"space-md\":\"1rem\",\"space-xs\":\"0.25rem\",\"space-sm\":\"0.5rem\",\"space-lg\":\"1.5rem\",\"margin\":\"2rem\"},\"headlineFontFamily\":\"Playfair Display\",\"bodyFontFamily\":\"Poppins\",\"labelFontFamily\":\"Poppins\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/64ff6db6c95044dbbc6dc308e053830c\",\"designSystem\":{\"displayName\":\"Rutiva Editorial\",\"styleGuidelines\":\"## Brand & Style\\n\\nEste sistema de diseño da forma a **Rutiva**, una plataforma de turismo y exploración enfocada en Piura, Perú, dirigida a viajeros peruanos y nacionales que buscan descubrir rutas auténticas, gastronomía local y paisajes costeros o serranos con información confiable.\\n\\nLa personalidad de la marca combina un espíritu **editorial, aventurero, confiable y cercano**. La interfaz debe evocar la calidez de una guía de viaje impresa contemporánea: invita a explorar con calma, transmite seguridad en la planificación y celebra la identidad regional sin caer en clichés turísticos.\\n\\nEl estilo visual fusiona **Minimalismo Editorial** con **Moderno Corporativo**:\\n- **Minimalismo Editorial:** Amplio espacio negativo sobre fondos crema cálidos, tipografía con serifa de alto contraste para titulares que narran historias y jerarquías claras de lectura.\\n- **Moderno Corporativo:** Estructura funcional con barra lateral oscura de alto contraste, tarjetas limpias con bordes definidos, iconografía lineal uniforme y estados interactivos accesibles que garantizan una navegación fluida en cualquier dispositivo.\\n\\n## Layout & Spacing\\n\\nEl sistema utiliza una **cuadrícula fluida de 12 columnas** que se adapta al área de contenido principal junto a la barra lateral de navegación fija en escritorio.\\n\\n### Ritmo y adaptación por dispositivo\\n- **Escritorio (\\u003e= 1024 px):** Barra lateral fija a la izquierda (`forest-deep`) y cuadrícula fluida de 12 columnas con canaletas (`gutter`) de `1.5rem` (24 px) y márgenes exteriores (`margin`) de `2rem` (32 px). Las tarjetas de rutas suelen ocupar 4 o 6 columnas.\\n- **Tableta (768 px - 1023 px):** La barra lateral se colapsa en un cajón deslizable (drawer) o barra compacta. La cuadrícula pasa a 8 columnas manteniendo `gutter` de `1.5rem` y `margin` de `1.5rem`.\\n- **Móvil (\\u003c 768 px):** Navegación superior compacta o barra inferior. Cuadrícula de 4 columnas con `gutter` de `1rem` (16 px) y `margin` de `1rem` (16 px). Las tarjetas se apilan en una sola columna de ancho completo.\\n\\n### Escala de espaciado\\n- `space-xs` (`0.25rem` / 4 px): Separación mínima entre iconos y texto en insignias o chips.\\n- `space-sm` (`0.5rem` / 8 px): Espacio entre elementos relacionados dentro de un mismo grupo (ej. título y subtítulo).\\n- `space-md` (`1rem` / 16 px): Relleno interno estándar de botones, campos de texto y separación entre elementos de lista.\\n- `space-lg` (`1.5rem` / 24 px): Relleno interno de tarjetas y separación entre bloques de contenido.\\n- `space-xl` (`2rem` / 32 px): Separación entre secciones editoriales principales.\\n\\n## Elevation & Depth\\n\\nLa jerarquía visual se construye mediante **superficies tonales contrastadas**, **bordes sutiles de 1 px** y **sombras ambientales suaves** que aportan ligereza sin recargar la estética editorial.\\n\\n- **Nivel 0 (Lienzo):** Fondo `cream` (`#FBF9F2`) sin sombras.\\n- **Nivel 1 (Tarjetas y Contenedores):** Superficie `white` (`#FFFFFF`) con borde de 1 px sólido en `border` (`#C1C8C7`) y sombra ambiental difusa (`0 4px 16px rgba(3, 29, 26, 0.06)`).\\n- **Nivel 2 (Elementos interactivos en hover / Menús desplegables):** La sombra se intensifica ligeramente (`0 8px 24px rgba(3, 29, 26, 0.10)`) manteniendo el borde definido.\\n- **Nivel 3 (Modales y Cajones de navegación):** Sombra profunda (`0 16px 40px rgba(3, 29, 26, 0.16)`) acompañada de un velo translúcido sobre el contenido inferior.\\n\\n## Components\\n\\nTodos los componentes deben cumplir con un **área táctil mínima de 44 × 44 px**, utilizar **iconografía SVG lineal con trazo de 1.75 px** (`stroke-linecap=\\\"round\\\"`, `stroke-linejoin=\\\"round\\\"`) y presentar estados accesibles claros:\\n- **Hover:** Cambio sutil de tono o elevación.\\n- **Foco visible (`:focus-visible`):** Anillo exterior de 2 px sólido en `amber-vivid` (`#F28C18`) con desplazamiento de 2 px.\\n- **Seleccionado:** Fondo `primary-container` (`#173534`) en barra lateral o borde `amber-vivid` en tarjetas/chips.\\n- **Deshabilitado:** Opacidad al 45 %, cursor `not-allowed` y sin respuesta al puntero.\\n\\n### Componentes principales\\n- **Botones:**\\n  - *Primario:* Fondo `amber-vivid` (`#F28C18`), texto `ink` (`#1B1C18`) en `label-lg` (Poppins 600), altura mínima 44 px, radio 12 px. Hover en `amber-gold` (`#F5A623`).\\n  - *Secundario:* Fondo `white`, borde 1 px `border` (`#C1C8C7`), texto `forest-base` (`#062726`).\\n  - *Terciario / Ghost:* Sin fondo ni borde, texto `forest-base` con subrayado sutil o fondo `cream` en hover.\\n- **Tarjetas de Destino y Ruta:** Superficie `white`, radio de **24 px**, borde 1 px `border` (`#C1C8C7`), sombra suave y relleno interno `space-lg` (24 px). Incluyen imagen superior recortada al radio de la tarjeta, título en `Playfair Display 700` (`headline-md`), metadatos en `muted` y chip de categoría.\\n- **Chips de Categoría y Filtro:** Altura mínima 36 px (con área táctil de 44 px), forma de píldora, borde 1 px `border`. En estado seleccionado utilizan `forest-base` (`#062726`) con texto `white`, o colores semánticos (`emerald`, `sky`, `purple`) en variantes informativas.\\n- **Campos de Entrada (Inputs):** Fondo `white`, borde 1 px `border` (`#C1C8C7`), altura mínima 44 px, radio 12 px, texto `ink` y placeholder en `muted`. En foco muestran borde `forest-base` y anillo `amber-vivid`.\\n- **Checkboxes y Radio Buttons:** Área táctil de 44 × 44 px centrada sobre el control visual de 20 × 20 px. Borde 1.5 px en `border`, estado marcado en `amber-vivid` o `forest-base` con icono de verificación blanco.\\n- **Listas y Barra Lateral:** Ítems de navegación en la barra lateral (`forest-deep` `#031D1A`) con altura mínima 44 px, icono lineal de 1.75 px y texto en `white`. El ítem activo se destaca con fondo `primary-container` (`#173534`) e indicador lateral en `amber-vivid`.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"PLAYFAIR_DISPLAY\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#062726\",\"headlineFont\":\"PLAYFAIR_DISPLAY\",\"namedColors\":{\"surface_tint\":\"#466462\",\"on_tertiary_fixed_variant\":\"#00513c\",\"primary_container\":\"#062726\",\"inverse_primary\":\"#accdcb\",\"outline_variant\":\"#c1c8c7\",\"on_secondary_container\":\"#653600\",\"on_tertiary_container\":\"#41987a\",\"secondary_fixed\":\"#ffdcc1\",\"surface_container_lowest\":\"#ffffff\",\"surface\":\"#fbf9f2\",\"outline\":\"#717878\",\"on_secondary\":\"#ffffff\",\"surface_container_low\":\"#f5f4ed\",\"secondary_container\":\"#fd9423\",\"on_background\":\"#1b1c18\",\"primary_fixed_dim\":\"#accdcb\",\"on_tertiary_fixed\":\"#002116\",\"surface_container_highest\":\"#e4e2dc\",\"on_primary_container\":\"#70908e\",\"on_error\":\"#ffffff\",\"inverse_on_surface\":\"#f3f1ea\",\"error\":\"#ba1a1a\",\"inverse_surface\":\"#30312c\",\"on_tertiary\":\"#ffffff\",\"on_primary\":\"#ffffff\",\"surface_dim\":\"#dcdad3\",\"on_secondary_fixed_variant\":\"#6c3a00\",\"error_container\":\"#ffdad6\",\"tertiary_fixed\":\"#9cf4d1\",\"primary_fixed\":\"#c8e9e7\",\"secondary\":\"#8e4e00\",\"surface_bright\":\"#fbf9f2\",\"surface_variant\":\"#e4e2dc\",\"on_surface_variant\":\"#414847\",\"background\":\"#fbf9f2\",\"on_primary_fixed_variant\":\"#2e4c4b\",\"on_surface\":\"#1b1c18\",\"surface_container_high\":\"#eae8e1\",\"tertiary_fixed_dim\":\"#81d7b6\",\"surface_container\":\"#f0eee7\",\"on_secondary_fixed\":\"#2e1500\",\"on_primary_fixed\":\"#00201f\",\"primary\":\"#000f0f\",\"on_error_container\":\"#93000a\",\"secondary_fixed_dim\":\"#ffb779\",\"tertiary\":\"#000f09\",\"tertiary_container\":\"#00281c\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#062726\",\"overrideSecondaryColor\":\"#f28c18\",\"overrideTertiaryColor\":\"#1b7a5e\",\"overrideNeutralColor\":\"#fbf9f2\",\"spacingScale\":2,\"typography\":{\"label-sm\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.04em\"},\"display-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"body-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"headline-md\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"24px\",\"fontWeight\":\"700\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"label-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.02em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"28px\",\"fontWeight\":\"700\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.01em\"},\"title-md\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"body-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"display-lg-mobile\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.015em\"},\"headline-sm\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"20px\",\"fontWeight\":\"700\",\"lineHeight\":\"28px\"},\"label-lg\":{\"fontFamily\":\"Poppins\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.01em\"},\"headline-lg\":{\"fontFamily\":\"Playfair Display\",\"fontSize\":\"36px\",\"fontWeight\":\"700\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"}},\"spacing\":{\"space-lg\":\"1.5rem\",\"gutter\":\"1.5rem\",\"space-xl\":\"2rem\",\"margin\":\"2rem\",\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xs\":\"0.25rem\"},\"headlineFontFamily\":\"Playfair Display\",\"bodyFontFamily\":\"Poppins\",\"labelFontFamily\":\"Poppins\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"He diseñado la pantalla **\\\"Para negocios — Rutiva\\\"** (`Para negocios — Rutiva`) manteniendo el shell editorial, la paleta verde bosque y crema (`#FBF9F2`), y la tipografía **Playfair Display + Poppins** del sistema de diseño de Rutiva.\\n\\n### Lo que incluye el diseño:\\n- **Shell y navegación consistente:** Sidebar oscuro de 240 px con la pestaña **Empresas** activa, topbar de 56 px con indicador de *Piura*, notificaciones y perfil, y soporte responsivo para móvil (390 px) con bottom tab bar de 5 pestañas.\\n- **Header editorial:** Eyebrow *\\\"Para negocios\\\"*, título *\\\"Haz que tu negocio sea parte de Rutiva\\\"*, descripción y acciones (*Ver ejemplos* y *Solicitar acceso*).\\n- **Beneficios clave:** Tres tarjetas (*Ficha con tu información*, *Visitas que ya buscan* y *Sin costo para empezar*) con iconografía lineal y jerarquía clara.\\n- **Cómo funciona:** Cuatro pasos numerados (*Crea tu perfil*, *Sube fotos y servicios*, *Recibe consultas*, *Mejora con feedback*) junto con la nota de actualización flexible en cualquier momento.\\n- **Qué puedes publicar:** Grid de 6 categorías (*Restaurantes, Transporte, Tours, Alojamiento, Artesanía y Talleres*) con ejemplos concretos de servicios.\\n- **Elige el formato que necesitas:** Comparación visual de tres opciones (*Ficha básica*, *Ficha completa* destacada y *Taller o tour*) sin precios oficiales ni promesas de resultados.\\n- **Formulario de interés:** Campos completos con validación visual, aceptación de términos, mensaje de ayuda y respuesta simulada al enviar (*\\\"Gracias, revisaremos tu solicitud y te contactaremos.\\\"*).\\n- **CTA final:** Banner oscuro con enlace a `/empresas` (*\\\"¿Ya eres viajero? Explora los negocios publicados\\\"*) y *\\\"Volver a Rutiva\\\"*.\"},{\"suggestion\":\"Ver versión móvil (390 px)\"},{\"suggestion\":\"Diseñar la pantalla de ejemplos de fichas (/empresas)\"},{\"suggestion\":\"Ajustar textos o estilos del formulario\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Rutiva Editorial",
+                    "styleGuidelines": "## Brand & Style\n\nEste sistema de diseño da forma a **Rutiva**, una plataforma de turismo y exploración enfocada en Piura, Perú, dirigida a viajeros peruanos y nacionales que buscan descubrir rutas auténticas, gastronomía local y paisajes costeros o serranos con información confiable.\n\nLa personalidad de la marca combina un espíritu **editorial, aventurero, confiable y cercano**. La interfaz debe evocar la calidez de una guía de viaje impresa contemporánea: invita a explorar con calma, transmite seguridad en la planificación y celebra la identidad regional sin caer en clichés turísticos.\n\nEl estilo visual fusiona **Minimalismo Editorial** con **Moderno Corporativo**:\n- **Minimalismo Editorial:** Amplio espacio negativo sobre fondos crema cálidos, tipografía con serifa de alto contraste para titulares que narran historias y jerarquías claras de lectura.\n- **Moderno Corporativo:** Estructura funcional con barra lateral oscura de alto contraste, tarjetas limpias con bordes definidos, iconografía lineal uniforme y estados interactivos accesibles que garantizan una navegación fluida en cualquier dispositivo.\n\n## Layout & Spacing\n\nEl sistema utiliza una **cuadrícula fluida de 12 columnas** que se adapta al área de contenido principal junto a la barra lateral de navegación fija en escritorio.\n\n### Ritmo y adaptación por dispositivo\n- **Escritorio (>= 1024 px):** Barra lateral fija a la izquierda (`forest-deep`) y cuadrícula fluida de 12 columnas con canaletas (`gutter`) de `1.5rem` (24 px) y márgenes exteriores (`margin`) de `2rem` (32 px). Las tarjetas de rutas suelen ocupar 4 o 6 columnas.\n- **Tableta (768 px - 1023 px):** La barra lateral se colapsa en un cajón deslizable (drawer) o barra compacta. La cuadrícula pasa a 8 columnas manteniendo `gutter` de `1.5rem` y `margin` de `1.5rem`.\n- **Móvil (< 768 px):** Navegación superior compacta o barra inferior. Cuadrícula de 4 columnas con `gutter` de `1rem` (16 px) y `margin` de `1rem` (16 px). Las tarjetas se apilan en una sola columna de ancho completo.\n\n### Escala de espaciado\n- `space-xs` (`0.25rem` / 4 px): Separación mínima entre iconos y texto en insignias o chips.\n- `space-sm` (`0.5rem` / 8 px): Espacio entre elementos relacionados dentro de un mismo grupo (ej. título y subtítulo).\n- `space-md` (`1rem` / 16 px): Relleno interno estándar de botones, campos de texto y separación entre elementos de lista.\n- `space-lg` (`1.5rem` / 24 px): Relleno interno de tarjetas y separación entre bloques de contenido.\n- `space-xl` (`2rem` / 32 px): Separación entre secciones editoriales principales.\n\n## Elevation & Depth\n\nLa jerarquía visual se construye mediante **superficies tonales contrastadas**, **bordes sutiles de 1 px** y **sombras ambientales suaves** que aportan ligereza sin recargar la estética editorial.\n\n- **Nivel 0 (Lienzo):** Fondo `cream` (`#FBF9F2`) sin sombras.\n- **Nivel 1 (Tarjetas y Contenedores):** Superficie `white` (`#FFFFFF`) con borde de 1 px sólido en `border` (`#C1C8C7`) y sombra ambiental difusa (`0 4px 16px rgba(3, 29, 26, 0.06)`).\n- **Nivel 2 (Elementos interactivos en hover / Menús desplegables):** La sombra se intensifica ligeramente (`0 8px 24px rgba(3, 29, 26, 0.10)`) manteniendo el borde definido.\n- **Nivel 3 (Modales y Cajones de navegación):** Sombra profunda (`0 16px 40px rgba(3, 29, 26, 0.16)`) acompañada de un velo translúcido sobre el contenido inferior.\n\n## Components\n\nTodos los componentes deben cumplir con un **área táctil mínima de 44 × 44 px**, utilizar **iconografía SVG lineal con trazo de 1.75 px** (`stroke-linecap=\"round\"`, `stroke-linejoin=\"round\"`) y presentar estados accesibles claros:\n- **Hover:** Cambio sutil de tono o elevación.\n- **Foco visible (`:focus-visible`):** Anillo exterior de 2 px sólido en `amber-vivid` (`#F28C18`) con desplazamiento de 2 px.\n- **Seleccionado:** Fondo `primary-container` (`#173534`) en barra lateral o borde `amber-vivid` en tarjetas/chips.\n- **Deshabilitado:** Opacidad al 45 %, cursor `not-allowed` y sin respuesta al puntero.\n\n### Componentes principales\n- **Botones:**\n  - *Primario:* Fondo `amber-vivid` (`#F28C18`), texto `ink` (`#1B1C18`) en `label-lg` (Poppins 600), altura mínima 44 px, radio 12 px. Hover en `amber-gold` (`#F5A623`).\n  - *Secundario:* Fondo `white`, borde 1 px `border` (`#C1C8C7`), texto `forest-base` (`#062726`).\n  - *Terciario / Ghost:* Sin fondo ni borde, texto `forest-base` con subrayado sutil o fondo `cream` en hover.\n- **Tarjetas de Destino y Ruta:** Superficie `white`, radio de **24 px**, borde 1 px `border` (`#C1C8C7`), sombra suave y relleno interno `space-lg` (24 px). Incluyen imagen superior recortada al radio de la tarjeta, título en `Playfair Display 700` (`headline-md`), metadatos en `muted` y chip de categoría.\n- **Chips de Categoría y Filtro:** Altura mínima 36 px (con área táctil de 44 px), forma de píldora, borde 1 px `border`. En estado seleccionado utilizan `forest-base` (`#062726`) con texto `white`, o colores semánticos (`emerald`, `sky`, `purple`) en variantes informativas.\n- **Campos de Entrada (Inputs):** Fondo `white`, borde 1 px `border` (`#C1C8C7`), altura mínima 44 px, radio 12 px, texto `ink` y placeholder en `muted`. En foco muestran borde `forest-base` y anillo `amber-vivid`.\n- **Checkboxes y Radio Buttons:** Área táctil de 44 × 44 px centrada sobre el control visual de 20 × 20 px. Borde 1.5 px en `border`, estado marcado en `amber-vivid` o `forest-base` con icono de verificación blanco.\n- **Listas y Barra Lateral:** Ítems de navegación en la barra lateral (`forest-deep` `#031D1A`) con altura mínima 44 px, icono lineal de 1.75 px y texto en `white`. El ítem activo se destaca con fondo `primary-container` (`#173534`) e indicador lateral en `amber-vivid`.",
+                    "theme": {
+                      "bodyFontFamily": "Poppins",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#062726",
+                      "font": "PLAYFAIR_DISPLAY",
+                      "headlineFont": "PLAYFAIR_DISPLAY",
+                      "headlineFontFamily": "Playfair Display",
+                      "labelFontFamily": "Poppins",
+                      "namedColors": {
+                        "background": "#fbf9f2",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f3f1ea",
+                        "inverse_primary": "#accdcb",
+                        "inverse_surface": "#30312c",
+                        "on_background": "#1b1c18",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#70908e",
+                        "on_primary_fixed": "#00201f",
+                        "on_primary_fixed_variant": "#2e4c4b",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#653600",
+                        "on_secondary_fixed": "#2e1500",
+                        "on_secondary_fixed_variant": "#6c3a00",
+                        "on_surface": "#1b1c18",
+                        "on_surface_variant": "#414847",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#41987a",
+                        "on_tertiary_fixed": "#002116",
+                        "on_tertiary_fixed_variant": "#00513c",
+                        "outline": "#717878",
+                        "outline_variant": "#c1c8c7",
+                        "primary": "#000f0f",
+                        "primary_container": "#062726",
+                        "primary_fixed": "#c8e9e7",
+                        "primary_fixed_dim": "#accdcb",
+                        "secondary": "#8e4e00",
+                        "secondary_container": "#fd9423",
+                        "secondary_fixed": "#ffdcc1",
+                        "secondary_fixed_dim": "#ffb779",
+                        "surface": "#fbf9f2",
+                        "surface_bright": "#fbf9f2",
+                        "surface_container": "#f0eee7",
+                        "surface_container_high": "#eae8e1",
+                        "surface_container_highest": "#e4e2dc",
+                        "surface_container_low": "#f5f4ed",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#dcdad3",
+                        "surface_tint": "#466462",
+                        "surface_variant": "#e4e2dc",
+                        "tertiary": "#000f09",
+                        "tertiary_container": "#00281c",
+                        "tertiary_fixed": "#9cf4d1",
+                        "tertiary_fixed_dim": "#81d7b6"
+                      },
+                      "overrideNeutralColor": "#fbf9f2",
+                      "overridePrimaryColor": "#062726",
+                      "overrideSecondaryColor": "#f28c18",
+                      "overrideTertiaryColor": "#1b7a5e",
+                      "roundness": "ROUND_EIGHT",
+                      "spacing": {
+                        "gutter": "1.5rem",
+                        "margin": "2rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "16px",
+                          "fontWeight": "400",
+                          "lineHeight": "24px"
+                        },
+                        "body-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "14px",
+                          "fontWeight": "400",
+                          "lineHeight": "22px"
+                        },
+                        "display-lg": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "48px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "56px"
+                        },
+                        "display-lg-mobile": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "32px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-lg": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "36px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "44px"
+                        },
+                        "headline-lg-mobile": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "28px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "36px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "24px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Playfair Display",
+                          "fontSize": "20px",
+                          "fontWeight": "700",
+                          "lineHeight": "28px"
+                        },
+                        "label-lg": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "14px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "20px"
+                        },
+                        "label-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "12px",
+                          "fontWeight": "500",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "16px"
+                        },
+                        "label-sm": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "11px",
+                          "fontWeight": "700",
+                          "letterSpacing": "0.04em",
+                          "lineHeight": "14px"
+                        },
+                        "title-md": {
+                          "fontFamily": "Poppins",
+                          "fontSize": "18px",
+                          "fontWeight": "600",
+                          "lineHeight": "26px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/64ff6db6c95044dbbc6dc308e053830c",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "5940",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/17988550829546362783/files/7b762e6d0e3f4493b991dbf3847edb9e:download",
+                  "mimeType": "text/html",
+                  "name": "projects/17988550829546362783/files/7b762e6d0e3f4493b991dbf3847edb9e"
+                },
+                "id": "e0cf2b1f6a1a452b8671b0cd98f87f63",
+                "name": "projects/17988550829546362783/screens/e0cf2b1f6a1a452b8671b0cd98f87f63",
+                "prompt": "Diseña la pantalla de alta fidelidad \"Para negocios\" para Rutiva, plataforma editorial de turismo y exploración en Piura, Perú.\n\nUsa el mismo shell visual de Rutiva:\n- Sidebar oscuro verde profundo (#031D1A / #062726) a la izquierda (240 px) con isotipo y título \"Rutiva / Piura, Perú\", y navegación: Inicio, Explorar, Mapa, Rutas, Exploradores, Mi Álbum, Stickers, Comunidad, Empresas (activa), Perfil.\n- Topbar de 56 px con indicador de ubicación \"Piura\", icono de notificaciones y avatar de perfil.\n- Contenido sobre fondo crema #FBF9F2, ancho máximo 1200 px, márgenes de 24 px.\n- En móvil (390 px), el sidebar se colapsa, las tarjetas y el formulario pasan a una columna, botones a ancho completo y se muestra el BottomNavBar de 5 pestañas.\n- Tarjetas blancas (#FFFFFF) con radio de 24 px, borde de 1 px #C1C8C7 y sombras suaves. Iconos SVG lineales con trazo 1.75. Tipografía Playfair Display 700 para títulos y Poppins 400/500/600/700 para interfaz.\n\nEstructura y contenido exacto en español:\n1. Header:\n   - Eyebrow: \"Para negocios\"\n   - Título (Playfair Display 700): \"Haz que tu negocio sea parte de Rutiva\"\n   - Descripción: \"Publica tu ficha, muestra tus servicios y recibe visitantes que ya están planificando su viaje por Piura.\"\n   - Acciones: botón secundario \"Ver ejemplos\" y botón primario naranja (#F28C18) \"Solicitar acceso\".\n\n2. Fila de tres beneficios (3 tarjetas):\n   - \"Ficha con tu información\": icono, título y texto breve.\n   - \"Visitas que ya buscan\": icono, título y texto breve.\n   - \"Sin costo para empezar\": icono, título y texto breve.\n\n3. Sección \"Cómo funciona\" con 4 pasos numerados:\n   - 01. Crea tu perfil\n   - 02. Sube fotos y servicios\n   - 03. Recibe consultas\n   - 04. Mejora con feedback\n   Cada paso con descripción clara y una nota destacando que la ficha puede actualizarse cuando quieras.\n\n4. Sección \"Qué puedes publicar\" con 6 categorías (grid de tarjetas):\n   - Restaurantes (ejemplos de servicios: carta regional, reservas, horarios)\n   - Transporte (ejemplos: traslados, rutas locales, tarifas referenciales)\n   - Tours (ejemplos: guiados de día completo, salidas grupales)\n   - Alojamiento (ejemplos: hospedajes, cabañas, disponibilidad)\n   - Artesanía (ejemplos: cerámica, paja toquilla, punto de venta)\n   - Talleres (ejemplos: clases vivenciales, experiencias culturales)\n   Cada categoría con icono lineal y ejemplos de servicios.\n\n5. Sección \"Elige el formato que necesitas\" con 3 opciones comparativas (sin precios oficiales ni cifras de retorno):\n   - Ficha básica (incluidos claros + botón \"Elegir este formato\")\n   - Ficha completa (destacada visualmente, incluidos claros + botón \"Elegir este formato\")\n   - Taller o tour (incluidos claros + botón \"Elegir este formato\")\n\n6. Formulario de interés (tarjeta editorial):\n   - Campos: Nombre del negocio, Categoría (select), Correo, WhatsApp, Descripción breve (textarea), casilla de aceptación de términos.\n   - Mensaje de ayuda claro.\n   - Botón primario \"Enviar solicitud\".\n   - Interactividad JS: al enviar el formulario, mostrar un mensaje de éxito simulado: \"Gracias, revisaremos tu solicitud y te contactaremos.\"\n\n7. CTA final (banner oscuro #031D1A):\n   - \"¿Ya eres viajero? Explora los negocios publicados\" enlazado a /empresas, y botón/enlace \"Volver a Rutiva\" al inicio.\n\nRestricciones: No incluir cifras de retorno, testimonios inventados, precios oficiales ni promesas de resultados. Áreas táctiles mínimas de 44 px y estados hover, focus, seleccionado y disabled bien definidos.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/17988550829546362783/files/787d5fee85e8445da445433221d4c0f6:download",
+                  "name": "projects/17988550829546362783/files/787d5fee85e8445da445433221d4c0f6"
+                },
+                "theme": {
+                  "bodyFontFamily": "Poppins",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#062726",
+                  "font": "PLAYFAIR_DISPLAY",
+                  "headlineFont": "PLAYFAIR_DISPLAY",
+                  "headlineFontFamily": "Playfair Display",
+                  "labelFontFamily": "Poppins",
+                  "namedColors": {
+                    "background": "#fbf9f2",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f3f1ea",
+                    "inverse_primary": "#accdcb",
+                    "inverse_surface": "#30312c",
+                    "on_background": "#1b1c18",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#70908e",
+                    "on_primary_fixed": "#00201f",
+                    "on_primary_fixed_variant": "#2e4c4b",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#653600",
+                    "on_secondary_fixed": "#2e1500",
+                    "on_secondary_fixed_variant": "#6c3a00",
+                    "on_surface": "#1b1c18",
+                    "on_surface_variant": "#414847",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#41987a",
+                    "on_tertiary_fixed": "#002116",
+                    "on_tertiary_fixed_variant": "#00513c",
+                    "outline": "#717878",
+                    "outline_variant": "#c1c8c7",
+                    "primary": "#000f0f",
+                    "primary_container": "#062726",
+                    "primary_fixed": "#c8e9e7",
+                    "primary_fixed_dim": "#accdcb",
+                    "secondary": "#8e4e00",
+                    "secondary_container": "#fd9423",
+                    "secondary_fixed": "#ffdcc1",
+                    "secondary_fixed_dim": "#ffb779",
+                    "surface": "#fbf9f2",
+                    "surface_bright": "#fbf9f2",
+                    "surface_container": "#f0eee7",
+                    "surface_container_high": "#eae8e1",
+                    "surface_container_highest": "#e4e2dc",
+                    "surface_container_low": "#f5f4ed",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#dcdad3",
+                    "surface_tint": "#466462",
+                    "surface_variant": "#e4e2dc",
+                    "tertiary": "#000f09",
+                    "tertiary_container": "#00281c",
+                    "tertiary_fixed": "#9cf4d1",
+                    "tertiary_fixed_dim": "#81d7b6"
+                  },
+                  "overrideNeutralColor": "#fbf9f2",
+                  "overridePrimaryColor": "#062726",
+                  "overrideSecondaryColor": "#f28c18",
+                  "overrideTertiaryColor": "#1b7a5e",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1.5rem",
+                    "margin": "2rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "22px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "48px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "56px"
+                    },
+                    "display-lg-mobile": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "32px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "24px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Playfair Display",
+                      "fontSize": "20px",
+                      "fontWeight": "700",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "12px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "11px",
+                      "fontWeight": "700",
+                      "letterSpacing": "0.04em",
+                      "lineHeight": "14px"
+                    },
+                    "title-md": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "18px",
+                      "fontWeight": "600",
+                      "lineHeight": "26px"
+                    }
+                  }
+                },
+                "title": "Para negocios — Rutiva",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "He diseñado la pantalla **\"Para negocios — Rutiva\"** (`Para negocios — Rutiva`) manteniendo el shell editorial, la paleta verde bosque y crema (`#FBF9F2`), y la tipografía **Playfair Display + Poppins** del sistema de diseño de Rutiva.\n\n### Lo que incluye el diseño:\n- **Shell y navegación consistente:** Sidebar oscuro de 240 px con la pestaña **Empresas** activa, topbar de 56 px con indicador de *Piura*, notificaciones y perfil, y soporte responsivo para móvil (390 px) con bottom tab bar de 5 pestañas.\n- **Header editorial:** Eyebrow *\"Para negocios\"*, título *\"Haz que tu negocio sea parte de Rutiva\"*, descripción y acciones (*Ver ejemplos* y *Solicitar acceso*).\n- **Beneficios clave:** Tres tarjetas (*Ficha con tu información*, *Visitas que ya buscan* y *Sin costo para empezar*) con iconografía lineal y jerarquía clara.\n- **Cómo funciona:** Cuatro pasos numerados (*Crea tu perfil*, *Sube fotos y servicios*, *Recibe consultas*, *Mejora con feedback*) junto con la nota de actualización flexible en cualquier momento.\n- **Qué puedes publicar:** Grid de 6 categorías (*Restaurantes, Transporte, Tours, Alojamiento, Artesanía y Talleres*) con ejemplos concretos de servicios.\n- **Elige el formato que necesitas:** Comparación visual de tres opciones (*Ficha básica*, *Ficha completa* destacada y *Taller o tour*) sin precios oficiales ni promesas de resultados.\n- **Formulario de interés:** Campos completos con validación visual, aceptación de términos, mensaje de ayuda y respuesta simulada al enviar (*\"Gracias, revisaremos tu solicitud y te contactaremos.\"*).\n- **CTA final:** Banner oscuro con enlace a `/empresas` (*\"¿Ya eres viajero? Explora los negocios publicados\"*) y *\"Volver a Rutiva\"*."
+        },
+        {
+          "suggestion": "Ver versión móvil (390 px)"
+        },
+        {
+          "suggestion": "Diseñar la pantalla de ejemplos de fichas (/empresas)"
+        },
+        {
+          "suggestion": "Ajustar textos o estilos del formulario"
+        }
+      ],
+      "projectId": "17988550829546362783",
+      "sessionId": "16383742132323562999"
+    }
+  }
+}
