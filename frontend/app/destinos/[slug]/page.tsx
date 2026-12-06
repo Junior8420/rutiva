@@ -1,0 +1,238 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Icon, type IconName } from "@/components/app/Icon";
+import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Rating } from "@/components/ui/Rating";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { DestinationCard } from "@/components/modules/DestinationCard";
+import {
+  CATEGORY_META,
+  DESTINOS,
+  DESTINATION_DETAIL,
+  getDestination,
+} from "@/lib/rutivaData";
+
+export function generateStaticParams() {
+  return DESTINOS.map((destination) => ({ slug: destination.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const destination = getDestination(slug);
+  return {
+    title: destination ? `${destination.name} · Rutiva` : "Destino · Rutiva",
+    description: destination?.description,
+  };
+}
+
+function Fact({ icon, label, value }: { icon: IconName; label: string; value: string }) {
+  return (
+    <div className="rounded-2xl bg-surface-container-low p-3">
+      <div className="flex items-center gap-2 text-on-surface-variant">
+        <Icon name={icon} className="h-4 w-4 shrink-0" />
+        <span className="text-label-sm">{label}</span>
+      </div>
+      <p className="mt-1 text-sm font-semibold text-on-surface">{value}</p>
+    </div>
+  );
+}
+
+export default async function DestinoPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const destination = getDestination(slug);
+  if (!destination) notFound();
+
+  const detail = DESTINATION_DETAIL[slug] ?? {
+    stops: [],
+    gallery: [destination.image],
+    reviews: [],
+  };
+  const category = CATEGORY_META[destination.category];
+  const gallery = detail.gallery.length > 0 ? detail.gallery : [destination.image];
+  const related = DESTINOS.filter((item) => item.slug !== destination.slug).slice(0, 3);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        backHref="/destinos"
+        backLabel="Destinos"
+        eyebrow={category.label}
+        title={destination.name}
+        description={destination.description}
+        actions={
+          <>
+            <Button
+              href={`/planificador?destino=${destination.slug}`}
+              icon={<Icon name="route" className="h-4 w-4" />}
+            >
+              Planificar
+            </Button>
+            <Button href="/mapa" variant="outline" icon={<Icon name="map" className="h-4 w-4" />}>
+              Mapa
+            </Button>
+          </>
+        }
+      />
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:row-span-2">
+              <Image
+                src={gallery[0]}
+                alt={destination.alt}
+                fill
+                sizes="(min-width:1024px) 66vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            {gallery.slice(1, 3).map((src, index) => (
+              <div
+                key={`${src}-${index}`}
+                className="relative aspect-[4/3] overflow-hidden rounded-2xl"
+              >
+                <Image
+                  src={src}
+                  alt={`${destination.name} · vista ${index + 2}`}
+                  fill
+                  sizes="(min-width:1024px) 33vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside className="flex flex-col gap-4 lg:col-span-4">
+          <div className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge variant="amber">
+                <Icon name={category.icon} className="h-3.5 w-3.5" />
+                {category.label}
+              </Badge>
+              <Rating value={destination.rating} reviews={destination.reviews} />
+            </div>
+            <h2 className="mt-3 text-title-md text-on-surface">{destination.subtitle}</h2>
+            <p className="mt-1 text-body-sm text-on-surface-variant">
+              {destination.location} · {destination.duration}
+            </p>
+
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Fact icon="clock" label="Duración" value={destination.duration} />
+              <Fact icon="wallet" label="Presupuesto" value={destination.price} />
+              <Fact icon="pin" label="Ubicación" value={destination.location} />
+              <Fact icon="star" label="Calificación" value={`${destination.rating} · ${destination.reviews}`} />
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {destination.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full bg-surface-container-low px-2.5 py-1 text-label-sm text-on-surface-variant"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-primary p-5 text-on-primary shadow-md">
+            <h2 className="text-title-md text-white">Planifica este viaje</h2>
+            <p className="mt-1 text-body-sm text-on-primary-container">
+              Recibe un itinerario con paradas, horarios y presupuesto estimado.
+            </p>
+            <Button
+              className="mt-4 w-full"
+              href={`/planificador?destino=${destination.slug}`}
+              icon={<Icon name="route" className="h-4 w-4" />}
+            >
+              Generar ruta
+            </Button>
+          </div>
+        </aside>
+      </div>
+
+      <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
+        <SectionHeader
+          title="Itinerario sugerido"
+          description="Una propuesta flexible para organizar tu visita."
+          icon="route"
+          actionLabel="Ajustar en el planificador"
+          href="/planificador"
+        />
+        <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {detail.stops.map((stop, index) => (
+            <li
+              key={`${stop.time}-${stop.name}`}
+              className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tertiary-container text-label-sm font-semibold text-on-tertiary-container">
+                  {index + 1}
+                </span>
+                <span className="text-label-sm font-semibold text-on-surface-variant">{stop.time}</span>
+              </div>
+              <p className="mt-2 text-title-md text-on-surface">{stop.name}</p>
+              {stop.note ? (
+                <p className="mt-1 text-body-sm text-on-surface-variant">{stop.note}</p>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
+        <SectionHeader
+          title="Reseñas"
+          description="Opiniones de viajeros que ya visitaron este lugar."
+          icon="star"
+        />
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {detail.reviews.map((review) => (
+            <div
+              key={review.name}
+              className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
+            >
+              <div className="flex items-center gap-2">
+                <Avatar name={review.name} tone={review.tone} className="h-9 w-9 text-[10px]" />
+                <div className="min-w-0">
+                  <p className="text-label-sm text-on-surface">{review.name}</p>
+                  <Rating value={review.rating} />
+                </div>
+              </div>
+              <p className="mt-1 text-label-sm text-on-surface-variant">{review.date}</p>
+              <p className="mt-2 text-body-sm leading-5 text-on-surface">{review.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <SectionHeader
+          title="Destinos cercanos"
+          description="Ideas para combinar con esta visita."
+          icon="compass"
+          actionLabel="Ver todos"
+          href="/destinos"
+        />
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {related.map((item) => (
+            <DestinationCard key={item.slug} destination={item} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

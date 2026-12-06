@@ -1,0 +1,35 @@
+import { AlbumCard } from "@/components/home/AlbumCard";
+import { CategoryGrid } from "@/components/home/CategoryGrid";
+import { HomeHero } from "@/components/home/HomeHero";
+import { MapCard } from "@/components/home/MapCard";
+import { PlannerCard } from "@/components/home/PlannerCard";
+import { RouteCard } from "@/components/home/RouteCard";
+import { StickerCollection } from "@/components/home/StickerCollection";
+
+export default function Home() {
+  return (
+    <div className="flex flex-col gap-4 sm:gap-6">
+      <HomeHero />
+      <CategoryGrid />
+
+      <section className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-6">
+          <RouteCard />
+        </div>
+        <div className="flex flex-col gap-4 lg:col-span-6 lg:gap-6">
+          <MapCard />
+          <PlannerCard />
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-6">
+          <StickerCollection />
+        </div>
+        <div className="lg:col-span-6">
+          <AlbumCard />
+        </div>
+      </section>
+    </div>
+  );
+}

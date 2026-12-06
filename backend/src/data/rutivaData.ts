@@ -1,0 +1,767 @@
+type IconName = string;
+
+export type Category = "cultura" | "gastronomia" | "playas" | "naturaleza" | "motero";
+
+export const CATEGORY_META: Record<
+  Category,
+  { label: string; icon: IconName; className: string; image: string; description: string }
+> = {
+  cultura: {
+    label: "Cultura",
+    icon: "landmark",
+    className: "bg-amber-vivid text-forest-deep",
+    image: "/images/rutiva/cultura.jpg",
+    description: "Historia, arquitectura y tradición de Piura.",
+  },
+  gastronomia: {
+    label: "Gastronomía",
+    icon: "utensils",
+    className: "bg-amber-gold text-forest-deep",
+    image: "/images/rutiva/gastronomia.jpg",
+    description: "Sabores norteños, mercados y restaurantes.",
+  },
+  playas: {
+    label: "Playas",
+    icon: "sun",
+    className: "bg-sky-accent text-forest-deep",
+    image: "/images/rutiva/playas.jpg",
+    description: "Mares, atardeceres y descanso junto al mar.",
+  },
+  naturaleza: {
+    label: "Naturaleza",
+    icon: "mountain",
+    className: "bg-emerald-vivid text-on-primary",
+    image: "/images/rutiva/naturaleza.jpg",
+    description: "Cataratas, cerros y paisajes de sierra.",
+  },
+  motero: {
+    label: "Modo Motero",
+    icon: "motorcycle",
+    className: "bg-purple-accent text-on-primary",
+    image: "/images/rutiva/motero.jpg",
+    description: "Rutas, paradas y aventura en dos ruedas.",
+  },
+};
+
+export interface Stop {
+  time: string;
+  name: string;
+  note?: string;
+}
+
+export interface Review {
+  name: string;
+  tone: number;
+  rating: number;
+  date: string;
+  text: string;
+}
+
+export interface Destination {
+  slug: string;
+  name: string;
+  category: Category;
+  subtitle: string;
+  location: string;
+  image: string;
+  alt: string;
+  rating: number;
+  reviews: number;
+  duration: string;
+  price: string;
+  description: string;
+  tags: string[];
+  featured?: boolean;
+}
+
+export interface DestinationDetail {
+  stops: Stop[];
+  gallery: string[];
+  reviews: Review[];
+}
+
+export interface Post {
+  id: string;
+  author: string;
+  handle: string;
+  avatarTone: number;
+  image?: string;
+  imageAlt?: string;
+  text: string;
+  location?: string;
+  time: string;
+  likes: number;
+  comments: number;
+  shares: number;
+  tags: string[];
+  kind: "explorador" | "comunidad";
+  pinned?: boolean;
+}
+
+export interface Business {
+  slug: string;
+  name: string;
+  type: string;
+  category: Category | "servicio";
+  image: string;
+  alt: string;
+  rating: number;
+  reviews: number;
+  price: string;
+  address: string;
+  hours: string;
+  description: string;
+  tags: string[];
+  services: string[];
+}
+
+export interface Album {
+  id: string;
+  title: string;
+  trip: string;
+  date: string;
+  cover: string;
+  photos: string[];
+}
+
+export interface Sticker {
+  id: string;
+  name: string;
+  description: string;
+  icon: IconName;
+  unlocked: boolean;
+  category: string;
+}
+
+export const DESTINOS: Destination[] = [
+  {
+    slug: "plaza-armas",
+    name: "Plaza de Armas de Piura",
+    category: "cultura",
+    subtitle: "El corazón histórico de la ciudad",
+    location: "Piura centro",
+    image: "/images/rutiva/cultura.jpg",
+    alt: "Plaza de Armas de Piura con arquitectura colonial",
+    rating: 4.9,
+    reviews: 214,
+    duration: "1 h",
+    price: "Gratis",
+    description:
+      "Camina por la plaza principal entre casonas coloridas, árboles y el reloj de la catedral. Es el mejor punto de partida para conocer el centro histórico y escuchar la vida de la ciudad.",
+    tags: ["Cultura", "Historia", "A pie"],
+    featured: true,
+  },
+  {
+    slug: "catacaos-catedral",
+    name: "Catedral de Catacaos",
+    category: "cultura",
+    subtitle: "Arquitectura y memoria del norte",
+    location: "Catacaos, Piura",
+    image: "/images/rutiva/route-cathedral.jpg",
+    alt: "Catedral de Catacaos bajo cielo soleado",
+    rating: 4.8,
+    reviews: 124,
+    duration: "2 h",
+    price: "S/ 15",
+    description:
+      "Una de las imágenes más reconocibles de la región. Visita la fachada, el interior y los alrededores antes de moverte hacia los talleres de cerámica del pueblo.",
+    tags: ["Cultura", "Catacaos", "Fotografía"],
+  },
+  {
+    slug: "museo-grau",
+    name: "Casa Museo Miguel Grau",
+    category: "cultura",
+    subtitle: "La vida de un héroe nacional",
+    location: "Piura centro",
+    image: "/images/rutiva/cultura.jpg",
+    alt: "Casa museo colonial en Piura",
+    rating: 4.7,
+    reviews: 86,
+    duration: "1 h",
+    price: "S/ 10",
+    description:
+      "Un recorrido por objetos, documentos y espacios que cuentan la historia del marino y militar peruano. Ideal si te interesa la historia local sin perder el ritmo de la ciudad.",
+    tags: ["Museo", "Historia", "Familia"],
+  },
+  {
+    slug: "playas-verloren",
+    name: "Playas de Verloren",
+    category: "playas",
+    subtitle: "Mar tranquilo y atardeceres largos",
+    location: "La Arena, Piura",
+    image: "/images/rutiva/playas.jpg",
+    alt: "Playa de Verloren con el mar y el cielo abierto",
+    rating: 4.8,
+    reviews: 154,
+    duration: "3 h",
+    price: "S/ 25",
+    description:
+      "Una playa tranquila para caminar, tomar el sol y disfrutar del atardecer. Lleva protección solar, agua y calzado para la arena; el transporte público llega con poca frecuencia.",
+    tags: ["Playas", "Aventura", "Atardecer"],
+  },
+  {
+    slug: "catarata-morropon",
+    name: "Catarata Escondida de Morropón",
+    category: "naturaleza",
+    subtitle: "Aguas frescas en la sierra",
+    location: "Morropón, Piura",
+    image: "/images/rutiva/album-catarata.jpg",
+    alt: "Catarata en la sierra de Piura",
+    rating: 4.9,
+    reviews: 98,
+    duration: "4 h",
+    price: "S/ 67",
+    description:
+      "Una caminata con paisajes cambiando desde el tráfico hasta el verde. Lleva calzado de caminata, agua y protección; el acceso puede depender del estado del camino.",
+    tags: ["Naturaleza", "Caminata", "Fotografía"],
+    featured: true,
+  },
+  {
+    slug: "cerro-culan",
+    name: "Cerro Culán",
+    category: "naturaleza",
+    subtitle: "Vistas abiertas sobre el valle",
+    location: "La Arena, Piura",
+    image: "/images/rutiva/naturaleza.jpg",
+    alt: "Cerro y paisaje natural de Piura",
+    rating: 4.7,
+    reviews: 72,
+    duration: "5 h",
+    price: "S/ 40",
+    description:
+      "Una salida para quienes prefieren el aire libre y las miradores. El recorrido es moderado; mejor ir temprano y evitar horas de mucho sol.",
+    tags: ["Naturaleza", "Senderismo", "Atardecer"],
+  },
+  {
+    slug: "tarapaca-centro",
+    name: "Tarapacá Centro",
+    category: "gastronomia",
+    subtitle: "Cocina norteña en el centro",
+    location: "Piura centro",
+    image: "/images/rutiva/gastronomia.jpg",
+    alt: "Plato típico piurano en un restaurante",
+    rating: 4.9,
+    reviews: 310,
+    duration: "1 h 30",
+    price: "S/ 85",
+    description:
+      "Una parada gastronómica para probar platos criollos y norteños. Pide la recomendación del día y revisa los horarios antes de ir, sobre todo en fin de semana.",
+    tags: ["Comida", "Restaurante", "Norteño"],
+  },
+  {
+    slug: "ruta-costera",
+    name: "Ruta Costera Verloren",
+    category: "motero",
+    subtitle: "Aventura en dos ruedas",
+    location: "Carretera PI-34",
+    image: "/images/rutiva/motero.jpg",
+    alt: "Motociclista en una ruta costera",
+    rating: 4.9,
+    reviews: 201,
+    duration: "6 h",
+    price: "S/ 120",
+    description:
+      "Un recorrido pensado para moto con paradas en miradores y alimentadores. Revisa el clima, el estado de la vía y lleva equipo de protección.",
+    tags: ["Moto", "Ruta", "Aventura"],
+  },
+  {
+    slug: "casona-grau",
+    name: "Casona de los Grau",
+    category: "cultura",
+    subtitle: "Arquitectura y historia vivencias",
+    location: "Piura centro",
+    image: "/images/rutiva/album-iglesia.jpg",
+    alt: "Casona histórica de Piura",
+    rating: 4.8,
+    reviews: 64,
+    duration: "1 h",
+    price: "S/ 12",
+    description:
+      "Una casona que muestra la vida doméstica y los espacios de una familia piurana. La visita es breve, pero muy recomendable si te gusta la arquitectura.",
+    tags: ["Cultura", "Arquitectura", "Historia"],
+  },
+  {
+    slug: "menu-piura",
+    name: "Menú del día en el centro",
+    category: "gastronomia",
+    subtitle: "Comida popular y buen precio",
+    location: "Piura centro",
+    image: "/images/rutiva/gastronomia.jpg",
+    alt: "Menú del día en un restaurante piurano",
+    rating: 4.7,
+    reviews: 142,
+    duration: "1 h",
+    price: "S/ 25",
+    description:
+      "Una opción práctica para comer sin prisas. Los menús cambian según el día; pregunta por el plato del chef y las porciones.",
+    tags: ["Comida", "Presupuesto", "Local"],
+  },
+];
+
+export const DESTINATION_DETAIL: Record<string, DestinationDetail> = {
+  "plaza-armas": {
+    stops: [
+      { time: "09:00", name: "Llegada a la plaza", note: "Revisa el mapa y elige el recorrido." },
+      { time: "09:30", name: "Catedral y arquitectura", note: "Tiempo libre para fotos." },
+      { time: "10:30", name: "Café en el centro", note: "Descansa y vuelve a la calle." },
+    ],
+    gallery: [
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/hero.jpg",
+    ],
+    reviews: [
+      { name: "Ana Torres", tone: 0, rating: 5, date: "12 nov 2026", text: "Un lugar perfecto para empezar el día. Muy bien ubicado y con buena luz para fotos." },
+      { name: "Marcos Vela", tone: 1, rating: 5, date: "03 nov 2026", text: "La plaza está llena de vida. Recomiendo ir temprano para evitar el calor." },
+      { name: "Sofía Ríos", tone: 2, rating: 4, date: "21 oct 2026", text: "Bien para una caminata corta. Los alrededores son ideales para combinaciones." },
+    ],
+  },
+  "catacaos-catedral": {
+    stops: [
+      { time: "09:00", name: "Catedral", note: "Visita exterior e interior." },
+      { time: "10:30", name: "Talleres de cerámica", note: "Conoce la tradición local." },
+      { time: "12:00", name: "Parada en el centro", note: "Almuerzo cerca." },
+    ],
+    gallery: [
+      "/images/rutiva/route-cathedral.jpg",
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/album-costa.jpg",
+    ],
+    reviews: [
+      { name: "Jorge Paredes", tone: 3, rating: 5, date: "18 nov 2026", text: "La catedral es imponente. La combinación con los talleres es muy completa." },
+      { name: "Lucía Mamani", tone: 4, rating: 5, date: "07 nov 2026", text: "Llegamos temprano y hubo menos gente. Recomendado." },
+      { name: "Andrés Córdova", tone: 0, rating: 4, date: "29 oct 2026", text: "Bonita visita. El precio es accesible y la ubicación céntrica." },
+    ],
+  },
+  "museo-grau": {
+    stops: [
+      { time: "10:00", name: "Recepción", note: "Entrada y material de visita." },
+      { time: "10:30", name: "Recorrido por la casa", note: "Ocupa unas 40 minutos." },
+      { time: "11:15", name: "Preguntas y café", note: "Zona de descanso." },
+    ],
+    gallery: [
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/route-cathedral.jpg",
+    ],
+    reviews: [
+      { name: "Camila Núñez", tone: 1, rating: 5, date: "09 nov 2026", text: "La visita es muy didáctica. Ideal para ir con familia." },
+      { name: "Tomas Rea", tone: 2, rating: 4, date: "15 oct 2026", text: "Poca gente y buen detalle. Lleva calzado cómodo." },
+    ],
+  },
+  "playas-verloren": {
+    stops: [
+      { time: "10:00", name: "Llegada a la playa", note: "Busca sombra y agua." },
+      { time: "11:00", name: "Caminata costera", note: "Lleva calzado para la arena." },
+      { time: "16:00", name: "Atardecer", note: "La mejor hora para quedarse." },
+    ],
+    gallery: [
+      "/images/rutiva/playas.jpg",
+      "/images/rutiva/album-costa.jpg",
+      "/images/rutiva/hero.jpg",
+    ],
+    reviews: [
+      { name: "Ana Torres", tone: 0, rating: 5, date: "20 nov 2026", text: "El atardecer es increíble. Lleva protección solar y agua." },
+      { name: "Marcos Vela", tone: 1, rating: 4, date: "11 nov 2026", text: "Tranquila y bien para descansar. El transporte es limitado." },
+    ],
+  },
+  "catarata-morropon": {
+    stops: [
+      { time: "08:00", name: "Salida temprana", note: "Evita el calor del mediodía." },
+      { time: "10:30", name: "Caminata a la catarata", note: "Calzado adecuado." },
+      { time: "13:00", name: "Almuerzo en Morropón", note: "Prueba la comida local." },
+    ],
+    gallery: [
+      "/images/rutiva/album-catarata.jpg",
+      "/images/rutiva/naturaleza.jpg",
+      "/images/rutiva/playas.jpg",
+    ],
+    reviews: [
+      { name: "Sofía Ríos", tone: 2, rating: 5, date: "25 nov 2026", text: "La caminata es placentera. Lleva agua y no te acerques a las rocas muy cerca del agua." },
+      { name: "Jorge Paredes", tone: 3, rating: 5, date: "14 nov 2026", text: "Vista increíble. Conviene ir con alguien que conozca el trayecto." },
+    ],
+  },
+  "cerro-culan": {
+    stops: [
+      { time: "07:30", name: "Inicio del recorrido", note: "Salida temprana." },
+      { time: "10:00", name: "Mirador superior", note: "Descansa y toma fotos." },
+      { time: "13:00", name: "Regreso", note: "Lleva suficiente agua." },
+    ],
+    gallery: [
+      "/images/rutiva/naturaleza.jpg",
+      "/images/rutiva/album-catarata.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+    ],
+    reviews: [
+      { name: "Lucía Mamani", tone: 4, rating: 5, date: "02 nov 2026", text: "Las vistas valen la pena. El camino no es muy técnico, pero requiere esfuerzo." },
+      { name: "Andrés Córdova", tone: 0, rating: 4, date: "28 oct 2026", text: "Buena actividad al aire libre. Ve temprano para evitar el sol." },
+    ],
+  },
+  "tarapaca-centro": {
+    stops: [
+      { time: "13:00", name: "Llegada", note: "Revisa el menú del día." },
+      { time: "14:00", name: "Pedido recomendado", note: "Pregunta por el plato del chef." },
+      { time: "15:00", name: "Paseo por el centro", note: "Combina con la plaza." },
+    ],
+    gallery: [
+      "/images/rutiva/gastronomia.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/cultura.jpg",
+    ],
+    reviews: [
+      { name: "Camila Núñez", tone: 1, rating: 5, date: "16 nov 2026", text: "La comida fue rica y la atención amable. Ideal para una comida familiar." },
+      { name: "Tomas Rea", tone: 2, rating: 5, date: "04 nov 2026", text: "Probé el plato del día. Buen precio y buen sabor." },
+    ],
+  },
+  "ruta-costera": {
+    stops: [
+      { time: "08:00", name: "Salida en moto", note: "Revisa el clima y la vía." },
+      { time: "10:30", name: "Mirador", note: "Parada corta y fotos." },
+      { time: "14:00", name: "Almuerzo", note: "Lleva suficiente agua." },
+    ],
+    gallery: [
+      "/images/rutiva/motero.jpg",
+      "/images/rutiva/playas.jpg",
+      "/images/rutiva/album-costa.jpg",
+    ],
+    reviews: [
+      { name: "Jorge Paredes", tone: 3, rating: 5, date: "19 nov 2026", text: "La ruta es emocionante. Usa equipo de protección y revisa el estado del asfalto." },
+      { name: "Lucía Mamani", tone: 4, rating: 4, date: "08 nov 2026", text: "Buen recorrido, pero hay tramos con menos señalización." },
+    ],
+  },
+  "casona-grau": {
+    stops: [
+      { time: "11:00", name: "Ingreso", note: "Recibe la guía." },
+      { time: "11:30", name: "Recorrido por los espacios", note: "Duración aproximada." },
+      { time: "12:15", name: "Preguntas", note: "Zona de descanso." },
+    ],
+    gallery: [
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/route-cathedral.jpg",
+    ],
+    reviews: [
+      { name: "Sofía Ríos", tone: 2, rating: 5, date: "21 nov 2026", text: "Muy bien cuidado y con buena narrativa. Recomendado para una visita corta." },
+    ],
+  },
+  "menu-piura": {
+    stops: [
+      { time: "13:00", name: "Menú del día", note: "Pregunta por el disponible." },
+      { time: "14:00", name: "Café", note: "Desayuno o merienda." },
+    ],
+    gallery: [
+      "/images/rutiva/gastronomia.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/cultura.jpg",
+    ],
+    reviews: [
+      { name: "Camila Núñez", tone: 1, rating: 5, date: "10 nov 2026", text: "Buena relación precio-cantidad. Ideal para una comida rápida." },
+      { name: "Tomas Rea", tone: 2, rating: 4, date: "30 oct 2026", text: "La comida cumple. Ve con antecedente, los sitios populares se llenan." },
+    ],
+  },
+};
+
+export const POSTS: Post[] = [
+  {
+    id: "p1",
+    author: "Ana Torres",
+    handle: "@ana.torres",
+    avatarTone: 0,
+    image: "/images/rutiva/album-catarata.jpg",
+    imageAlt: "Catarata en la sierra de Piura",
+    text: "Llegamos temprano a la catarata de Morropón y la caminata fue espectacular. El agua estaba refrescante y no había mucha gente. Si van, lleven calzado y mucha agua.",
+    location: "Morropón, Piura",
+    time: "2 h",
+    likes: 128,
+    comments: 14,
+    shares: 6,
+    tags: ["naturaleza", "caminata", "piura"],
+    kind: "explorador",
+  },
+  {
+    id: "p2",
+    author: "Marcos Vela",
+    handle: "@marcosvela",
+    avatarTone: 1,
+    image: "/images/rutiva/route-cathedral.jpg",
+    imageAlt: "Catedral de Catacaos",
+    text: "Combiné la catedral con los talleres de cerámica. Es un plan corto pero muy productivo para un día en Catacaos. Almuerzo después en el centro.",
+    location: "Catacaos, Piura",
+    time: "5 h",
+    likes: 86,
+    comments: 9,
+    shares: 4,
+    tags: ["cultura", "catacaos", "artesanía"],
+    kind: "explorador",
+  },
+  {
+    id: "p3",
+    author: "Sofía Ríos",
+    handle: "@sofiarios",
+    avatarTone: 2,
+    image: "/images/rutiva/playas.jpg",
+    imageAlt: "Playa de Verloren",
+    text: "El atardecer en Verloren es otra historia. Llegué con mi botella de agua y una manta. Recomiendo ir antes de las 4 pm para tener sombra.",
+    location: "La Arena, Piura",
+    time: "1 d",
+    likes: 214,
+    comments: 22,
+    shares: 11,
+    tags: ["playas", "atardecer", "descanso"],
+    kind: "explorador",
+  },
+  {
+    id: "p4",
+    author: "Jorge Paredes",
+    handle: "@jorgeparedes",
+    avatarTone: 3,
+    image: "/images/rutiva/motero.jpg",
+    imageAlt: "Motociclista en una ruta",
+    text: "Ruta costera en moto hoy. El tramo hacia el mirador está bien señalizado, pero lleva ropa de protección y revisa el clima antes de salir.",
+    location: "Carretera PI-34",
+    time: "3 h",
+    likes: 97,
+    comments: 18,
+    shares: 8,
+    tags: ["motero", "ruta", "aventura"],
+    kind: "explorador",
+  },
+  {
+    id: "p5",
+    author: "Lucía Mamani",
+    handle: "@luciamamani",
+    avatarTone: 4,
+    image: "/images/rutiva/gastronomia.jpg",
+    imageAlt: "Plato típico piurano",
+    text: "El menú del día en el centro es una buena opción para comer rico y sin gastar de más. Pregunta por el plato del chef; cambia según el día.",
+    location: "Piura centro",
+    time: "4 h",
+    likes: 74,
+    comments: 11,
+    shares: 3,
+    tags: ["gastronomia", "comida", "presupuesto"],
+    kind: "explorador",
+  },
+  {
+    id: "p6",
+    author: "Andrés Córdova",
+    handle: "@andres.cordova",
+    avatarTone: 0,
+    text: "Saludo a todos los que están planeando su primer viaje a Piura. La recomendación es empezar por el centro histórico a la mañana y dejar la sierra para otro día.",
+    location: "Piura, Perú",
+    time: "6 h",
+    likes: 203,
+    comments: 31,
+    shares: 17,
+    tags: ["comunidad", "consejos", "viaje"],
+    kind: "comunidad",
+    pinned: true,
+  },
+  {
+    id: "p7",
+    author: "Camila Núñez",
+    handle: "@camilanunez",
+    avatarTone: 1,
+    image: "/images/rutiva/album-iglesia.jpg",
+    imageAlt: "Iglesia colonial en el norte del Perú",
+    text: "La casona de los Grau es más bonita de lo que parece. La visita es corta pero muy bien explicada. Ideal para combinar con el centro histórico.",
+    location: "Piura centro",
+    time: "8 h",
+    likes: 65,
+    comments: 7,
+    shares: 2,
+    tags: ["cultura", "museo", "arquitectura"],
+    kind: "comunidad",
+  },
+  {
+    id: "p8",
+    author: "Tomas Rea",
+    handle: "@tomasrea",
+    avatarTone: 2,
+    text: "Plan para un día completo: plaza a la mañana, museo después, comida en el centro y catarata al atardecer. No intentes todo; elige dos cosas y disfrútalas.",
+    location: "Piura, Perú",
+    time: "1 d",
+    likes: 142,
+    comments: 19,
+    shares: 9,
+    tags: ["planificador", "itinerario", "piura"],
+    kind: "comunidad",
+  },
+];
+
+export const BUSINESSES: Business[] = [
+  {
+    slug: "tarapaca-centro",
+    name: "Tarapacá Centro",
+    type: "Restaurante",
+    category: "gastronomia",
+    image: "/images/rutiva/gastronomia.jpg",
+    alt: "Interior y platos de Tarapacá Centro",
+    rating: 4.9,
+    reviews: 310,
+    price: "S/ 60–120",
+    address: "Jr. San Martín 245, Piura",
+    hours: "Lun–Sáb 8:00–22:00 · Dom 10:00–20:00",
+    description: "Cocina criolla y norteña con platos del día, menús ejecutivos y una terraza para grupos pequeños.",
+    tags: ["Comida", "Norteño", "Grupos"],
+    services: ["Menú del día", "Cena", "Pedidos para grupos"],
+  },
+  {
+    slug: "mototaxi-piura",
+    name: "Mototaxi Piura",
+    type: "Transporte",
+    category: "motero",
+    image: "/images/rutiva/motero.jpg",
+    alt: "Mototaxi en la ciudad de Piura",
+    rating: 4.7,
+    reviews: 184,
+    price: "S/ 8–25",
+    address: "Zona central y urbes",
+    hours: "24 h",
+    description: "Transporte local con conductores de confianza. Ideal para moverte por la ciudad y combinar con rutas cortas.",
+    tags: ["Transporte", "Ciudad", "Rápido"],
+    services: ["Viajes urbanos", "Rutas cortas", "Transporte de equipaje"],
+  },
+  {
+    slug: "turismo-chacal",
+    name: "Turismo Chacal",
+    type: "Operador turístico",
+    category: "naturaleza",
+    image: "/images/rutiva/naturaleza.jpg",
+    alt: "Paisaje natural de Piura",
+    rating: 4.8,
+    reviews: 96,
+    price: "S/ 150–350",
+    address: "Calle Los Olivos 780, Piura",
+    hours: "Lun–Dom 7:00–18:00",
+    description: "Tours a Morropón, miradores y rutas de naturaleza con guías locales y transporte incluido.",
+    tags: ["Tours", "Naturaleza", "Guía"],
+    services: ["Tours a cataratas", "Miradores", "Transporte"],
+  },
+  {
+    slug: "taller-arte",
+    name: "Taller del Arte",
+    type: "Taller artesanal",
+    category: "cultura",
+    image: "/images/rutiva/album-iglesia.jpg",
+    alt: "Taller artesanal con piezas tradicionales",
+    rating: 4.9,
+    reviews: 72,
+    price: "S/ 40–90",
+    address: "Calle Las Flores 310, Catacaos",
+    hours: "Mar–Sáb 10:00–19:00",
+    description: "Talleres de cerámica y bordado para visitantes. Puedes aprender una técnica y llevarte tu pieza.",
+    tags: ["Artesanía", "Taller", "Catacaos"],
+    services: ["Taller de cerámica", "Bordado", "Compra de piezas"],
+  },
+  {
+    slug: "hotel-arenales",
+    name: "Hotel Arenales",
+    type: "Alojamiento",
+    category: "playas",
+    image: "/images/rutiva/playas.jpg",
+    alt: "Alojamiento cerca de la playa",
+    rating: 4.6,
+    reviews: 210,
+    price: "S/ 180–380",
+    address: "Km 12 Carretera a Verloren, La Arena",
+    hours: "24 h · Recepción",
+    description: "Alojamiento sencillo cerca de la playa, con desayuno incluido y opciones de transporte para tours.",
+    tags: ["Alojamiento", "Playa", "Desayuno"],
+    services: ["Habitación", "Desayuno", "Transporte"],
+  },
+  {
+    slug: "cafecito-centro",
+    name: "Cafecito Centro",
+    type: "Cafetería",
+    category: "gastronomia",
+    image: "/images/rutiva/cultura.jpg",
+    alt: "Cafetería en el centro de Piura",
+    rating: 4.7,
+    reviews: 132,
+    price: "S/ 15–40",
+    address: "Av. Encosta 890, Piura",
+    hours: "Lun–Dom 7:00–21:00",
+    description: "Café, repostería y un espacio tranquilo para descansar entre una visita y otra.",
+    tags: ["Café", "Desayuno", "Wi-Fi"],
+    services: ["Café", "Desayuno", "Snacks"],
+  },
+  {
+    slug: "biblioteca-orores",
+    name: "Biblioteca de los Órculos",
+    type: "Punto cultural",
+    category: "cultura",
+    image: "/images/rutiva/album-catarata.jpg",
+    alt: "Espacio cultural con libros y arquitectura",
+    rating: 4.8,
+    reviews: 58,
+    price: "Gratis",
+    address: "Calle Los Ángeles 520, Piura",
+    hours: "Mar–Sáb 9:00–18:00",
+    description: "Espacio cultural con libros, exposiciones pequeñas y actividades para familias.",
+    tags: ["Cultura", "Libros", "Familia"],
+    services: ["Exposiciones", "Talleres", "Consulta de libros"],
+  },
+];
+
+export const ALBUMS: Album[] = [
+  {
+    id: "a1",
+    title: "Costa y ciudad",
+    trip: "Piura y Verloren",
+    date: "Oct 2026",
+    cover: "/images/rutiva/album-costa.jpg",
+    photos: [
+      "/images/rutiva/album-costa.jpg",
+      "/images/rutiva/playas.jpg",
+      "/images/rutiva/album-catarata.jpg",
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/hero.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+    ],
+  },
+  {
+    id: "a2",
+    title: "Sierra de Morropón",
+    trip: "Caminata y catarata",
+    date: "Sep 2026",
+    cover: "/images/rutiva/album-catarata.jpg",
+    photos: [
+      "/images/rutiva/album-catarata.jpg",
+      "/images/rutiva/naturaleza.jpg",
+      "/images/rutiva/playas.jpg",
+      "/images/rutiva/album-costa.jpg",
+      "/images/rutiva/motero.jpg",
+    ],
+  },
+  {
+    id: "a3",
+    title: "Gastronomía piurana",
+    trip: "Sabores del centro",
+    date: "Ago 2026",
+    cover: "/images/rutiva/gastronomia.jpg",
+    photos: [
+      "/images/rutiva/gastronomia.jpg",
+      "/images/rutiva/cultura.jpg",
+      "/images/rutiva/album-iglesia.jpg",
+      "/images/rutiva/route-cathedral.jpg",
+      "/images/rutiva/album-costa.jpg",
+    ],
+  },
+];
+
+export const STICKERS: Sticker[] = [
+  { id: "s1", name: "Corazón Piurano", description: "Da primer paso en Rutiva.", icon: "heart", unlocked: true, category: "Inicial" },
+  { id: "s2", name: "Maestro Artesano", description: "Visita un taller de artesanía.", icon: "star", unlocked: true, category: "Cultura" },
+  { id: "s3", name: "El Navegante", description: "Planifica tu primera ruta.", icon: "navigation", unlocked: true, category: "Rutas" },
+  { id: "s4", name: "Guardián del Mar", description: "Visita una playa.", icon: "anchor", unlocked: false, category: "Playas" },
+  { id: "s5", name: "Ruta del Chabé", description: "Completa la ruta del Chabé.", icon: "route", unlocked: false, category: "Rutas" },
+  { id: "s6", name: "Primer Sendero", description: "Realiza una caminata.", icon: "mountain", unlocked: false, category: "Naturaleza" },
+  { id: "s7", name: "Cronista Local", description: "Publica tres descubrimientos.", icon: "camera", unlocked: false, category: "Comunidad" },
+  { id: "s8", name: "Amante del Café", description: "Disfruta tres cafés del centro.", icon: "utensils", unlocked: false, category: "Gastronomía" },
+  { id: "s9", name: "Guardian de la Plaza", description: "Visita la Plaza de Armas.", icon: "landmark", unlocked: false, category: "Cultura" },
+];
+
+export const CATEGORY_FILTERS = Array.from(new Set(DESTINOS.map((destination) => destination.category)));
+
+export const getDestination = (slug: string) => DESTINOS.find((destination) => destination.slug === slug);
