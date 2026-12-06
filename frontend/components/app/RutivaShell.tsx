@@ -1,10 +1,20 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { AppSidebar } from "./AppSidebar";
 import { MobileTabBar } from "./MobileTabBar";
 import { SiteFooter } from "./SiteFooter";
 import { Topbar } from "./Topbar";
 
 export function RutivaShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isAuthPage = pathname === "/auth" || pathname === "/onboarding";
+
+  if (isAuthPage) {
+    return <div className="min-h-screen bg-surface">{children}</div>;
+  }
+
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <div className="lg:flex lg:items-start">

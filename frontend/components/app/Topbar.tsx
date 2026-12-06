@@ -75,9 +75,9 @@ export function Topbar() {
             2
           </span>
         </button>
-        <button
-          type="button"
-          aria-label="Menú de usuario"
+        <Link
+          href="/auth"
+          aria-label="Cuenta"
           className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-low"
         >
           <Image
@@ -91,7 +91,7 @@ export function Topbar() {
             name="chevron-down"
             className="hidden h-4 w-4 text-on-surface-variant sm:block"
           />
-        </button>
+        </Link>
       </div>
     </header>
   );

@@ -37,6 +37,7 @@ export function AppSidebar() {
         />
         <NavLink href="/para-negocios" label="Para negocios" icon="store" />
         <NavLink href="/ayuda" label="Ayuda" icon="comment" />
+        <NavLink href="/auth" label="Cuenta" icon="user" />
       </NavSection>
 
       <NavSection label="Descubrir">

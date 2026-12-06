@@ -35,6 +35,7 @@ export type IconName =
   | "arrow-down"
   | "lock"
   | "facebook"
+  | "google"
   | "instagram"
   | "youtube"
   | "tiktok"
@@ -251,6 +252,13 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" />,
+  google: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M14.8 8.2a5.3 5.3 0 0 0-5.6 5.3v1.4h3.1a2.2 2.2 0 1 0 1.3-2.1Z" />
+      <path d="M12 4.2c2.1 0 3.9.8 5.3 2.1l1.5-1.5A8.8 8.8 0 0 0 12 3.2Z" />
+    </>
+  ),
   instagram: (
     <>
       <rect width="18" height="18" x="3" y="3" rx="5" />

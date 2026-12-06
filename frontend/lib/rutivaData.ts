@@ -1767,3 +1767,46 @@ export const HELP_LINKS: HelpLink[] = [
     icon: "flag",
   },
 ];
+
+export interface OnboardingStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+export const ONBOARDING_STEPS: OnboardingStep[] = [
+  {
+    number: "01",
+    title: "Crea tu perfil",
+    text: "Completa tu nombre y los datos básicos para personalizar tu experiencia.",
+  },
+  {
+    number: "02",
+    title: "Elige tus intereses",
+    text: "Selecciona qué te motiva explorar: naturaleza, cultura, gastronomía, playas, fotografía o motero.",
+  },
+  {
+    number: "03",
+    title: "Listo para explorar",
+    text: "Revisa tu plan inicial y empieza a descubrir rutas y negocios en Piura.",
+  },
+];
+
+export const AUTH_INTERESTS = [
+  "Naturaleza",
+  "Cultura",
+  "Gastronomía",
+  "Playas",
+  "Fotografía",
+  "Motero",
+] as const;
+
+export interface AuthSocial {
+  provider: string;
+  icon: IconName;
+}
+
+export const AUTH_SOCIALS: AuthSocial[] = [
+  { provider: "Google", icon: "google" },
+  { provider: "Facebook", icon: "facebook" },
+];
