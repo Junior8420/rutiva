@@ -1208,6 +1208,248 @@ export const FAVORITES: Favorite[] = [
   },
 ];
 
+export type TransportMode =
+  | "Motero"
+  | "Auto"
+  | "Caminante"
+  | "Turismo"
+  | "Transporte público";
+
+export interface TransportModeData {
+  slug: string;
+  name: string;
+  icon: IconName;
+  description: string;
+  idealFor: string;
+  cost: string;
+  time: string;
+  comfort: string;
+  safety: string;
+  coverage: string;
+  advantages: string[];
+  warnings: string[];
+}
+
+export interface TransportRoute {
+  slug: string;
+  name: string;
+  mode: TransportMode;
+  description: string;
+  stops: Stop[];
+  duration: string;
+  cost: string;
+  image: string;
+  alt: string;
+}
+
+export const TRANSPORT_MODES: TransportModeData[] = [
+  {
+    slug: "motero",
+    name: "Motero",
+    icon: "motorcycle",
+    description:
+      "Trayectos ágiles en ciudad y recorridos costeros para quienes conocen la ruta y traen equipo.",
+    idealFor: "Recorridos costeros y trayectos ágiles en ciudad",
+    cost: "S/ 15–40 por viaje",
+    time: "15–40 min en ciudad",
+    comfort: "Medio",
+    safety: "Requiere equipo y experiencia",
+    coverage: "Alta en ciudad y carretera",
+    advantages: [
+      "Rápido en tráfico",
+      "Más barato para trayectos cortos",
+      "Buena para miradores y paradas",
+    ],
+    warnings: [
+      "Revisa clima y estado de la vía",
+      "Usa equipo de protección",
+      "No es la mejor opción para rutas de montaña sin experiencia",
+    ],
+  },
+  {
+    slug: "auto",
+    name: "Auto",
+    icon: "car",
+    description:
+      "Espacio, confort y flexibilidad para grupos, familias y rutas a la sierra.",
+    idealFor: "Viajes en grupo, familia o rutas a la sierra como Morropón",
+    cost: "S/ 60–150 por ruta",
+    time: "30–90 min",
+    comfort: "Alto",
+    safety: "Alto con conductor profesional",
+    coverage: "Media-alta según operador",
+    advantages: [
+      "Espacio y confort",
+      "Acepta equipaje",
+      "Bueno para grupos",
+    ],
+    warnings: [
+      "Revisa el estado de la ruta",
+      "Confirma precio y horario",
+      "Puede haber tráfico en la costa",
+    ],
+  },
+  {
+    slug: "caminante",
+    name: "Caminante",
+    icon: "walking",
+    description:
+      "Un paseo a pie para disfrutar el centro histórico, los miradores y los senderos cortos.",
+    idealFor: "Centros históricos, miradores y senderos cortos",
+    cost: "Gratis",
+    time: "1–4 h según recorrido",
+    comfort: "Medio",
+    safety: "Depende del recorrido",
+    coverage: "Barrio y rutas cercanas",
+    advantages: [
+      "Sin costo",
+      "Flexible y a tu ritmo",
+      "Cerca del detalle local",
+    ],
+    warnings: [
+      "Lleva agua y protección solar",
+      "Evita las horas de mucho sol",
+      "No te alejes de rutas conocidas",
+    ],
+  },
+  {
+    slug: "turismo",
+    name: "Turismo",
+    icon: "users",
+    description:
+      "Experiencias guiadas con logística resuelta para conocer zonas sin organizar todo.",
+    idealFor: "Experiencias guiadas sin preocuparte por la logística",
+    cost: "S/ 150–350 por tour",
+    time: "Medio día o día completo",
+    comfort: "Alto",
+    safety: "Alto con guía",
+    coverage: "Según el tour",
+    advantages: [
+      "Guía local",
+      "Transporte y logística incluidos",
+      "Bueno para grupos",
+    ],
+    warnings: [
+      "Confirma qué incluye el tour",
+      "Los horarios pueden cambiar",
+      "Los precios son estimaciones",
+    ],
+  },
+  {
+    slug: "publico",
+    name: "Transporte público",
+    icon: "bus",
+    description:
+      "La opción económica para moverte entre distritos y combinarla con caminatas.",
+    idealFor: "Moverte entre distritos con presupuesto bajo",
+    cost: "S/ 3–15",
+    time: "Frecuencia variable",
+    comfort: "Bajo-medio",
+    safety: "Depende del horario y la ruta",
+    coverage: "Red urbana y rutas intermunicipales",
+    advantages: [
+      "Muy económico",
+      "Cubre tramos urbanos",
+      "Bueno para presupuesto bajo",
+    ],
+    warnings: [
+      "Frecuencia variable",
+      "Puede estar lleno",
+      "No es ideal para rutas de sierra complicadas",
+    ],
+  },
+];
+
+export const TRANSPORT_COMPARISON = TRANSPORT_MODES.map((mode) => ({
+  mode: mode.name,
+  bestFor: mode.idealFor,
+  cost: mode.cost,
+  time: mode.time,
+  comfort: mode.comfort,
+  safety: mode.safety,
+  coverage: mode.coverage,
+}));
+
+export const TRANSPORT_ROUTES: TransportRoute[] = [
+  {
+    slug: "ruta-costera-moto",
+    name: "Ruta costera en moto",
+    mode: "Motero",
+    description:
+      "Miradores, almuerzo y regreso por la carretera costera con paradas programadas.",
+    stops: [
+      { time: "08:00", name: "Salida", note: "Revisa clima, vía y equipo." },
+      { time: "10:00", name: "Mirador", note: "Parada corta y fotos." },
+      { time: "13:00", name: "Almuerzo", note: "Lleva suficiente agua." },
+      { time: "16:00", name: "Regreso", note: "Llega con margen." },
+    ],
+    duration: "Día completo",
+    cost: "S/ 180 aprox.",
+    image: "/images/rutiva/motero.jpg",
+    alt: "Motociclista en una ruta costera",
+  },
+  {
+    slug: "catarata-auto",
+    name: "Catarata de Morropón en auto",
+    mode: "Auto",
+    description:
+      "Salida temprana, caminata a la catarata y almuerzo local con transporte organizado.",
+    stops: [
+      { time: "07:30", name: "Salida", note: "Evita el calor del mediodía." },
+      { time: "10:00", name: "Caminata", note: "Calzado adecuado y agua." },
+      { time: "13:00", name: "Almuerzo", note: "Prueba la comida local." },
+      { time: "15:00", name: "Regreso", note: "Llega con margen." },
+    ],
+    duration: "Día completo",
+    cost: "S/ 220 aprox.",
+    image: "/images/rutiva/album-catarata.jpg",
+    alt: "Catarata en la sierra de Piura",
+  },
+  {
+    slug: "chabe-caminata",
+    name: "Ruta del Chabé a pie",
+    mode: "Caminante",
+    description:
+      "Un paseo por el valle con paradas para fotos, descanso y conversación con la zona.",
+    stops: [
+      { time: "09:00", name: "Inicio", note: "Revisa el mapa y la ruta." },
+      { time: "10:00", name: "Mirador", note: "Parada para fotos." },
+      { time: "12:00", name: "Regreso", note: "Lleva agua y calzado." },
+    ],
+    duration: "3 h",
+    cost: "Gratis",
+    image: "/images/rutiva/naturaleza.jpg",
+    alt: "Cerro y paisaje natural de Piura",
+  },
+];
+
+export const TRANSPORT_TIPS = [
+  {
+    title: "Clima y agua",
+    text: "Revisa el pronóstico antes de salir. Lleva agua, protección solar y una prenda de cambio si vas a la playa.",
+  },
+  {
+    title: "Calzado",
+    text: "Usa calzado cómodo para caminar o subir; en rutas de tierra, mejor algo con agarre.",
+  },
+  {
+    title: "Equipo de protección",
+    text: "Si vas en moto, usa casco, guantes y chaqueta. En auto o turismo, revisa que el conductor use seguridad.",
+  },
+  {
+    title: "Transporte público",
+    text: "Confirma la frecuencia y la ruta en un local o aplicación de transporte antes de salir; los horarios pueden cambiar.",
+  },
+  {
+    title: "Conversar con el local",
+    text: "Pregunta por condiciones, precios y recomendaciones. La información local ayuda a ajustar el plan.",
+  },
+  {
+    title: "Horarios y presupuesto",
+    text: "Reserva margen para tráfico y paradas. Los precios son estimaciones; confirma el total antes de iniciar.",
+  },
+];
+
 export const CATEGORY_FILTERS = Array.from(new Set(DESTINOS.map((destination) => destination.category)));
 
 export const getDestination = (slug: string) => DESTINOS.find((destination) => destination.slug === slug);

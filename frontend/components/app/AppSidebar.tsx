@@ -25,6 +25,11 @@ export function AppSidebar() {
         <NavLink href="/mapa" label="Mapa" icon="map" />
         <NavLink href="/rutas" label="Rutas" icon="route" />
         <NavLink
+          href="/como-moverte"
+          label="Cómo moverte"
+          icon="navigation"
+        />
+        <NavLink
           href="/exploradores"
           label="Exploradores"
           icon="users"

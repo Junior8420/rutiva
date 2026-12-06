@@ -30,6 +30,14 @@ export function Topbar() {
         Rutas
       </Link>
 
+      <Link
+        href="/como-moverte"
+        className="hidden items-center gap-2 rounded-full border border-outline-variant bg-white px-3 text-sm font-medium text-on-surface shadow-sm transition hover:bg-surface-container-low lg:inline-flex"
+      >
+        <Icon name="navigation" className="h-4 w-4 shrink-0 text-tertiary" />
+        Moverte
+      </Link>
+
       <div className="flex items-center gap-2 sm:gap-3">
         <Link
           href="/favoritos"

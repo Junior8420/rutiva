@@ -18,6 +18,9 @@ export type IconName =
   | "chevron-down"
   | "search"
   | "motorcycle"
+  | "car"
+  | "walking"
+  | "bus"
   | "wallet"
   | "star"
   | "clock"
@@ -147,6 +150,29 @@ const paths: Record<IconName, ReactNode> = {
       <circle cx="18.5" cy="17.5" r="3.5" />
       <circle cx="5.5" cy="17.5" r="3.5" />
       <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M4 16v-2.2L6 9.4A2 2 0 0 1 7.9 8h8.2a2 2 0 0 1 1.9 1.4l2 4.4V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+      <path d="M9 9h6" />
+      <circle cx="8" cy="16.5" r="2" />
+      <circle cx="16" cy="16.5" r="2" />
+    </>
+  ),
+  walking: (
+    <>
+      <circle cx="13" cy="4.5" r="2" />
+      <path d="m12 8 1.5 3.8 2.8.8-1.8 3.6-2 .8M9 12l-1.8 3.4-2.2 2.8M15 12l3 .8 2 3M11 17l-1 4" />
+    </>
+  ),
+  bus: (
+    <>
+      <rect x="4" y="4" width="16" height="14" rx="2" />
+      <path d="M4 10h16" />
+      <path d="M8 18v3M16 18v3" />
+      <circle cx="8" cy="14.5" r="1" />
+      <circle cx="16" cy="14.5" r="1" />
     </>
   ),
   wallet: (
