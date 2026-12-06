@@ -1579,3 +1579,191 @@ export const BUSINESS_FORMATS: BusinessFormat[] = [
     cta: "Elegir este formato",
   },
 ];
+
+export interface HelpCategory {
+  name: string;
+  icon: IconName;
+  description: string;
+  count: number;
+}
+
+export const HELP_CATEGORIES: HelpCategory[] = [
+  {
+    name: "Cuenta y acceso",
+    icon: "user",
+    description: "Cuentas, contraseñas y solicitudes de acceso como negocio.",
+    count: 2,
+  },
+  {
+    name: "Viajes e itinerarios",
+    icon: "route",
+    description: "Guardar rutas, álbumes, reservas y cambios de plan.",
+    count: 2,
+  },
+  {
+    name: "Pagos y precios",
+    icon: "wallet",
+    description: "Precios referenciales, formas de pago y dudas de costos.",
+    count: 2,
+  },
+  {
+    name: "Contenido y comunidad",
+    icon: "album",
+    description: "Publicar negocios, álbumes y reportar contenido.",
+    count: 2,
+  },
+  {
+    name: "Accesibilidad y privacidad",
+    icon: "lock",
+    description: "Idiomas, reportes, privacidad y accesibilidad.",
+    count: 2,
+  },
+];
+
+export interface FaqItem {
+  category: string;
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    category: "Cuenta y acceso",
+    question: "¿Cómo solicito acceso como negocio?",
+    answer:
+      "Envía una solicitud desde el apartado Para negocios. En esta demo el formulario es simulado; en producción revisaríamos los datos del negocio y el formato de ficha antes de publicarlo.",
+    defaultOpen: true,
+    actionLabel: "Solicitar acceso",
+    actionHref: "/para-negocios",
+  },
+  {
+    category: "Viajes e itinerarios",
+    question: "¿Cómo guardo un destino o ruta?",
+    answer:
+      "Usa el corazón en la ficha del destino o la ruta para guardarlo en Favoritos. Desde ahí puedes ordenar tus planes y volver a ellos cuando quieras.",
+    defaultOpen: true,
+  },
+  {
+    category: "Pagos y precios",
+    question: "¿Los precios son oficiales?",
+    answer:
+      "Los precios y tiempos de Rutiva son estimaciones de ejemplo. Confirma siempre el costo final con el negocio, el operador o el local antes de reservar.",
+  },
+  {
+    category: "Contenido y comunidad",
+    question: "¿Puedo publicar un negocio?",
+    answer:
+      "Sí, desde Para negocios puedes enviar una solicitud de acceso. La ficha se revisa antes de publicarse en el explorador de negocios.",
+    actionLabel: "Solicitar acceso",
+    actionHref: "/para-negocios",
+  },
+  {
+    category: "Contenido y comunidad",
+    question: "¿Cómo comparto un álbum?",
+    answer:
+      "Abre un álbum desde tu perfil o Mi Álbum y usa la acción de compartir para generar un enlace o publicarlo en tus redes.",
+  },
+  {
+    category: "Viajes e itinerarios",
+    question: "¿Qué hago si mi reserva cambia?",
+    answer:
+      "Revisa la ficha o el contacto del proveedor para coordinar el cambio. Si la reserva fue en Rutiva, guarda el comprobante y avisa con antelación.",
+  },
+  {
+    category: "Accesibilidad y privacidad",
+    question: "¿Están disponibles los idiomas?",
+    answer:
+      "La demo está en español; los contenidos y las interfaces pueden ampliarse a otros idiomas en el futuro. Los precios se muestran en soles.",
+  },
+  {
+    category: "Accesibilidad y privacidad",
+    question: "¿Cómo reporto contenido inapropiado?",
+    answer:
+      "Usa la opción de reporte en la ficha o el contenido y elige la razón. En esta demo el reporte es simulado; en producción se enviaría al equipo de moderación.",
+    actionLabel: "Contactar",
+    actionHref: "#contacto",
+  },
+  {
+    category: "Cuenta y acceso",
+    question: "¿Cómo cambio mi contraseña?",
+    answer:
+      "Desde la pantalla de cuenta usa la opción de cambiar contraseña con tu correo o teléfono. En esta demo no hay envío real de enlaces.",
+  },
+  {
+    category: "Pagos y precios",
+    question: "¿Cómo funcionan los precios en las fichas?",
+    answer:
+      "Cada ficha puede mostrar precios referenciales o la opción de consultar. Los valores son ejemplos y cambian según temporada, ruta y operador.",
+  },
+];
+
+export interface ContactChannel {
+  name: string;
+  icon: IconName;
+  value: string;
+  hours: string;
+  description: string;
+}
+
+export const CONTACT_CHANNELS: ContactChannel[] = [
+  {
+    name: "Chat en línea",
+    icon: "comment",
+    value: "En la app",
+    hours: "Lunes a viernes, 9:00–18:00 (ejemplo)",
+    description: "Resuelve dudas rápidas con el equipo de soporte.",
+  },
+  {
+    name: "Correo",
+    icon: "send",
+    value: "ayuda@rutiva.example",
+    hours: "Respondemos en un día hábil",
+    description: "Envía tu mensaje desde el formulario o por correo.",
+  },
+  {
+    name: "WhatsApp",
+    icon: "users",
+    value: "WhatsApp de soporte",
+    hours: "Lunes a viernes, 9:00–18:00 (ejemplo)",
+    description: "Para consultas rápidas por mensaje.",
+  },
+];
+
+export const HELP_SUGGESTIONS = [
+  "Cómo guardo un destino",
+  "Precios oficiales",
+  "Publicar un negocio",
+  "Compartir un álbum",
+];
+
+export interface HelpLink {
+  title: string;
+  text: string;
+  icon: IconName;
+}
+
+export const HELP_LINKS: HelpLink[] = [
+  {
+    title: "Privacidad",
+    text: "Qué datos usamos y cómo protegemos tu información.",
+    icon: "lock",
+  },
+  {
+    title: "Términos",
+    text: "Reglas de uso y condiciones de la plataforma.",
+    icon: "bookmark",
+  },
+  {
+    title: "Accesibilidad",
+    text: "Cómo usar Rutiva con distintas necesidades y dispositivos.",
+    icon: "users",
+  },
+  {
+    title: "Reporte de contenido",
+    text: "Reporta contenido inapropiado o errores de la ficha.",
+    icon: "flag",
+  },
+];
