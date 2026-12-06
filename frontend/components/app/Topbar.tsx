@@ -38,6 +38,14 @@ export function Topbar() {
         Moverte
       </Link>
 
+      <Link
+        href="/para-negocios"
+        className="hidden items-center gap-2 rounded-full border border-outline-variant bg-white px-3 text-sm font-medium text-on-surface shadow-sm transition hover:bg-surface-container-low lg:inline-flex"
+      >
+        <Icon name="store" className="h-4 w-4 shrink-0 text-tertiary" />
+        Negocios
+      </Link>
+
       <div className="flex items-center gap-2 sm:gap-3">
         <Link
           href="/favoritos"

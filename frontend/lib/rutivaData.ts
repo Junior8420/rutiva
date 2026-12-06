@@ -1453,3 +1453,129 @@ export const TRANSPORT_TIPS = [
 export const CATEGORY_FILTERS = Array.from(new Set(DESTINOS.map((destination) => destination.category)));
 
 export const getDestination = (slug: string) => DESTINOS.find((destination) => destination.slug === slug);
+
+export interface BusinessOffer {
+  slug: string;
+  title: string;
+  text: string;
+  icon: IconName;
+}
+
+export const BUSINESS_OFFERS: BusinessOffer[] = [
+  {
+    slug: "ficha",
+    title: "Ficha con tu información",
+    text: "Presenta qué ofreces, dónde estás y cómo contactarte en una ficha clara y actualizable.",
+    icon: "bookmark",
+  },
+  {
+    slug: "visitas",
+    title: "Visitas que ya buscan",
+    text: "Aparece ante viajeros que están comparando restaurantes, transporte, tours, alojamiento y talleres.",
+    icon: "search",
+  },
+  {
+    slug: "sin-costo",
+    title: "Sin costo para empezar",
+    text: "Publica tu ficha en la versión básica sin pago; ajusta el formato cuando tu negocio crezca.",
+    icon: "wallet",
+  },
+];
+
+export interface BusinessStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+export const BUSINESS_STEPS: BusinessStep[] = [
+  {
+    number: "01",
+    title: "Crea tu perfil",
+    text: "Completa el nombre, la categoría, la ubicación y los datos de contacto de tu negocio.",
+  },
+  {
+    number: "02",
+    title: "Sube fotos y servicios",
+    text: "Agrega imágenes, servicios, horarios y notas que ayuden a quien te visite.",
+  },
+  {
+    number: "03",
+    title: "Recibe consultas",
+    text: "Comparte tu ficha y recibe interés de viajeros que ya planifican su visita.",
+  },
+  {
+    number: "04",
+    title: "Mejora con feedback",
+    text: "Actualiza tu información y usa los comentarios para pulir la experiencia.",
+  },
+];
+
+export interface BusinessCategory {
+  name: string;
+  icon: IconName;
+  services: string[];
+}
+
+export const BUSINESS_CATEGORIES: BusinessCategory[] = [
+  {
+    name: "Restaurantes",
+    icon: "utensils",
+    services: ["Carta regional", "Reservas", "Horarios"],
+  },
+  {
+    name: "Transporte",
+    icon: "motorcycle",
+    services: ["Traslados", "Rutas locales", "Tarifas referenciales"],
+  },
+  {
+    name: "Tours",
+    icon: "route",
+    services: ["Guiados de día completo", "Salidas grupales", "Lugares emblemáticos"],
+  },
+  {
+    name: "Alojamiento",
+    icon: "pin",
+    services: ["Hospedajes", "Cabañas", "Disponibilidad"],
+  },
+  {
+    name: "Artesanía",
+    icon: "landmark",
+    services: ["Cerámica", "Paja toquilla", "Punto de venta"],
+  },
+  {
+    name: "Talleres",
+    icon: "users",
+    services: ["Clases vivenciales", "Experiencias culturales", "Talleres grupales"],
+  },
+];
+
+export interface BusinessFormat {
+  name: string;
+  description: string;
+  includes: string[];
+  highlighted?: boolean;
+  cta: string;
+}
+
+export const BUSINESS_FORMATS: BusinessFormat[] = [
+  {
+    name: "Ficha básica",
+    description: "Para empezar a presentar tu negocio con la información esencial.",
+    includes: ["Nombre y categoría", "Descripción breve", "Datos de contacto", "Hasta 3 fotos"],
+    cta: "Elegir este formato",
+  },
+  {
+    name: "Ficha completa",
+    description: "Una ficha más rica para quienes reciben visitas con frecuencia.",
+    includes: ["Todo lo de la ficha básica", "Servicios y horarios", "Galería ampliada", "Notas de acceso"],
+    highlighted: true,
+    cta: "Elegir este formato",
+  },
+  {
+    name: "Taller o tour",
+    description: "Para experiencias programadas con lugar y horario definidos.",
+    includes: ["Nombre y descripción", "Punto de encuentro", "Duración y horarios", "Fotos y condiciones"],
+    cta: "Elegir este formato",
+  },
+];

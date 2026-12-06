@@ -35,6 +35,7 @@ export function AppSidebar() {
           icon="users"
           badge="Nuevo"
         />
+        <NavLink href="/para-negocios" label="Para negocios" icon="store" />
       </NavSection>
 
       <NavSection label="Descubrir">
