@@ -124,7 +124,7 @@ export function BusinessInterestForm() {
                 value={form.name}
                 onChange={update}
                 placeholder="Ej. Café Chabé"
-                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
               />
             </div>
 
@@ -140,7 +140,7 @@ export function BusinessInterestForm() {
                 name="category"
                 value={form.category}
                 onChange={update}
-                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 pr-9 text-base sm:text-sm text-on-surface focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
               >
                 {BUSINESS_CATEGORIES.map((category) => (
                   <option key={category.name} value={category.name}>
@@ -165,7 +165,7 @@ export function BusinessInterestForm() {
                 value={form.email}
                 onChange={update}
                 placeholder="hola@negocio.com"
-                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
               />
             </div>
 
@@ -183,7 +183,7 @@ export function BusinessInterestForm() {
                 value={form.whatsapp}
                 onChange={update}
                 placeholder="+51 999 000 000"
-                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
               />
             </div>
 
@@ -201,7 +201,7 @@ export function BusinessInterestForm() {
                 value={form.description}
                 onChange={update}
                 placeholder="Cuénta qué ofrece tu negocio y qué recuerda mejor a un viajero."
-                className="mt-1 w-full resize-y rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                className="mt-1 w-full resize-y rounded-xl border border-outline-variant bg-white px-3 py-2 text-base sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
               />
             </div>
 
