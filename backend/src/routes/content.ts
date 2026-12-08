@@ -1,18 +1,28 @@
 import { Router } from "express";
-import { ALBUMS, POSTS, STICKERS } from "../data/rutivaData.js";
+import { contentRepository } from "../repositories/content.repository.js";
+import { asyncHandler } from "../lib/asyncHandler.js";
 
 const router = Router();
 
-router.get("/posts", (_req, res) => {
-  res.json(POSTS);
-});
+router.get(
+  "/posts",
+  asyncHandler(async (_req, res) => {
+    res.json(await contentRepository.listPosts());
+  })
+);
 
-router.get("/albums", (_req, res) => {
-  res.json(ALBUMS);
-});
+router.get(
+  "/albums",
+  asyncHandler(async (_req, res) => {
+    res.json(await contentRepository.listAlbums());
+  })
+);
 
-router.get("/stickers", (_req, res) => {
-  res.json(STICKERS);
-});
+router.get(
+  "/stickers",
+  asyncHandler(async (_req, res) => {
+    res.json(await contentRepository.listStickers());
+  })
+);
 
 export default router;

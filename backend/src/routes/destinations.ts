@@ -1,44 +1,45 @@
 import { Router } from "express";
-import {
-  DESTINOS,
-  DESTINATION_DETAIL,
-  getDestination,
-} from "../data/rutivaData.js";
+import { z } from "zod";
+import { destinationsRepository } from "../repositories/destinations.repository.js";
+import { asyncHandler } from "../lib/asyncHandler.js";
+import { notFoundError } from "../lib/errors.js";
+import { parseWith } from "../lib/validate.js";
 
 const router = Router();
 
-router.get("/", (req, res) => {
-  const { categoria, q } = req.query;
-  let items = DESTINOS;
-
-  if (typeof categoria === "string" && categoria.length > 0) {
-    items = items.filter((item) => item.category === categoria);
-  }
-
-  if (typeof q === "string" && q.trim().length > 0) {
-    const needle = q.trim().toLowerCase();
-    items = items.filter((item) =>
-      [item.name, item.subtitle, item.location, ...item.tags]
-        .join(" ")
-        .toLowerCase()
-        .includes(needle),
-    );
-  }
-
-  res.json(items);
+const listQuerySchema = z.object({
+  categoria: z.string().min(1).optional(),
+  q: z.string().min(1).optional(),
 });
 
-router.get("/:slug", (req, res) => {
-  const destination = getDestination(req.params.slug);
-  if (!destination) {
-    res.status(404).json({ error: "Destino no encontrado" });
-    return;
-  }
-
-  res.json({
-    destination,
-    detail: DESTINATION_DETAIL[destination.slug] ?? null,
-  });
+const slugParamsSchema = z.object({
+  slug: z.string().min(1),
 });
+
+router.get(
+  "/",
+  asyncHandler(async (req, res) => {
+    const { categoria, q } = parseWith(listQuerySchema, req.query);
+    const items = await destinationsRepository.list({
+      category: categoria,
+      query: q,
+    });
+    res.json(items);
+  })
+);
+
+router.get(
+  "/:slug",
+  asyncHandler(async (req, res) => {
+    const { slug } = parseWith(slugParamsSchema, req.params);
+    const result = await destinationsRepository.getBySlug(slug);
+
+    if (!result) {
+      throw notFoundError("Destino no encontrado");
+    }
+
+    res.json(result);
+  })
+);
 
 export default router;

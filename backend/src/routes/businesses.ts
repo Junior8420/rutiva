@@ -1,20 +1,35 @@
 import { Router } from "express";
-import { BUSINESSES } from "../data/rutivaData.js";
+import { z } from "zod";
+import { businessesRepository } from "../repositories/businesses.repository.js";
+import { asyncHandler } from "../lib/asyncHandler.js";
+import { notFoundError } from "../lib/errors.js";
+import { parseWith } from "../lib/validate.js";
 
 const router = Router();
 
-router.get("/", (_req, res) => {
-  res.json(BUSINESSES);
+const slugParamsSchema = z.object({
+  slug: z.string().min(1),
 });
 
-router.get("/:slug", (req, res) => {
-  const business = BUSINESSES.find((item) => item.slug === req.params.slug);
-  if (!business) {
-    res.status(404).json({ error: "Negocio no encontrado" });
-    return;
-  }
+router.get(
+  "/",
+  asyncHandler(async (_req, res) => {
+    res.json(await businessesRepository.list());
+  })
+);
 
-  res.json(business);
-});
+router.get(
+  "/:slug",
+  asyncHandler(async (req, res) => {
+    const { slug } = parseWith(slugParamsSchema, req.params);
+    const business = await businessesRepository.getBySlug(slug);
+
+    if (!business) {
+      throw notFoundError("Negocio no encontrado");
+    }
+
+    res.json(business);
+  })
+);
 
 export default router;
