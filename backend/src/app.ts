@@ -5,6 +5,8 @@ import rateLimit from "express-rate-limit";
 import destinationsRouter from "./routes/destinations.js";
 import businessesRouter from "./routes/businesses.js";
 import contentRouter from "./routes/content.js";
+import routesRouter from "./routes/routes.js";
+import favoritesRouter from "./routes/favorites.js";
 import { ApiError } from "./lib/errors.js";
 
 export const app = express();
@@ -35,6 +37,8 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/destinations", destinationsRouter);
 app.use("/api/businesses", businessesRouter);
 app.use("/api/content", contentRouter);
+app.use("/api/routes", routesRouter);
+app.use("/api/favorites", favoritesRouter);
 
 app.use((_req, _res, next) => {
   next(new ApiError(404, "NOT_FOUND", "Ruta no encontrada"));

@@ -83,3 +83,22 @@ create table if not exists content_stickers (
   category text not null,
   created_at timestamptz not null default now()
 );
+
+create table if not exists favorites (
+  id uuid primary key default uuid_generate_v4(),
+  user_id text not null,
+  type text not null,
+  title text not null,
+  detail text not null,
+  location text not null,
+  image text not null,
+  alt text not null,
+  meta text not null,
+  rating numeric,
+  reviews int,
+  added_at int not null,
+  href text not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists favorites_user_id_idx on favorites(user_id);
