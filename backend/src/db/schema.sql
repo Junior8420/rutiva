@@ -1,0 +1,85 @@
+create extension if not exists "uuid-ossp";
+
+create table if not exists destinations (
+  id uuid primary key default uuid_generate_v4(),
+  slug text unique not null,
+  name text not null,
+  category text not null,
+  subtitle text not null,
+  location text not null,
+  image text not null,
+  alt text not null,
+  rating numeric not null,
+  reviews int not null,
+  duration text not null,
+  price text not null,
+  description text not null,
+  tags text[] not null default '{}',
+  featured boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists destination_details (
+  destination_slug text primary key references destinations(slug) on delete cascade,
+  stops jsonb not null default '[]',
+  gallery text[] not null default '{}',
+  reviews jsonb not null default '[]'
+);
+
+create table if not exists businesses (
+  id uuid primary key default uuid_generate_v4(),
+  slug text unique not null,
+  name text not null,
+  type text not null,
+  category text not null,
+  image text not null,
+  alt text not null,
+  rating numeric not null,
+  reviews int not null,
+  price text not null,
+  address text not null,
+  hours text not null,
+  description text not null,
+  tags text[] not null default '{}',
+  services text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists content_posts (
+  id text primary key,
+  author text not null,
+  handle text not null,
+  avatar_tone int not null default 0,
+  image text,
+  image_alt text,
+  body text not null,
+  location text,
+  time text not null,
+  likes int not null default 0,
+  comments int not null default 0,
+  shares int not null default 0,
+  tags text[] not null default '{}',
+  kind text not null,
+  pinned boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists content_albums (
+  id text primary key,
+  title text not null,
+  trip text not null,
+  date text not null,
+  cover text not null,
+  photos text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists content_stickers (
+  id text primary key,
+  name text not null,
+  description text not null,
+  icon text not null,
+  unlocked boolean not null default false,
+  category text not null,
+  created_at timestamptz not null default now()
+);
