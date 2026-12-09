@@ -7,6 +7,7 @@ import {
   ALBUMS,
   STICKERS,
 } from "../data/rutivaData.js";
+import { FAVORITES } from "../data/favorites.js";
 import "dotenv/config";
 
 function toNull<T>(value: T | undefined): T | null {
@@ -184,6 +185,41 @@ async function upsertStickers(pool: Pool) {
   }
 }
 
+async function upsertFavorites(pool: Pool) {
+  for (const item of FAVORITES) {
+    await pool.query(
+      `insert into favorites
+        (user_id, type, title, detail, location, image, alt, meta, rating, reviews, added_at, href)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       on conflict (user_id, title) do update set
+         type = excluded.type,
+         detail = excluded.detail,
+         location = excluded.location,
+         image = excluded.image,
+         alt = excluded.alt,
+         meta = excluded.meta,
+         rating = excluded.rating,
+         reviews = excluded.reviews,
+         added_at = excluded.added_at,
+         href = excluded.href`,
+      [
+        "invitado",
+        item.type,
+        item.title,
+        item.detail,
+        item.location,
+        item.image,
+        item.alt,
+        item.meta,
+        toNull(item.rating),
+        toNull(item.reviews),
+        item.addedAt,
+        item.href,
+      ]
+    );
+  }
+}
+
 async function main() {
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -197,6 +233,7 @@ async function main() {
     await upsertPosts(pool);
     await upsertAlbums(pool);
     await upsertStickers(pool);
+    await upsertFavorites(pool);
     console.log("Datos de prueba insertados.");
   } finally {
     await pool.end();

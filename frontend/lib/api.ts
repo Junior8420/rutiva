@@ -4,17 +4,24 @@ import {
   DESTINOS,
   DESTINATION_DETAIL,
   POSTS,
+  ROUTES,
+  ROUTE_DETAIL,
   STICKERS,
   type Album,
   type Business,
   type Destination,
   type DestinationDetail,
+  type Favorite,
   type Post,
+  type Route,
+  type RouteDetail,
   type Sticker,
 } from "./rutivaData";
 
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api"
+  typeof window === "undefined"
+    ? process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api"
+    : process.env.NEXT_PUBLIC_API_URL ?? "/api"
 ).replace(/\/$/, "");
 
 export class ApiRequestError extends Error {
@@ -142,5 +149,127 @@ export async function getStickers(): Promise<Sticker[]> {
     return data ?? STICKERS;
   } catch {
     return STICKERS;
+  }
+}
+
+export type RouteWithDetail = {
+  route: Route;
+  detail: RouteDetail | null;
+};
+
+export async function getRoutes(): Promise<Route[]> {
+  try {
+    const data = await getJson<Route[]>("/routes");
+    return data ?? ROUTES;
+  } catch {
+    return ROUTES;
+  }
+}
+
+export async function getRouteBySlug(
+  slug: string
+): Promise<RouteWithDetail | null> {
+  try {
+    const data = await getJson<RouteWithDetail>(`/routes/${slug}`);
+    return data;
+  } catch {
+    const route = ROUTES.find((item) => item.slug === slug);
+    if (!route) {
+      return null;
+    }
+
+    return {
+      route,
+      detail: ROUTE_DETAIL[slug] ?? null,
+    };
+  }
+}
+
+export async function getRoutesWithDetails(): Promise<RouteWithDetail[]> {
+  const routes = await getRoutes();
+  const details = await Promise.all(
+    routes.map((route) => getRouteBySlug(route.slug))
+  );
+
+  return routes.map((route, index) => ({
+    route,
+    detail: details[index]?.detail ?? null,
+  }));
+}
+
+export const DEFAULT_FAVORITES_USER_ID = "invitado";
+
+export async function getFavorites(
+  userId: string = DEFAULT_FAVORITES_USER_ID
+): Promise<Favorite[]> {
+  const response = await fetch(`${API_BASE_URL}/favorites`, {
+    cache: "no-store",
+    headers: { "x-user-id": userId },
+    signal: AbortSignal.timeout(5000),
+  });
+
+  if (!response.ok) {
+    throw new ApiRequestError(
+      "No se pudieron obtener los favoritos",
+      response.status
+    );
+  }
+
+  return (await response.json()) as Favorite[];
+}
+
+export async function createFavorite(
+  favorite: Omit<Favorite, "id">,
+  userId: string = DEFAULT_FAVORITES_USER_ID
+): Promise<Favorite | null> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/favorites`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-user-id": userId,
+      },
+      body: JSON.stringify(favorite),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      throw new ApiRequestError(
+        "No se pudo guardar el favorito",
+        response.status
+      );
+    }
+
+    return (await response.json()) as Favorite;
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteFavorite(
+  id: string,
+  userId: string = DEFAULT_FAVORITES_USER_ID
+): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/favorites/${id}`, {
+      method: "DELETE",
+      headers: { "x-user-id": userId },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (response.status === 404) {
+      return false;
+    }
+
+    if (!response.ok) {
+      throw new ApiRequestError(
+        "No se pudo eliminar el favorito",
+        response.status
+      );
+    }
+
+    return true;
+  } catch {
+    return false;
   }
 }

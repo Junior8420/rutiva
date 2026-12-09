@@ -6,36 +6,49 @@ import { Icon } from "@/components/app/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
+import { createFavorite, deleteFavorite } from "@/lib/api";
 import {
   ROUTE_BUDGET_OPTIONS,
-  ROUTE_DETAIL,
   ROUTE_DURATION_OPTIONS,
   ROUTE_INTERESTS,
   ROUTE_MODE_OPTIONS,
-  ROUTES,
   ROUTE_CATEGORY_META,
+  type Favorite,
+  type Route,
+  type RouteDetail,
 } from "@/lib/rutivaData";
 
 function formatCost(value: number) {
   return value === 0 ? "Gratis" : `S/ ${value}`;
 }
 
-export function RouteExplorer() {
+type RouteExplorerProps = {
+  routes: Route[];
+  routeDetails: Record<string, RouteDetail | null>;
+  favoriteBySlug: Record<string, Favorite>;
+};
+
+export function RouteExplorer({
+  routes,
+  routeDetails,
+  favoriteBySlug: initialFavoriteBySlug,
+}: RouteExplorerProps) {
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState("Todos");
   const [duration, setDuration] = useState("Todas");
   const [budget, setBudget] = useState("Todos");
   const [interest, setInterest] = useState("Todos");
   const [activeSlug, setActiveSlug] = useState(
-    ROUTES.find((route) => route.featured)?.slug ?? ROUTES[0].slug,
+    routes.find((route) => route.featured)?.slug ?? routes[0]?.slug ?? ""
   );
-  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
+  const [favoriteBySlug, setFavoriteBySlug] =
+    useState<Record<string, Favorite>>(initialFavoriteBySlug);
   const [copied, setCopied] = useState(false);
 
   const filteredRoutes = useMemo(() => {
     const normalized = query.trim().toLowerCase();
 
-    return ROUTES.filter((route) => {
+    return routes.filter((route) => {
       const matchesQuery =
         !normalized ||
         route.name.toLowerCase().includes(normalized) ||
@@ -62,23 +75,64 @@ export function RouteExplorer() {
         matchesInterest
       );
     });
-  }, [budget, query, duration, interest, mode]);
+  }, [budget, query, duration, interest, mode, routes]);
 
   const activeRoute =
     filteredRoutes.find((route) => route.slug === activeSlug) ??
     filteredRoutes[0] ??
     null;
-  const activeDetail = activeRoute ? ROUTE_DETAIL[activeRoute.slug] : undefined;
+  const activeDetail = activeRoute
+    ? routeDetails[activeRoute.slug] ?? null
+    : null;
   const activeCategory = activeRoute
     ? ROUTE_CATEGORY_META[activeRoute.category]
     : null;
 
-  function toggleSaved(slug: string) {
-    setSavedSlugs((current) =>
-      current.includes(slug)
-        ? current.filter((item) => item !== slug)
-        : [...current, slug],
-    );
+  async function toggleSaved(slug: string) {
+    const route = routes.find((item) => item.slug === slug);
+    if (!route) {
+      return;
+    }
+
+    const existingFavorite = favoriteBySlug[slug];
+
+    if (existingFavorite) {
+      const deleted = await deleteFavorite(existingFavorite.id);
+      if (!deleted) {
+        return;
+      }
+
+      setFavoriteBySlug((current) => {
+        const next = { ...current };
+        delete next[slug];
+        return next;
+      });
+      return;
+    }
+
+    const favorite = await createFavorite({
+      type: "ruta",
+      title: route.name,
+      detail: `${route.duration} · ${route.mode}`,
+      location: route.mode,
+      image: route.image,
+      alt: route.alt,
+      meta: `${route.rating} · ${route.reviews} · ${route.price}`,
+      rating: route.rating,
+      reviews: route.reviews,
+      // eslint-disable-next-line react-hooks/purity
+      addedAt: Date.now(),
+      href: `/planificador?destino=${route.slug}`,
+    });
+
+    if (!favorite) {
+      return;
+    }
+
+    setFavoriteBySlug((current) => ({
+      ...current,
+      [slug]: favorite,
+    }));
   }
 
   function selectRoute(slug: string) {
@@ -226,7 +280,7 @@ export function RouteExplorer() {
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               {filteredRoutes.map((route) => {
                 const category = ROUTE_CATEGORY_META[route.category];
-                const saved = savedSlugs.includes(route.slug);
+                const saved = Boolean(favoriteBySlug[route.slug]);
 
                 return (
                   <article

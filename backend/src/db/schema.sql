@@ -102,3 +102,4 @@ create table if not exists favorites (
 );
 
 create index if not exists favorites_user_id_idx on favorites(user_id);
+create unique index if not exists favorites_user_title_key on favorites(user_id, title);

@@ -8,6 +8,7 @@ import contentRouter from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
 import favoritesRouter from "./routes/favorites.js";
 import { ApiError } from "./lib/errors.js";
+import { hasDatabase } from "./lib/db.js";
 
 export const app = express();
 
@@ -29,7 +30,7 @@ app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
     service: "rutiva-backend",
-    storage: "in-memory",
+    storage: hasDatabase() ? "supabase" : "in-memory",
     timestamp: new Date().toISOString(),
   });
 });

@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "@/components/app/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { StatCard } from "@/components/ui/StatCard";
 import {
-  FAVORITES,
-  type Favorite,
-  type FavoriteType,
-} from "@/lib/rutivaData";
+  createFavorite,
+  deleteFavorite,
+  getFavorites,
+} from "@/lib/api";
+import { type Favorite, type FavoriteType } from "@/lib/rutivaData";
 
 const TYPE_META: Record<
   FavoriteType,
@@ -60,13 +61,45 @@ export function FavoritesExplorer() {
   const [filter, setFilter] = useState<"todos" | FavoriteType>("todos");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortOption>("recientes");
-  const [removedIds, setRemovedIds] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<Favorite[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [lastRemoved, setLastRemoved] = useState<Favorite | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadFavorites() {
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const data = await getFavorites();
+        if (isActive) {
+          setFavorites(data);
+        }
+      } catch {
+        if (isActive) {
+          setError("No pudimos cargar tus favoritos.");
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadFavorites();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const savedFavorites = useMemo(
-    () => FAVORITES.filter((favorite) => !removedIds.includes(favorite.id)),
-    [removedIds],
+    () => favorites,
+    [favorites],
   );
 
   const visibleFavorites = useMemo(() => {
@@ -104,17 +137,49 @@ export function FavoritesExplorer() {
     };
   }, [savedFavorites]);
 
-  function removeFavorite(favorite: Favorite) {
-    setRemovedIds((current) => [...current, favorite.id]);
+  async function removeFavorite(favorite: Favorite) {
+    const success = await deleteFavorite(favorite.id);
+    if (!success) {
+      setError("No se pudo eliminar el favorito.");
+      return;
+    }
+
+    setFavorites((current) =>
+      current.filter((item) => item.id !== favorite.id)
+    );
     setLastRemoved(favorite);
+    setError(null);
   }
 
-  function undoRemove() {
+  async function undoRemove() {
     if (!lastRemoved) {
       return;
     }
-    setRemovedIds((current) => current.filter((id) => id !== lastRemoved.id));
+
+    const payload: Omit<Favorite, "id"> = {
+      type: lastRemoved.type,
+      title: lastRemoved.title,
+      detail: lastRemoved.detail,
+      location: lastRemoved.location,
+      image: lastRemoved.image,
+      alt: lastRemoved.alt,
+      meta: lastRemoved.meta,
+      rating: lastRemoved.rating,
+      reviews: lastRemoved.reviews,
+      addedAt: lastRemoved.addedAt,
+      href: lastRemoved.href,
+    };
+
+    const restored = await createFavorite(payload);
+
+    if (!restored) {
+      setError("No se pudo restaurar el favorito.");
+      return;
+    }
+
+    setFavorites((current) => [...current, restored]);
     setLastRemoved(null);
+    setError(null);
   }
 
   async function shareFavorite(favorite: Favorite) {
@@ -248,6 +313,20 @@ export function FavoritesExplorer() {
               Descartar
             </Button>
           </div>
+        </div>
+      ) : null}
+
+      {isLoading ? (
+        <div className="rounded-3xl border border-dashed border-outline-variant bg-white p-8 text-center">
+          <p className="text-body-sm text-on-surface-variant">
+            Cargando tus favoritos…
+          </p>
+        </div>
+      ) : null}
+
+      {error ? (
+        <div className="rounded-2xl border border-amber-vivid/40 bg-amber-gold/10 p-3 text-label-sm text-forest-deep">
+          {error}
         </div>
       ) : null}
 
