@@ -17,7 +17,7 @@ function routeSlugFromHref(href: string): string {
 export default async function RutasPage() {
   const [routesWithDetails, favorites] = await Promise.all([
     getRoutesWithDetails(),
-    getFavorites(),
+    getFavorites().catch(() => []),
   ]);
   const routes = routesWithDetails.map((item) => item.route);
   const routeDetails = Object.fromEntries(
