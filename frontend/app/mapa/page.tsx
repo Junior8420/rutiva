@@ -1,8 +1,11 @@
 import { MapExplorer } from "@/components/modules/MapExplorer";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { DESTINOS } from "@/lib/rutivaData";
+import { getDestinations } from "@/lib/api";
 
-export default function MapaPage() {
+export const instant = false;
+
+export default async function MapaPage() {
+  const destinations = await getDestinations();
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -22,7 +25,7 @@ export default function MapaPage() {
           </>
         }
       />
-      <MapExplorer destinations={DESTINOS} />
+      <MapExplorer destinations={destinations} />
     </div>
   );
 }

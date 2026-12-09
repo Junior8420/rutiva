@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/app/Icon";
 import { DestinationCard } from "@/components/modules/DestinationCard";
-import { CATEGORY_META, DESTINOS, type Category } from "@/lib/rutivaData";
+import { CATEGORY_META, type Category, type Destination } from "@/lib/rutivaData";
 
 const categories: Array<{ value: "todas" | Category; label: string }> = [
   { value: "todas", label: "Todas" },
@@ -15,8 +15,10 @@ const categories: Array<{ value: "todas" | Category; label: string }> = [
 ];
 
 export function ExploreExplorer({
+  destinations,
   initialCategory = "todas",
 }: {
+  destinations: Destination[];
   initialCategory?: "todas" | Category;
 }) {
   const [query, setQuery] = useState("");
@@ -27,7 +29,7 @@ export function ExploreExplorer({
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    const next = DESTINOS.filter((destination) => {
+    const next = destinations.filter((destination) => {
       const matchesCategory = category === "todas" || destination.category === category;
       const matchesQuery =
         !normalized ||
@@ -45,7 +47,7 @@ export function ExploreExplorer({
       return [...next].sort((a, b) => b.rating - a.rating);
     }
     return next;
-  }, [category, query, sort]);
+  }, [category, destinations, query, sort]);
 
   return (
     <div className="flex flex-col gap-4">

@@ -2,9 +2,8 @@ import { Icon } from "@/components/app/Icon";
 import { ExploreExplorer } from "@/components/modules/ExploreExplorer";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { getDestinations } from "@/lib/api";
 import type { Category } from "@/lib/rutivaData";
-
-export const instant = false;
 
 const CATEGORY_VALUES: Category[] = [
   "cultura",
@@ -14,12 +13,15 @@ const CATEGORY_VALUES: Category[] = [
   "motero",
 ];
 
+export const instant = false;
+
 export default async function ExplorarPage({
   searchParams,
 }: {
   searchParams: Promise<{ categoria?: string }>;
 }) {
   const { categoria } = await searchParams;
+  const destinations = await getDestinations();
   const initialCategory = CATEGORY_VALUES.includes(categoria as Category)
     ? (categoria as Category)
     : "todas";
@@ -41,7 +43,7 @@ export default async function ExplorarPage({
           </>
         }
       />
-      <ExploreExplorer initialCategory={initialCategory} />
+      <ExploreExplorer destinations={destinations} initialCategory={initialCategory} />
     </div>
   );
 }

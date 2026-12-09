@@ -3,7 +3,7 @@ import { BusinessExplorer } from "@/components/modules/BusinessExplorer";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { BUSINESSES } from "@/lib/rutivaData";
+import { getBusinesses } from "@/lib/api";
 
 const steps = [
   {
@@ -23,7 +23,10 @@ const steps = [
   },
 ];
 
-export default function EmpresasPage() {
+export const instant = false;
+
+export default async function EmpresasPage() {
+  const businesses = await getBusinesses();
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -37,7 +40,7 @@ export default function EmpresasPage() {
         }
       />
 
-      <BusinessExplorer businesses={BUSINESSES} />
+      <BusinessExplorer businesses={businesses} />
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {steps.map((step) => (

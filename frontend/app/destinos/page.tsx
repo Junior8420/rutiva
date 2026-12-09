@@ -5,18 +5,17 @@ import { DestinationCard } from "@/components/modules/DestinationCard";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import {
-  CATEGORY_META,
-  DESTINOS,
-  type Category,
-} from "@/lib/rutivaData";
-
-const featured = DESTINOS.find((destination) => destination.featured) ?? DESTINOS[0];
-const rest = DESTINOS.filter((destination) => destination.slug !== featured.slug).slice(0, 6);
+import { CATEGORY_META, type Category } from "@/lib/rutivaData";
+import { getDestinations } from "@/lib/api";
 
 const categories = Object.entries(CATEGORY_META) as Array<[Category, (typeof CATEGORY_META)[Category]]>;
 
-export default function DestinosPage() {
+export const instant = false;
+
+export default async function DestinosPage() {
+  const destinations = await getDestinations();
+  const featured = destinations.find((destination) => destination.featured) ?? destinations[0];
+  const rest = destinations.filter((destination) => destination.slug !== featured.slug).slice(0, 6);
   return (
     <div className="flex flex-col gap-4">
       <PageHeader

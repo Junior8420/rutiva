@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PostCard } from "@/components/modules/PostCard";
 import { PostComposer } from "@/components/modules/PostComposer";
 import { Icon } from "@/components/app/Icon";
-import { POSTS } from "@/lib/rutivaData";
+import { getPosts } from "@/lib/api";
 
 const groups = [
   { name: "Rutas de la sierra", members: "1,248", icon: "mountain" as const },
@@ -14,8 +14,10 @@ const groups = [
   { name: "Modo Motero", members: "874", icon: "motorcycle" as const },
 ];
 
-export default function ComunidadPage() {
-  const posts = POSTS.filter((post) => post.kind === "comunidad");
+export const instant = false;
+
+export default async function ComunidadPage() {
+  const posts = (await getPosts()).filter((post) => post.kind === "comunidad");
 
   return (
     <div className="flex flex-col gap-4">

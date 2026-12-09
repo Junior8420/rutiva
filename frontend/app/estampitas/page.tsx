@@ -4,11 +4,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { STICKERS } from "@/lib/rutivaData";
+import { getStickers } from "@/lib/api";
 
-export default function EstampitasPage() {
-  const unlocked = STICKERS.filter((sticker) => sticker.unlocked).length;
-  const total = STICKERS.length;
+export const instant = false;
+
+export default async function EstampitasPage() {
+  const stickers = await getStickers();
+  const unlocked = stickers.filter((sticker) => sticker.unlocked).length;
+  const total = stickers.length;
   const progress = Math.round((unlocked / total) * 100);
 
   return (
@@ -86,7 +89,7 @@ export default function EstampitasPage() {
           href="/estampitas"
         />
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {STICKERS.map((sticker) => (
+          {stickers.map((sticker) => (
             <StickerTile key={sticker.id} sticker={sticker} />
           ))}
         </div>

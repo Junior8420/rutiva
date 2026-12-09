@@ -2,9 +2,12 @@ import { Icon } from "@/components/app/Icon";
 import { AlbumExplorer } from "@/components/modules/AlbumExplorer";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ALBUMS } from "@/lib/rutivaData";
+import { getAlbums } from "@/lib/api";
 
-export default function AlbumPage() {
+export const instant = false;
+
+export default async function AlbumPage() {
+  const albums = await getAlbums();
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -23,7 +26,7 @@ export default function AlbumPage() {
         }
       />
 
-      <AlbumExplorer albums={ALBUMS} />
+      <AlbumExplorer albums={albums} />
 
       <div className="rounded-2xl bg-amber-gold/15 p-4 text-sm text-forest-deep">
         <p className="font-semibold">Privacidad</p>

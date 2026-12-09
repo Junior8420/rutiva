@@ -9,16 +9,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Rating } from "@/components/ui/Rating";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DestinationCard } from "@/components/modules/DestinationCard";
-import {
-  CATEGORY_META,
-  DESTINOS,
-  DESTINATION_DETAIL,
-  getDestination,
-} from "@/lib/rutivaData";
-
-export function generateStaticParams() {
-  return DESTINOS.map((destination) => ({ slug: destination.slug }));
-}
+import { CATEGORY_META } from "@/lib/rutivaData";
+import { getDestinationBySlug, getDestinations } from "@/lib/api";
 
 export async function generateMetadata({
   params,
@@ -26,7 +18,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const destination = getDestination(slug);
+  const result = await getDestinationBySlug(slug);
+  const destination = result?.destination;
   return {
     title: destination ? `${destination.name} · Rutiva` : "Destino · Rutiva",
     description: destination?.description,
@@ -45,23 +38,29 @@ function Fact({ icon, label, value }: { icon: IconName; label: string; value: st
   );
 }
 
+export const instant = false;
+
 export default async function DestinoPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const destination = getDestination(slug);
-  if (!destination) notFound();
+  const [result, destinations] = await Promise.all([
+    getDestinationBySlug(slug),
+    getDestinations(),
+  ]);
+  if (!result) notFound();
 
-  const detail = DESTINATION_DETAIL[slug] ?? {
+  const { destination, detail: fetchedDetail } = result;
+  const detail = fetchedDetail ?? {
     stops: [],
     gallery: [destination.image],
     reviews: [],
   };
   const category = CATEGORY_META[destination.category];
   const gallery = detail.gallery.length > 0 ? detail.gallery : [destination.image];
-  const related = DESTINOS.filter((item) => item.slug !== destination.slug).slice(0, 3);
+  const related = destinations.filter((item) => item.slug !== destination.slug).slice(0, 3);
 
   return (
     <div className="flex flex-col gap-4">

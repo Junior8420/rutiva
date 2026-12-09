@@ -9,11 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BusinessCard } from "@/components/modules/BusinessCard";
-import { BUSINESSES } from "@/lib/rutivaData";
-
-export function generateStaticParams() {
-  return BUSINESSES.map((business) => ({ slug: business.slug }));
-}
+import { getBusinessBySlug, getBusinesses } from "@/lib/api";
 
 export async function generateMetadata({
   params,
@@ -21,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const business = BUSINESSES.find((item) => item.slug === slug);
+  const business = await getBusinessBySlug(slug);
   return {
     title: business ? `${business.name} · Rutiva` : "Negocio · Rutiva",
     description: business?.description,
@@ -76,16 +72,21 @@ function ReviewCard({ review }: { review: Review }) {
   );
 }
 
+export const instant = false;
+
 export default async function BusinessPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const business = BUSINESSES.find((item) => item.slug === slug);
+  const [business, businesses] = await Promise.all([
+    getBusinessBySlug(slug),
+    getBusinesses(),
+  ]);
   if (!business) notFound();
 
-  const similar = BUSINESSES.filter((item) => item.slug !== business.slug).slice(0, 3);
+  const similar = businesses.filter((item) => item.slug !== business.slug).slice(0, 3);
 
   return (
     <div className="flex flex-col gap-4">
