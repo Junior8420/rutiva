@@ -6,6 +6,7 @@ import destinationsRouter from "./routes/destinations.js";
 import businessesRouter from "./routes/businesses.js";
 import contentRouter from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
+import businessLeadsRouter from "./routes/business-leads.js";
 import { createFavoritesRouter } from "./routes/favorites.js";
 import { ApiError } from "./lib/errors.js";
 import { hasDatabase } from "./lib/db.js";
@@ -77,6 +78,7 @@ app.use("/api/destinations", destinationsRouter);
 app.use("/api/businesses", businessesRouter);
 app.use("/api/content", contentRouter);
 app.use("/api/routes", routesRouter);
+app.use("/api/business-leads", businessLeadsRouter);
 app.use("/api/favorites", createFavoritesRouter({ requireAuth: auth.requireAuth }));
 
 app.use((_req, _res, next) => {

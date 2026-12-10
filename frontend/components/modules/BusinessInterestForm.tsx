@@ -26,6 +26,7 @@ const initialForm: BusinessInterestFormState = {
 export function BusinessInterestForm() {
   const [form, setForm] = useState<BusinessInterestFormState>(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
   function update(
@@ -48,7 +49,9 @@ export function BusinessInterestForm() {
     );
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.terms) {
       setError(
@@ -56,8 +59,49 @@ export function BusinessInterestForm() {
       );
       return;
     }
+
+    setSending(true);
     setError("");
-    setSubmitted(true);
+
+    try {
+      const response = await fetch("/api/business-leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          business_name: form.name.trim(),
+          category: form.category,
+          contact_email: form.email.trim(),
+          whatsapp: form.whatsapp.trim() || null,
+          description: form.description.trim() || null,
+        }),
+      });
+
+      if (!response.ok) {
+        let message = "No pudimos enviar la solicitud. Intenta nuevamente.";
+        try {
+          const payload = await response.json();
+          const details = Array.isArray(payload?.error?.details)
+            ? payload.error.details
+            : [];
+          message =
+            details[0]?.message ??
+            payload?.error?.message ??
+            message;
+        } catch {
+          // La respuesta no era JSON: se conserva el mensaje genérico.
+        }
+        setError(message);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError(
+        "No hay conexión con el servidor. Revisa tu conexión e intenta nuevamente.",
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   function reset() {
@@ -101,7 +145,7 @@ export function BusinessInterestForm() {
             Deja tus datos y te contactaremos
           </h2>
           <p className="mt-1 text-body-sm text-on-surface-variant">
-            Compara esta solicitud de ejemplo con el proceso real de alta.
+            Cuéntanos qué ofrece tu negocio y cómo contactarte.
           </p>
 
           <form
@@ -214,8 +258,7 @@ export function BusinessInterestForm() {
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-outline-variant accent-amber-vivid"
               />
               <span>
-                Acepto que esta es una solicitud de ejemplo y que mis datos se
-                usarán para contacto.
+                Acepto que mis datos se usarán para contactarme y revisar esta solicitud.
               </span>
             </label>
 
@@ -227,13 +270,14 @@ export function BusinessInterestForm() {
 
             <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-label-sm text-on-surface-variant">
-                Este es un ejemplo; los datos no se envían a un servidor real.
+                Tus datos se usan solo para contactarte y revisar la solicitud.
               </p>
               <Button
                 type="submit"
+                disabled={sending}
                 icon={<Icon name="send" className="h-4 w-4" />}
               >
-                Enviar solicitud
+                {sending ? "Enviando..." : "Enviar solicitud"}
               </Button>
             </div>
           </form>
@@ -254,7 +298,7 @@ export function BusinessInterestForm() {
           <div className="mt-3 flex items-start gap-2 rounded-xl bg-white p-3 text-label-sm text-on-surface-variant">
             <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-tertiary" />
             <span>
-              Horario de respuesta: lunes a viernes, 9:00–18:00 (ejemplo).
+              Horario de respuesta: lunes a viernes, 9:00–18:00.
             </span>
           </div>
         </aside>

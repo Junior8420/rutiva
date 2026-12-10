@@ -26,7 +26,7 @@ export function Rating({
     >
       <Icon name="star" className="h-4 w-4 fill-amber-gold text-amber-gold" />
       <span className="font-semibold">{value.toFixed(1)}</span>
-      {reviews !== undefined ? (
+      {typeof reviews === "number" && reviews > 0 ? (
         <span className="text-on-surface-variant">({reviews})</span>
       ) : null}
     </span>

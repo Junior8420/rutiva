@@ -297,6 +297,70 @@ describe("Rutiva backend", () => {
     });
   });
 
+  describe("Leads de negocios", () => {
+    const leadPayload = {
+      business_name: "Café Chabé",
+      category: "Restaurante",
+      contact_email: "hola@cafechabe.pe",
+      whatsapp: "+51 999 000 000",
+      description: "Café de especialidad y repostería artesanal.",
+    };
+
+    it("POST /api/business-leads acepta una solicitud válida", async () => {
+      const res = await request(app).post("/api/business-leads").send(leadPayload);
+
+      assert.equal(res.status, 201);
+      assert.ok(res.body.id);
+      assert.equal(res.body.business_name, "Café Chabé");
+      assert.equal(res.body.category, "Restaurante");
+      assert.equal(res.body.contact_email, "hola@cafechabe.pe");
+      assert.equal(res.body.whatsapp, "+51 999 000 000");
+      assert.equal(res.body.status, "nuevo");
+      assert.ok(!Number.isNaN(Date.parse(res.body.created_at)));
+    });
+
+    it("POST /api/business-leads acepta campos opcionales vacíos como null", async () => {
+      const res = await request(app)
+        .post("/api/business-leads")
+        .send({
+          business_name: "Mercado prueba",
+          category: "Turismo",
+          contact_email: "tour@prueba.pe",
+          whatsapp: "",
+          description: "",
+        });
+
+      assert.equal(res.status, 201);
+      assert.equal(res.body.whatsapp, null);
+      assert.equal(res.body.description, null);
+      assert.equal(res.body.status, "nuevo");
+    });
+
+    it("POST /api/business-leads valida correo y campos obligatorios con 400", async () => {
+      const invalid = await request(app)
+        .post("/api/business-leads")
+        .send({ ...leadPayload, contact_email: "no-es-correo" });
+      assert.equal(invalid.status, 400);
+      assert.equal(invalid.body.error.code, "VALIDATION");
+      assert.ok(
+        invalid.body.error.details.some(
+          (detail: { path: string }) => detail.path === "contact_email"
+        )
+      );
+
+      const missing = await request(app)
+        .post("/api/business-leads")
+        .send({ category: "Restaurante", contact_email: "a@b.pe" });
+      assert.equal(missing.status, 400);
+      assert.equal(missing.body.error.code, "VALIDATION");
+      assert.ok(
+        missing.body.error.details.some(
+          (detail: { path: string }) => detail.path === "business_name"
+        )
+      );
+    });
+  });
+
   it("GET /ruta-inexistente devuelve 404", async () => {
     const res = await request(app).get("/api/ruta-inexistente");
 

@@ -45,6 +45,19 @@ create table if not exists businesses (
   created_at timestamptz not null default now()
 );
 
+create table if not exists business_leads (
+  id uuid primary key default uuid_generate_v4(),
+  business_name text not null,
+  category text not null,
+  contact_email text not null,
+  whatsapp text,
+  description text,
+  status text not null default 'nuevo',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists business_leads_created_at_idx on business_leads(created_at desc);
+
 create table if not exists content_posts (
   id text primary key,
   author text not null,

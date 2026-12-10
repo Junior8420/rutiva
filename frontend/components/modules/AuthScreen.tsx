@@ -226,10 +226,10 @@ export function AuthScreen() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-white">
-                  Aventura Cultural en Catacaos
+                  Piura centro, Catacaos y Narihualá
                 </p>
                 <p className="text-xs text-on-primary-container">
-                  4 h · S/ 90 aprox. · 3 paradas
+                  6 h · Turismo · Gratis · 5 paradas
                 </p>
               </div>
             </div>

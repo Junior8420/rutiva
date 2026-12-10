@@ -59,7 +59,7 @@ export const ROUTE_DETAIL: Record<string, RouteDetail> = {
   "piura-centro-catacaos-narihuala": {
     stops: [{"time": "", "name": "Plaza de Armas de Piura"}, {"time": "", "name": "Catedral de Piura"}, {"time": "", "name": "Casa Museo Almirante Miguel Grau"}, {"time": "", "name": "Catacaos (Calle Comercio)"}, {"time": "", "name": "Huaca Narihualá"}],
     cost: { transport: 0, guide: 0, lunch: 0, total: 0 },
-    notes: ["El centro de Piura se recorre a pie; para Catacaos y Narihualá usa taxi o colectivo y acuerda el precio antes de subir, porque no hay taxímetro.", "Confirma el horario del museo de Narihualá antes de ir: cerró por lluvias y reabrió el 5 de enero de 2024.", "Lleva agua, sombrero y protector solar; el centro es plano pero caluroso casi todo el año."],
+    notes: ["El centro de Piura se recorre a pie; para Catacaos y Narihualá usa taxi o colectivo y acuerda el precio antes de subir, porque no hay taxímetro.", "Confirma el horario del museo de Narihualá antes de ir: cerró por lluvias y reabrió tras el ciclón Yaku.", "Lleva agua, sombrero y protector solar; el centro es plano pero caluroso casi todo el año."],
   },
   "corredor-playas-talara": {
     stops: [{"time": "", "name": "Máncora"}, {"time": "", "name": "Vichayito"}, {"time": "", "name": "Punta Veleros"}, {"time": "", "name": "Los Órganos"}, {"time": "", "name": "El Ñuro"}],

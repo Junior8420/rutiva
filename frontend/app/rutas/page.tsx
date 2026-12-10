@@ -4,11 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RouteExplorer } from "@/components/modules/RouteExplorer";
 import { createClient } from "@/lib/supabase/server";
-import {
-  ApiRequestError,
-  getFavorites,
-  getRoutesWithDetails,
-} from "@/lib/api";
+import { ApiRequestError, getFavorites } from "@/lib/api";
+import { ROUTE_DETAIL, ROUTES } from "@/lib/rutivaData";
 
 type Favorite = Awaited<ReturnType<typeof getFavorites>>[number];
 
@@ -28,7 +25,6 @@ export default async function RutasPage() {
     data: { session },
   } = await supabase.auth.getSession();
 
-  const routesWithDetails = await getRoutesWithDetails();
   let favorites: Favorite[] = [];
   let favoritesUnauthorized = false;
   if (session?.access_token) {
@@ -40,10 +36,9 @@ export default async function RutasPage() {
     }
   }
 
-  const routes = routesWithDetails.map((item) => item.route);
-  const routeDetails = Object.fromEntries(
-    routesWithDetails.map((item) => [item.route.slug, item.detail]),
-  );
+  // Misma fuente que el home: ROUTES/ROUTE_DETAIL de lib/rutivaData.ts.
+  const routes = ROUTES;
+  const routeDetails = ROUTE_DETAIL;
   const showAuthPrompt = !session?.access_token || favoritesUnauthorized;
   const favoriteBySlug = Object.fromEntries(
     favorites
@@ -103,11 +98,11 @@ export default async function RutasPage() {
       <div className="rounded-2xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-label-lg text-on-surface">Datos de ejemplo</p>
+            <p className="text-label-lg text-on-surface">Fuentes y actualización</p>
             <p className="mt-1 text-body-sm text-on-surface-variant">
-              Las rutas, precios, tiempos y paradas son datos mock para
-              explorar la experiencia. Antes de viajar, confirma horarios,
-              estado de la ruta y costos con el local o el operador.
+              Las rutas, precios, tiempos y paradas son datos recopilados de
+              fuentes públicas y pueden cambiar. Antes de viajar, confirma
+              horarios, estado de la ruta y costos con el local o el operador.
             </p>
           </div>
           <Button
