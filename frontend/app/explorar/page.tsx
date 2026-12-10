@@ -2,8 +2,9 @@ import { Icon } from "@/components/app/Icon";
 import { ExploreExplorer } from "@/components/modules/ExploreExplorer";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getDestinations } from "@/lib/api";
-import type { Category } from "@/lib/rutivaData";
+import { createClient } from "@/lib/supabase/server";
+import { getFavorites, getDestinations } from "@/lib/api";
+import type { Favorite, Category } from "@/lib/rutivaData";
 
 const CATEGORY_VALUES: Category[] = [
   "cultura",
@@ -22,6 +23,23 @@ export default async function ExplorarPage({
 }) {
   const { categoria } = await searchParams;
   const destinations = await getDestinations();
+
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  let favorites: Favorite[] = [];
+  if (session?.access_token) {
+    try {
+      favorites = await getFavorites(session.access_token);
+    } catch {
+      favorites = [];
+    }
+  }
+  const savedFavorites = Object.fromEntries(
+    favorites.map((favorite) => [favorite.href, favorite]),
+  );
+
   const initialCategory = CATEGORY_VALUES.includes(categoria as Category)
     ? (categoria as Category)
     : "todas";
@@ -43,7 +61,11 @@ export default async function ExplorarPage({
           </>
         }
       />
-      <ExploreExplorer destinations={destinations} initialCategory={initialCategory} />
+      <ExploreExplorer
+        destinations={destinations}
+        initialCategory={initialCategory}
+        savedFavorites={savedFavorites}
+      />
     </div>
   );
 }

@@ -5,11 +5,13 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/app/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BusinessCard } from "@/components/modules/BusinessCard";
-import { getBusinessBySlug, getBusinesses } from "@/lib/api";
+import { FavoriteButton } from "@/components/modules/FavoriteButton";
+import { getFavorites, getBusinessBySlug, getBusinesses } from "@/lib/api";
+import { createClient } from "@/lib/supabase/server";
+import type { Favorite } from "@/lib/rutivaData";
 
 export async function generateMetadata({
   params,
@@ -85,6 +87,25 @@ export default async function BusinessPage({
     getBusinesses(),
   ]);
   if (!business) notFound();
+
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  let favorites: Favorite[] = [];
+  if (session?.access_token) {
+    try {
+      favorites = await getFavorites(session.access_token);
+    } catch {
+      favorites = [];
+    }
+  }
+  const savedFavorite =
+    favorites.find(
+      (favorite) =>
+        favorite.type === "negocio" &&
+        favorite.href === `/empresas/${business.slug}`,
+    ) ?? null;
 
   const similar = businesses.filter((item) => item.slug !== business.slug).slice(0, 3);
 
@@ -213,14 +234,31 @@ export default async function BusinessPage({
               </div>
             </div>
             <div className="mt-4">
-              <Button
-                size="sm"
-                variant="outline"
+              <FavoriteButton
+                variant="text"
+                savedFavorite={savedFavorite}
+                type="negocio"
+                title={business.name}
+                detail={[business.type, business.price].filter(Boolean).join(" · ") || "Negocio"}
+                location={business.address}
+                image={business.image}
+                alt={business.alt}
+                meta={
+                  [
+                    business.hours,
+                    business.rating !== null && business.rating !== undefined
+                      ? `${business.rating}/5`
+                      : null,
+                    business.reviews ? `${business.reviews} reseñas` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "Sin datos adicionales"
+                }
+                rating={business.rating}
+                reviews={business.reviews}
+                href={`/empresas/${business.slug}`}
                 className="w-full"
-                icon={<Icon name="bookmark" className="h-4 w-4" />}
-              >
-                Guardar
-              </Button>
+              />
             </div>
           </div>
 

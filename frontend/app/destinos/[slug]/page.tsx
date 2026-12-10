@@ -9,8 +9,11 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Rating } from "@/components/ui/Rating";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DestinationCard } from "@/components/modules/DestinationCard";
+import { FavoriteButton } from "@/components/modules/FavoriteButton";
 import { CATEGORY_META } from "@/lib/rutivaData";
-import { getDestinationBySlug, getDestinations } from "@/lib/api";
+import { getFavorites, getDestinationBySlug, getDestinations } from "@/lib/api";
+import { createClient } from "@/lib/supabase/server";
+import type { Favorite } from "@/lib/rutivaData";
 
 export async function generateMetadata({
   params,
@@ -53,6 +56,23 @@ export default async function DestinoPage({
   if (!result) notFound();
 
   const { destination, detail: fetchedDetail } = result;
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  let favorites: Favorite[] = [];
+  if (session?.access_token) {
+    try {
+      favorites = await getFavorites(session.access_token);
+    } catch {
+      favorites = [];
+    }
+  }
+  const savedFavorites = Object.fromEntries(
+    favorites.map((favorite) => [favorite.href, favorite]),
+  );
+  const currentSavedFavorite =
+    savedFavorites[`/destinos/${destination.slug}`] ?? null;
   const detail = fetchedDetail ?? {
     stops: [],
     gallery: [destination.image],
@@ -153,6 +173,23 @@ export default async function DestinoPage({
                 </span>
               ))}
             </div>
+            <div className="mt-4">
+              <FavoriteButton
+                variant="text"
+                savedFavorite={currentSavedFavorite}
+                type="destino"
+                title={destination.name}
+                detail={destination.subtitle}
+                location={destination.location}
+                image={destination.image}
+                alt={destination.alt}
+                meta={[destination.duration, destination.price].filter(Boolean).join(" · ") || "Destino"}
+                rating={destination.rating}
+                reviews={destination.reviews}
+                href={`/destinos/${destination.slug}`}
+                className="w-full"
+              />
+            </div>
           </div>
 
           <div className="rounded-3xl bg-primary p-5 text-on-primary shadow-md">
@@ -236,7 +273,11 @@ export default async function DestinoPage({
         />
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {related.map((item) => (
-            <DestinationCard key={item.slug} destination={item} />
+            <DestinationCard
+              key={item.slug}
+              destination={item}
+              savedFavorite={savedFavorites[`/destinos/${item.slug}`] ?? null}
+            />
           ))}
         </div>
       </section>

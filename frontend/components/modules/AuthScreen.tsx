@@ -642,12 +642,8 @@ export function AuthScreen() {
                   </button>
                 )}
                 <div className="flex flex-wrap gap-4">
-                  <a href="/ayuda" className="inline-flex min-h-11 items-center underline">
-                    Privacidad
-                  </a>
-                  <a href="/ayuda" className="inline-flex min-h-11 items-center underline">
-                    Términos
-                  </a>
+                  <span className="inline-flex min-h-11 items-center">Privacidad</span>
+                  <span className="inline-flex min-h-11 items-center">Términos</span>
                 </div>
               </div>
 

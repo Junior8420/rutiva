@@ -2,9 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/app/Icon";
 import { Rating } from "@/components/ui/Rating";
-import { CATEGORY_META, type Destination } from "@/lib/rutivaData";
+import { FavoriteButton } from "@/components/modules/FavoriteButton";
+import { CATEGORY_META, type Destination, type Favorite } from "@/lib/rutivaData";
 
-export function DestinationCard({ destination }: { destination: Destination }) {
+export function DestinationCard({
+  destination,
+  savedFavorite = null,
+}: {
+  destination: Destination;
+  savedFavorite?: Favorite | null;
+}) {
   const category = CATEGORY_META[destination.category];
 
   return (
@@ -29,13 +36,20 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         </span>
       </Link>
 
-      <button
-        type="button"
-        aria-label={`Guardar ${destination.name}`}
-        className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-on-surface shadow-sm transition hover:bg-white hover:text-amber-vivid"
-      >
-        <Icon name="heart" className="h-4 w-4" />
-      </button>
+      <FavoriteButton
+        variant="icon"
+        savedFavorite={savedFavorite}
+        type="destino"
+        title={destination.name}
+        detail={destination.subtitle}
+        location={destination.location}
+        image={destination.image}
+        alt={destination.alt}
+        meta={[destination.duration, destination.price].filter(Boolean).join(" · ") || "Destino"}
+        rating={destination.rating}
+        reviews={destination.reviews}
+        href={`/destinos/${destination.slug}`}
+      />
 
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <Link

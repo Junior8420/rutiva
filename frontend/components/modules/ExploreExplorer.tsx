@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/app/Icon";
 import { DestinationCard } from "@/components/modules/DestinationCard";
-import { CATEGORY_META, type Category, type Destination } from "@/lib/rutivaData";
+import { CATEGORY_META, type Category, type Destination, type Favorite } from "@/lib/rutivaData";
 
 const categories: Array<{ value: "todas" | Category; label: string }> = [
   { value: "todas", label: "Todas" },
@@ -17,9 +17,11 @@ const categories: Array<{ value: "todas" | Category; label: string }> = [
 export function ExploreExplorer({
   destinations,
   initialCategory = "todas",
+  savedFavorites = {},
 }: {
   destinations: Destination[];
   initialCategory?: "todas" | Category;
+  savedFavorites?: Record<string, Favorite>;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"todas" | Category>(initialCategory);
@@ -124,7 +126,11 @@ export function ExploreExplorer({
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((destination) => (
-            <DestinationCard key={destination.slug} destination={destination} />
+            <DestinationCard
+              key={destination.slug}
+              destination={destination}
+              savedFavorite={savedFavorites[`/destinos/${destination.slug}`] ?? null}
+            />
           ))}
         </div>
       ) : (

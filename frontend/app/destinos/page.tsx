@@ -5,8 +5,9 @@ import { DestinationCard } from "@/components/modules/DestinationCard";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { CATEGORY_META, type Category } from "@/lib/rutivaData";
-import { getDestinations } from "@/lib/api";
+import { CATEGORY_META, type Category, type Favorite } from "@/lib/rutivaData";
+import { getFavorites, getDestinations } from "@/lib/api";
+import { createClient } from "@/lib/supabase/server";
 
 const categories = Object.entries(CATEGORY_META) as Array<[Category, (typeof CATEGORY_META)[Category]]>;
 
@@ -14,6 +15,23 @@ export const instant = false;
 
 export default async function DestinosPage() {
   const destinations = await getDestinations();
+
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  let favorites: Favorite[] = [];
+  if (session?.access_token) {
+    try {
+      favorites = await getFavorites(session.access_token);
+    } catch {
+      favorites = [];
+    }
+  }
+  const savedFavorites = Object.fromEntries(
+    favorites.map((favorite) => [favorite.href, favorite]),
+  );
+
   const featured = destinations.find((destination) => destination.featured) ?? destinations[0];
   const rest = destinations.filter((destination) => destination.slug !== featured.slug).slice(0, 6);
   return (
@@ -93,7 +111,11 @@ export default async function DestinosPage() {
         />
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((destination) => (
-            <DestinationCard key={destination.slug} destination={destination} />
+            <DestinationCard
+              key={destination.slug}
+              destination={destination}
+              savedFavorite={savedFavorites[`/destinos/${destination.slug}`] ?? null}
+            />
           ))}
         </div>
       </section>
