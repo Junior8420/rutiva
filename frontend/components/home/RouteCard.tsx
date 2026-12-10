@@ -19,7 +19,7 @@ export function RouteCard() {
           </h2>
         </div>
         <Link
-          href="/planificador"
+          href="/rutas"
           className="shrink-0 text-label-lg text-tertiary hover:underline"
         >
           Ver todas →
@@ -82,7 +82,7 @@ export function RouteCard() {
             ))}
           </ol>
           <Link
-            href="/planificador"
+            href="/rutas?destino=aventura-cultural-catacaos"
             className="mt-4 inline-flex min-h-[44px] items-center justify-center border-t border-outline-variant pt-3 text-center text-label-sm text-tertiary hover:underline"
           >
             Ver itinerario completo <span aria-hidden>↓</span>

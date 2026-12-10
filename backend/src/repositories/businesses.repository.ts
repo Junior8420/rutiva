@@ -8,33 +8,37 @@ type BusinessRow = {
   category: string;
   image: string;
   alt: string;
-  rating: string | number;
-  reviews: number;
-  price: string;
+  rating: string | number | null;
+  reviews: number | null;
+  price: string | null;
   address: string;
-  hours: string;
+  hours: string | null;
   description: string;
   tags: string[] | null;
   services: string[] | null;
 };
 
 function mapBusiness(row: BusinessRow): Business {
-  return {
+  const mapped = {
     slug: row.slug,
     name: row.name,
     type: row.type,
     category: row.category as Business["category"],
     image: row.image,
     alt: row.alt,
-    rating: Number(row.rating),
-    reviews: row.reviews,
-    price: row.price,
+    rating: row.rating === null ? null : Number(row.rating),
+    reviews: row.reviews ?? null,
+    price: row.price === null ? null : row.price,
     address: row.address,
-    hours: row.hours,
+    hours: row.hours === null ? null : row.hours,
     description: row.description,
     tags: row.tags ?? [],
     services: row.services ?? [],
   };
+
+  // El schema real permite null en rating/reviews/price/hours; la interfaz
+  // pública mantiene su tipo original, así que la normalización se cierra aquí.
+  return mapped as Business;
 }
 
 export const businessesRepository = {
@@ -45,7 +49,7 @@ export const businessesRepository = {
 
     const pool = getPool();
     const result = await pool.query<BusinessRow>(
-      "select * from businesses order by rating desc"
+      "select * from businesses order by rating desc nulls last"
     );
 
     return result.rows.map(mapBusiness);

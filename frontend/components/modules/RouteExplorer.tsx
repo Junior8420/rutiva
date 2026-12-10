@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/app/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
-import { createFavorite, deleteFavorite } from "@/lib/api";
+import { ApiRequestError, createFavorite, deleteFavorite } from "@/lib/api";
 import {
   ROUTE_BUDGET_OPTIONS,
   ROUTE_DURATION_OPTIONS,
@@ -26,13 +27,16 @@ type RouteExplorerProps = {
   routes: Route[];
   routeDetails: Record<string, RouteDetail | null>;
   favoriteBySlug: Record<string, Favorite>;
+  accessToken?: string;
 };
 
 export function RouteExplorer({
   routes,
   routeDetails,
   favoriteBySlug: initialFavoriteBySlug,
+  accessToken,
 }: RouteExplorerProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState("Todos");
   const [duration, setDuration] = useState("Todas");
@@ -89,6 +93,11 @@ export function RouteExplorer({
     : null;
 
   async function toggleSaved(slug: string) {
+    if (!accessToken) {
+      router.push("/auth");
+      return;
+    }
+
     const route = routes.find((item) => item.slug === slug);
     if (!route) {
       return;
@@ -97,42 +106,55 @@ export function RouteExplorer({
     const existingFavorite = favoriteBySlug[slug];
 
     if (existingFavorite) {
-      const deleted = await deleteFavorite(existingFavorite.id);
-      if (!deleted) {
+      try {
+        const deleted = await deleteFavorite(existingFavorite.id, accessToken);
+        if (!deleted) {
+          return;
+        }
+
+        setFavoriteBySlug((current) => {
+          const next = { ...current };
+          delete next[slug];
+          return next;
+        });
+      } catch (error) {
+        if (error instanceof ApiRequestError && error.status === 401) {
+          router.push("/auth");
+        }
         return;
       }
 
-      setFavoriteBySlug((current) => {
-        const next = { ...current };
-        delete next[slug];
-        return next;
-      });
       return;
     }
 
-    const favorite = await createFavorite({
-      type: "ruta",
-      title: route.name,
-      detail: `${route.duration} · ${route.mode}`,
-      location: route.mode,
-      image: route.image,
-      alt: route.alt,
-      meta: `${route.rating} · ${route.reviews} · ${route.price}`,
-      rating: route.rating,
-      reviews: route.reviews,
-      // eslint-disable-next-line react-hooks/purity
-      addedAt: Date.now(),
-      href: `/planificador?destino=${route.slug}`,
-    });
+    try {
+      const favorite = await createFavorite(
+        {
+          type: "ruta",
+          title: route.name,
+          detail: `${route.duration} · ${route.mode}`,
+          location: route.mode,
+          image: route.image,
+          alt: route.alt,
+          meta: `${route.rating} · ${route.reviews} · ${route.price}`,
+          rating: route.rating,
+          reviews: route.reviews,
+          // eslint-disable-next-line react-hooks/purity
+          addedAt: Date.now(),
+          href: `/rutas?destino=${route.slug}`,
+        },
+        accessToken,
+      );
 
-    if (!favorite) {
-      return;
+      setFavoriteBySlug((current) => ({
+        ...current,
+        [slug]: favorite,
+      }));
+    } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) {
+        router.push("/auth");
+      }
     }
-
-    setFavoriteBySlug((current) => ({
-      ...current,
-      [slug]: favorite,
-    }));
   }
 
   function selectRoute(slug: string) {
@@ -508,11 +530,24 @@ export function RouteExplorer({
 
                 <div className="flex flex-col gap-2">
                   <Button
-                    href={`/planificador?destino=${activeRoute.slug}`}
+                    type="button"
+                    variant={favoriteBySlug[activeRoute.slug] ? "outline" : "primary"}
                     className="w-full"
-                    icon={<Icon name="route" className="h-4 w-4" />}
+                    icon={
+                      <Icon
+                        name="heart"
+                        className={`h-4 w-4 ${
+                          favoriteBySlug[activeRoute.slug]
+                            ? "fill-amber-vivid text-amber-vivid"
+                            : ""
+                        }`}
+                      />
+                    }
+                    onClick={() => toggleSaved(activeRoute.slug)}
                   >
-                    Guardar en planificador
+                    {favoriteBySlug[activeRoute.slug]
+                      ? "Quitar de favoritos"
+                      : "Guardar en favoritos"}
                   </Button>
                   <Button
                     variant="outline"

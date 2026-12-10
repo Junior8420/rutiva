@@ -212,11 +212,13 @@ export default async function BusinessPage({
                 </div>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <Button size="sm" icon={<Icon name="send" className="h-4 w-4" />}>
-                Contactar
-              </Button>
-              <Button size="sm" variant="outline" icon={<Icon name="bookmark" className="h-4 w-4" />}>
+            <div className="mt-4">
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full"
+                icon={<Icon name="bookmark" className="h-4 w-4" />}
+              >
                 Guardar
               </Button>
             </div>
@@ -241,16 +243,6 @@ export default async function BusinessPage({
             <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-1 text-label-sm text-on-surface">
               {business.address}
             </span>
-          </div>
-
-          <div className="rounded-3xl bg-primary p-5 text-on-primary shadow-md">
-            <h2 className="text-title-md text-white">Pide cotización</h2>
-            <p className="mt-1 text-body-sm text-on-primary-container">
-              Cuéntanos qué necesitas y un especialista te responde.
-            </p>
-            <Button className="mt-4 w-full" variant="secondary">
-              Solicitar
-            </Button>
           </div>
         </aside>
       </div>

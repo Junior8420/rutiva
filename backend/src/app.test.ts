@@ -1,7 +1,70 @@
 import assert from "node:assert/strict";
+import express from "express";
 import { describe, it } from "node:test";
 import request from "supertest";
-import { app } from "./app.js";
+import { createApp } from "./app.js";
+import { createAuthMiddleware, type VerifyToken } from "./lib/auth.js";
+
+const TEST_USER = "user-test-1";
+const OTHER_USER = "user-test-2";
+const SUPABASE_ISSUER = "https://vwxhdhjhkjlbflhxwubc.supabase.co/auth/v1";
+
+const tokenFor = (
+  sub: string,
+  claims: { aud?: string; iss?: string } = {}
+): string => {
+  const encode = (value: unknown) =>
+    Buffer.from(JSON.stringify(value)).toString("base64url");
+  const header = { alg: "none", typ: "JWT" };
+  const payload = {
+    sub,
+    aud: claims.aud ?? "authenticated",
+    iss: claims.iss ?? SUPABASE_ISSUER,
+    role: "authenticated",
+  };
+  return `${encode(header)}.${encode(payload)}.firma-de-prueba`;
+};
+
+/**
+ * Verificador stub: decodifica el payload y valida claims básicos, sin firmar
+ * ni tocar Supabase. Así los tests no hacen llamadas a la red.
+ */
+const stubVerify: VerifyToken = async (token) => {
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("Token malformado");
+
+  try {
+    const payload = JSON.parse(
+      Buffer.from(parts[1], "base64url").toString("utf8")
+    ) as { sub?: unknown; aud?: unknown; iss?: unknown };
+
+    if (typeof payload.sub !== "string" || payload.sub.length === 0) {
+      throw new Error("Token sin sub");
+    }
+    if (payload.aud !== "authenticated" || payload.iss !== SUPABASE_ISSUER) {
+      throw new Error("Claims no válidos para el stub");
+    }
+    return { sub: payload.sub };
+  } catch {
+    throw new Error("Token no válido para el stub");
+  }
+};
+
+const app = createApp({ verifyToken: stubVerify });
+const bearer = (sub: string) => `Bearer ${tokenFor(sub)}`;
+
+const favoritePayload = {
+  type: "destino",
+  title: "Plaza de Armas de Piura",
+  detail: "Piura centro",
+  location: "Piura centro",
+  image: "/images/rutiva/cultura.jpg",
+  alt: "Plaza de Armas de Piura",
+  meta: "4.9 · 214 · Gratis",
+  rating: 4.9,
+  reviews: 214,
+  href: "/destinos/plaza-armas",
+};
 
 describe("Rutiva backend", () => {
   it("GET /api/health responde ok", async () => {
@@ -22,7 +85,9 @@ describe("Rutiva backend", () => {
   });
 
   it("GET /api/destinations filtra por categoria", async () => {
-    const res = await request(app).get("/api/destinations").query({ categoria: "playas" });
+    const res = await request(app)
+      .get("/api/destinations")
+      .query({ categoria: "playas" });
 
     assert.equal(res.status, 200);
     assert.ok(res.body.length > 0);
@@ -32,10 +97,10 @@ describe("Rutiva backend", () => {
   });
 
   it("GET /api/destinations/:slug devuelve detalle", async () => {
-    const res = await request(app).get("/api/destinations/plaza-armas");
+    const res = await request(app).get("/api/destinations/plaza-armas-piura");
 
     assert.equal(res.status, 200);
-    assert.equal(res.body.destination.slug, "plaza-armas");
+    assert.equal(res.body.destination.slug, "plaza-armas-piura");
     assert.ok(Array.isArray(res.body.detail?.stops));
   });
 
@@ -68,10 +133,12 @@ describe("Rutiva backend", () => {
   });
 
   it("GET /api/routes/:slug devuelve detalle", async () => {
-    const res = await request(app).get("/api/routes/aventura-cultural-catacaos");
+    const res = await request(app).get(
+      "/api/routes/piura-centro-catacaos-narihuala"
+    );
 
     assert.equal(res.status, 200);
-    assert.equal(res.body.route.slug, "aventura-cultural-catacaos");
+    assert.equal(res.body.route.slug, "piura-centro-catacaos-narihuala");
     assert.ok(Array.isArray(res.body.detail?.stops));
   });
 
@@ -82,50 +149,152 @@ describe("Rutiva backend", () => {
     assert.equal(res.body.error.code, "NOT_FOUND");
   });
 
-  it("Gestiona favoritos por usuario", async () => {
-    const userId = "test-user";
+  describe("Favoritos con autenticación", () => {
+    it("GET /api/favorites sin token devuelve 401", async () => {
+      const res = await request(app).get("/api/favorites");
 
-    const empty = await request(app).get("/api/favorites").set("x-user-id", userId);
-    assert.equal(empty.status, 200);
-    assert.equal(empty.body.length, 0);
+      assert.equal(res.status, 401);
+      assert.equal(res.body.error.code, "UNAUTHORIZED");
+    });
 
-    const created = await request(app)
-      .post("/api/favorites")
-      .set("x-user-id", userId)
-      .send({
-        type: "destino",
-        title: "Plaza de Armas de Piura",
-        detail: "Piura centro",
-        location: "Piura centro",
-        image: "/images/rutiva/cultura.jpg",
-        alt: "Plaza de Armas de Piura",
-        meta: "4.9 · 214 · Gratis",
-        rating: 4.9,
-        reviews: 214,
-        addedAt: 1,
-        href: "/destinos/plaza-armas",
-      });
+    it("rechaza tokens basura o con claims inválidos con 401", async () => {
+      const invalidTokens = [
+        "Bearer",
+        "Bearer not-a-jwt",
+        "Bearer aaa.bbb.ccc",
+        `Bearer ${tokenFor(TEST_USER, { aud: "otro" })}`,
+        `Bearer ${tokenFor(TEST_USER, { iss: "https://evil.example.auth/v1" })}`,
+      ];
 
-    assert.equal(created.status, 201);
-    assert.ok(created.body.id);
+      for (const header of invalidTokens) {
+        const res = await request(app)
+          .get("/api/favorites")
+          .set("Authorization", header);
 
-    const list = await request(app).get("/api/favorites").set("x-user-id", userId);
-    assert.equal(list.status, 200);
-    assert.equal(list.body.length, 1);
-    assert.equal(list.body[0].title, "Plaza de Armas de Piura");
+        assert.equal(res.status, 401, `esperaba 401 para ${header}`);
+        assert.equal(res.body.error.code, "UNAUTHORIZED");
+      }
+    });
 
-    const removed = await request(app)
-      .delete(`/api/favorites/${created.body.id}`)
-      .set("x-user-id", userId);
+    it("POST /api/favorites con token basura devuelve 401 y no crea", async () => {
+      const res = await request(app)
+        .post("/api/favorites")
+        .set("Authorization", "Bearer no-es-un-jwt")
+        .send(favoritePayload);
 
-    assert.equal(removed.status, 204);
+      assert.equal(res.status, 401);
+      assert.equal(res.body.error.code, "UNAUTHORIZED");
 
-    const finalList = await request(app)
-      .get("/api/favorites")
-      .set("x-user-id", userId);
+      const list = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(list.status, 200);
+      assert.equal(list.body.length, 0);
+    });
 
-    assert.equal(finalList.status, 200);
-    assert.equal(finalList.body.length, 0);
+    it("DELETE /api/favorites/:id sin token devuelve 401", async () => {
+      const res = await request(app).delete("/api/favorites/algun-id");
+
+      assert.equal(res.status, 401);
+      assert.equal(res.body.error.code, "UNAUTHORIZED");
+    });
+
+    it("Gestiona favoritos del usuario del token", async () => {
+      const empty = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(empty.status, 200);
+      assert.equal(empty.body.length, 0);
+
+      const created = await request(app)
+        .post("/api/favorites")
+        .set("Authorization", bearer(TEST_USER))
+        .send(favoritePayload);
+
+      assert.equal(created.status, 201);
+      assert.ok(created.body.id);
+
+      const list = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(list.status, 200);
+      assert.equal(list.body.length, 1);
+      assert.equal(list.body[0].title, "Plaza de Armas de Piura");
+
+      // x-user-id no se respeta: el usuario lo define el token.
+      const impostor = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(OTHER_USER))
+        .set("x-user-id", TEST_USER);
+      assert.equal(impostor.status, 200);
+      assert.equal(impostor.body.length, 0);
+
+      const removed = await request(app)
+        .delete(`/api/favorites/${created.body.id}`)
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(removed.status, 204);
+
+      const finalList = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(finalList.status, 200);
+      assert.equal(finalList.body.length, 0);
+    });
+
+    it("Crea el favorito bajo el usuario del token, no bajo x-user-id", async () => {
+      const created = await request(app)
+        .post("/api/favorites")
+        .set("Authorization", bearer(OTHER_USER))
+        .set("x-user-id", TEST_USER)
+        .send({ ...favoritePayload, title: "Favorito de otro usuario" });
+
+      assert.equal(created.status, 201);
+
+      const asOwner = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(OTHER_USER));
+      assert.equal(asOwner.status, 200);
+      assert.equal(asOwner.body.length, 1);
+      assert.equal(asOwner.body[0].title, "Favorito de otro usuario");
+
+      const asImpostor = await request(app)
+        .get("/api/favorites")
+        .set("Authorization", bearer(TEST_USER))
+        .set("x-user-id", OTHER_USER);
+      assert.equal(asImpostor.status, 200);
+      assert.equal(asImpostor.body.length, 0);
+
+      await request(app)
+        .delete(`/api/favorites/${created.body.id}`)
+        .set("Authorization", bearer(OTHER_USER));
+    });
+
+    it("optionalAuth identifica al usuario y no falla sin token", async () => {
+      const probe = express();
+      probe.get(
+        "/",
+        createAuthMiddleware(stubVerify).optionalAuth,
+        (req, res) => {
+          res.json({ userId: req.userId ?? null });
+        }
+      );
+
+      const anon = await request(probe).get("/");
+      assert.equal(anon.status, 200);
+      assert.equal(anon.body.userId, null);
+
+      const authed = await request(probe)
+        .get("/")
+        .set("Authorization", bearer(TEST_USER));
+      assert.equal(authed.status, 200);
+      assert.equal(authed.body.userId, TEST_USER);
+
+      const garbage = await request(probe)
+        .get("/")
+        .set("Authorization", "Bearer basura");
+      assert.equal(garbage.status, 200);
+      assert.equal(garbage.body.userId, null);
+    });
   });
 
   it("GET /ruta-inexistente devuelve 404", async () => {

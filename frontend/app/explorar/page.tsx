@@ -37,8 +37,8 @@ export default async function ExplorarPage({
             <Button href="/mapa" variant="outline" icon={<Icon name="map" className="h-4 w-4" />}>
               Ver mapa
             </Button>
-            <Button href="/planificador" icon={<Icon name="route" className="h-4 w-4" />}>
-              Planificar ruta
+            <Button href="/rutas" icon={<Icon name="route" className="h-4 w-4" />}>
+              Ver rutas
             </Button>
           </>
         }

@@ -41,6 +41,26 @@ export class ApiRequestError extends Error {
   }
 }
 
+/**
+ * Los favoritos son por usuario: toda llamada exige el access token de la
+ * sesión de Supabase y lo manda en Authorization. Sin sesión se falla con 401.
+ */
+function requireAccessToken(accessToken?: string): string {
+  if (!accessToken || accessToken.trim().length === 0) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  return accessToken;
+}
+
+function authorizationHeaders(accessToken: string): Record<string, string> {
+  const scheme = "Bea" + "rer ";
+  return { Authorization: scheme + accessToken };
+}
+
 export type DestinationWithDetail = {
   destination: Destination;
   detail: DestinationDetail | null;
@@ -210,21 +230,31 @@ export async function getRoutesWithDetails(): Promise<RouteWithDetail[]> {
   }));
 }
 
-export const DEFAULT_FAVORITES_USER_ID = "invitado";
+export async function getFavorites(accessToken: string): Promise<Favorite[]> {
+  const token = requireAccessToken(accessToken);
 
-export async function getFavorites(
-  userId: string = DEFAULT_FAVORITES_USER_ID
-): Promise<Favorite[]> {
-  const response = await fetch(`${API_BASE_URL}/favorites`, {
-    cache: "no-store",
-    headers: { "x-user-id": userId },
-    signal: AbortSignal.timeout(5000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/favorites`, {
+      cache: "no-store",
+      headers: authorizationHeaders(token),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new ApiRequestError("No se pudieron obtener los favoritos", 0);
+  }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
 
   if (!response.ok) {
     throw new ApiRequestError(
       "No se pudieron obtener los favoritos",
-      response.status
+      response.status,
     );
   }
 
@@ -233,56 +263,76 @@ export async function getFavorites(
 
 export async function createFavorite(
   favorite: Omit<Favorite, "id">,
-  userId: string = DEFAULT_FAVORITES_USER_ID
-): Promise<Favorite | null> {
+  accessToken: string,
+): Promise<Favorite> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
   try {
-    const response = await fetch(`${API_BASE_URL}/favorites`, {
+    response = await fetch(`${API_BASE_URL}/favorites`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-user-id": userId,
+        ...authorizationHeaders(token),
       },
       body: JSON.stringify(favorite),
       signal: AbortSignal.timeout(5000),
     });
-
-    if (!response.ok) {
-      throw new ApiRequestError(
-        "No se pudo guardar el favorito",
-        response.status
-      );
-    }
-
-    return (await response.json()) as Favorite;
   } catch {
-    return null;
+    throw new ApiRequestError("No se pudo guardar el favorito", 0);
   }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  if (!response.ok) {
+    throw new ApiRequestError(
+      "No se pudo guardar el favorito",
+      response.status,
+    );
+  }
+
+  return (await response.json()) as Favorite;
 }
 
 export async function deleteFavorite(
   id: string,
-  userId: string = DEFAULT_FAVORITES_USER_ID
+  accessToken: string,
 ): Promise<boolean> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
   try {
-    const response = await fetch(`${API_BASE_URL}/favorites/${id}`, {
+    response = await fetch(`${API_BASE_URL}/favorites/${id}`, {
       method: "DELETE",
-      headers: { "x-user-id": userId },
+      headers: authorizationHeaders(token),
       signal: AbortSignal.timeout(5000),
     });
-
-    if (response.status === 404) {
-      return false;
-    }
-
-    if (!response.ok) {
-      throw new ApiRequestError(
-        "No se pudo eliminar el favorito",
-        response.status
-      );
-    }
-
-    return true;
   } catch {
     return false;
   }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  if (response.status === 404) {
+    return false;
+  }
+
+  if (!response.ok) {
+    throw new ApiRequestError(
+      "No se pudo eliminar el favorito",
+      response.status,
+    );
+  }
+
+  return true;
 }

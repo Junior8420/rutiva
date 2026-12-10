@@ -21,11 +21,11 @@ export default function ComoMovertePage() {
               Ver tabla comparativa
             </Button>
             <Button
-              href="/planificador"
+              href="/rutas"
               icon={<Icon name="route" className="h-4 w-4" />}
               className="w-full sm:w-auto"
             >
-              Crear mi itinerario
+              Ver rutas
             </Button>
           </div>
         }

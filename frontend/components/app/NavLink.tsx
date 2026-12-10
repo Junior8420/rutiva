@@ -40,7 +40,7 @@ export function NavLink({
       <Icon name={icon} className="h-5 w-5 shrink-0" />
       <span className="flex-1 truncate">{label}</span>
       {badge ? (
-        <span className="shrink-0 rounded-full bg-tertiary-container px-2 py-0.5 text-[10px] font-semibold text-on-tertiary-container">
+        <span className="shrink-0 rounded-full bg-tertiary-container px-1.5 py-0.5 text-[10px] font-semibold text-on-tertiary-container">
           {badge}
         </span>
       ) : null}

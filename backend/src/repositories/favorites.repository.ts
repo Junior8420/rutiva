@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { FAVORITES, type Favorite } from "../data/favorites.js";
+import type { Favorite } from "../data/favorites.js";
 import { ApiError } from "../lib/errors.js";
 import { getPool, hasDatabase } from "../lib/db.js";
 
@@ -21,14 +21,9 @@ type FavoriteRow = {
 
 type StoredFavorite = Favorite & { userId: string };
 
+// Lista en memoria vacía al arrancar: los favoritos son por usuario y no
+// se precargan con datos demo. En producción se usa PostgreSQL (DATABASE_URL).
 const memoryFavorites = new Map<string, StoredFavorite>();
-
-for (const favorite of FAVORITES) {
-  memoryFavorites.set(`anonymous:${favorite.id}`, {
-    ...favorite,
-    userId: "anonymous",
-  });
-}
 
 function key(userId: string, id: string): string {
   return `${userId}:${id}`;

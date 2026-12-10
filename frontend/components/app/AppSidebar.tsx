@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LogoMark } from "./LogoMark";
 import { NavLink, NavSection } from "./NavLink";
 
 export function AppSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-screen w-[240px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-white/10 bg-gradient-to-b from-primary to-forest-deep p-4 text-on-primary lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-[260px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-white/10 bg-gradient-to-b from-primary to-forest-deep p-4 text-on-primary lg:flex">
       <Link
         href="/"
         className="flex flex-col items-center gap-1 rounded-2xl px-2 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-gold"
@@ -48,31 +47,6 @@ export function AppSidebar() {
         <NavLink href="/empresas" label="Empresas" icon="store" />
         <NavLink href="/perfil" label="Perfil" icon="user" />
       </NavSection>
-
-      <div className="mt-auto">
-        <div className="relative overflow-hidden rounded-2xl">
-          <Image
-            src="/images/rutiva/motero.jpg"
-            alt=""
-            fill
-            sizes="240px"
-            className="object-cover opacity-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/80 to-transparent" />
-          <div className="relative p-4">
-            <p className="text-label-lg text-white">Modo Motero</p>
-            <p className="mt-1 text-xs leading-5 text-white/80">
-              Rutas, combustible y más para tu aventura
-            </p>
-            <Link
-              href="/planificador"
-              className="mt-3 flex h-11 w-full items-center justify-center rounded-full bg-amber-vivid text-xs font-semibold text-forest-deep"
-            >
-              Activar →
-            </Link>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 }

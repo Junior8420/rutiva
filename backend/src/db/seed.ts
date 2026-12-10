@@ -7,7 +7,6 @@ import {
   ALBUMS,
   STICKERS,
 } from "../data/rutivaData.js";
-import { FAVORITES } from "../data/favorites.js";
 import "dotenv/config";
 
 function toNull<T>(value: T | undefined): T | null {
@@ -185,39 +184,16 @@ async function upsertStickers(pool: Pool) {
   }
 }
 
-async function upsertFavorites(pool: Pool) {
-  for (const item of FAVORITES) {
-    await pool.query(
-      `insert into favorites
-        (user_id, type, title, detail, location, image, alt, meta, rating, reviews, added_at, href)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-       on conflict (user_id, type, title) do update set
-         type = excluded.type,
-         detail = excluded.detail,
-         location = excluded.location,
-         image = excluded.image,
-         alt = excluded.alt,
-         meta = excluded.meta,
-         rating = excluded.rating,
-         reviews = excluded.reviews,
-         added_at = excluded.added_at,
-         href = excluded.href`,
-      [
-        "invitado",
-        item.type,
-        item.title,
-        item.detail,
-        item.location,
-        item.image,
-        item.alt,
-        item.meta,
-        toNull(item.rating),
-        toNull(item.reviews),
-        item.addedAt,
-        item.href,
-      ]
-    );
+async function deleteNotIn(pool: Pool, table: string, column: string, values: string[]) {
+  if (values.length === 0) {
+    await pool.query(`delete from ${table}`);
+    return;
   }
+  await pool.query(
+    `delete from ${table}
+     where ${column} not in (select unnest($1::text[]))`,
+    [values]
+  );
 }
 
 async function main() {
@@ -227,14 +203,38 @@ async function main() {
   });
 
   try {
+    await pool.query("begin");
+
     await upsertDestinations(pool);
     await upsertDestinationDetails(pool);
     await upsertBusinesses(pool);
     await upsertPosts(pool);
     await upsertAlbums(pool);
     await upsertStickers(pool);
-    await upsertFavorites(pool);
-    console.log("Datos de prueba insertados.");
+
+    // Los favoritos antiguos son datos de demo: se limpian todos.
+    await pool.query("delete from favorites");
+
+    // Reemplaza por slug cualquier fila vieja que ya no exista en el dataset.
+    await deleteNotIn(pool, "destinations", "slug", DESTINOS.map((item) => item.slug));
+    await deleteNotIn(
+      pool,
+      "destination_details",
+      "destination_slug",
+      DESTINOS.map((item) => item.slug)
+    );
+    await deleteNotIn(pool, "businesses", "slug", BUSINESSES.map((item) => item.slug));
+    await deleteNotIn(pool, "content_posts", "id", POSTS.map((item) => item.id));
+    await deleteNotIn(pool, "content_albums", "id", ALBUMS.map((item) => item.id));
+    await deleteNotIn(pool, "content_stickers", "id", STICKERS.map((item) => item.id));
+
+    await pool.query("commit");
+    console.log(
+      `Seed completado: ${DESTINOS.length} destinos, ${BUSINESSES.length} negocios, ${POSTS.length} posts, ${ALBUMS.length} albums, ${STICKERS.length} stickers.`
+    );
+  } catch (error) {
+    await pool.query("rollback").catch(() => undefined);
+    throw error;
   } finally {
     await pool.end();
   }

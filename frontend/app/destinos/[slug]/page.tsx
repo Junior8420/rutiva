@@ -73,10 +73,10 @@ export default async function DestinoPage({
         actions={
           <>
             <Button
-              href={`/planificador?destino=${destination.slug}`}
+              href={`/rutas?destino=${destination.slug}`}
               icon={<Icon name="route" className="h-4 w-4" />}
             >
-              Planificar
+              Ver rutas
             </Button>
             <Button href="/mapa" variant="outline" icon={<Icon name="map" className="h-4 w-4" />}>
               Mapa
@@ -130,9 +130,17 @@ export default async function DestinoPage({
 
             <div className="mt-4 grid grid-cols-2 gap-2">
               <Fact icon="clock" label="Duración" value={destination.duration} />
-              <Fact icon="wallet" label="Presupuesto" value={destination.price} />
+              <Fact icon="wallet" label="Presupuesto" value={destination.price ?? "Sin precio"} />
               <Fact icon="pin" label="Ubicación" value={destination.location} />
-              <Fact icon="star" label="Calificación" value={`${destination.rating} · ${destination.reviews}`} />
+              <Fact
+                icon="star"
+                label="Calificación"
+                value={
+                  destination.rating === null || destination.rating === undefined
+                    ? "Sin calificación"
+                    : `${destination.rating} · ${destination.reviews ?? 0}`
+                }
+              />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -148,16 +156,16 @@ export default async function DestinoPage({
           </div>
 
           <div className="rounded-3xl bg-primary p-5 text-on-primary shadow-md">
-            <h2 className="text-title-md text-white">Planifica este viaje</h2>
+            <h2 className="text-title-md text-white">Ruta sugerida</h2>
             <p className="mt-1 text-body-sm text-on-primary-container">
-              Recibe un itinerario con paradas, horarios y presupuesto estimado.
+              Revisa la propuesta de itinerario y guárdala en tus favoritos.
             </p>
             <Button
               className="mt-4 w-full"
-              href={`/planificador?destino=${destination.slug}`}
+              href={`/rutas?destino=${destination.slug}`}
               icon={<Icon name="route" className="h-4 w-4" />}
             >
-              Generar ruta
+              Ver ruta
             </Button>
           </div>
         </aside>
@@ -168,8 +176,8 @@ export default async function DestinoPage({
           title="Itinerario sugerido"
           description="Una propuesta flexible para organizar tu visita."
           icon="route"
-          actionLabel="Ajustar en el planificador"
-          href="/planificador"
+          actionLabel="Ver rutas"
+          href={`/rutas?destino=${destination.slug}`}
         />
         <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {detail.stops.map((stop, index) => (

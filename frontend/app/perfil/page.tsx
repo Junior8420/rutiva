@@ -1,207 +1,376 @@
+"use client";
+
+import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ApiRequestError, getFavorites } from "@/lib/api";
+import { createClient } from "@/lib/supabase/client";
 import { Icon } from "@/components/app/Icon";
-import { DestinationCard } from "@/components/modules/DestinationCard";
-import { StickerTile } from "@/components/modules/StickerTile";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
-import { ALBUMS, DESTINOS, STICKERS } from "@/lib/rutivaData";
+import { type Favorite, type FavoriteType } from "@/lib/rutivaData";
 
-const tabs = [
-  { href: "#rutas", label: "Mis rutas" },
-  { href: "#album", label: "Álbum" },
-  { href: "#estampitas", label: "Estampitas" },
-  { href: "#favoritos", label: "Favoritos" },
-];
+const TYPE_LABEL: Record<FavoriteType, string> = {
+  destino: "Destino",
+  ruta: "Ruta",
+  negocio: "Negocio",
+  album: "Álbum",
+};
 
-const saved = DESTINOS.filter((destination, index) => index < 2);
-const favorites = DESTINOS.slice(3, 6);
-const albumPhotos = ALBUMS[0]?.photos.slice(0, 4) ?? [];
-const myStickers = STICKERS.filter((sticker) => sticker.unlocked).slice(0, 4);
+const TYPE_CLASS: Record<FavoriteType, string> = {
+  destino: "bg-amber-vivid text-forest-deep",
+  ruta: "bg-emerald-vivid text-on-primary",
+  negocio: "bg-sky-accent text-forest-deep",
+  album: "bg-purple-accent text-on-primary",
+};
 
-const activity = [
-  { icon: "route" as const, text: "Planificaste la ruta a la catarata de Morropón", time: "Hace 2 h" },
-  { icon: "camera" as const, text: "Añadiste 4 fotos al álbum Costa y ciudad", time: "Ayer" },
-  { icon: "check" as const, text: "Completaste la estampita Corazón Piurano", time: "3 días" },
-  { icon: "bookmark" as const, text: "Guardaste 3 destinos para tu próximo viaje", time: "1 semana" },
-];
+type Profile = {
+  email: string;
+  createdAt: string;
+  interests: string[];
+};
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "—";
+  }
+
+  return new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
+function initials(email: string): string {
+  const localPart = email.split("@")[0] ?? "";
+  const cleaned = localPart.replace(/[^a-zA-Z0-9]/g, "");
+  if (cleaned.length === 0) {
+    return "R";
+  }
+  return cleaned.slice(0, 2).toUpperCase();
+}
 
 export default function PerfilPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [favorites, setFavorites] = useState<Favorite[] | null>(null);
+  const [notAuthenticated, setNotAuthenticated] = useState(false);
+  const [favoritesError, setFavoritesError] = useState("");
+  const [shared, setShared] = useState(false);
+
+  useEffect(() => {
+    let isActive = true;
+    const supabase = createClient();
+
+    async function loadProfile() {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session?.access_token) {
+        if (isActive) {
+          setLoading(false);
+          setNotAuthenticated(true);
+        }
+        return;
+      }
+
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError || !user) {
+        if (isActive) {
+          setLoading(false);
+          setNotAuthenticated(true);
+        }
+        return;
+      }
+
+      const rawInterests = user.user_metadata?.intereses;
+      const interests = Array.isArray(rawInterests)
+        ? rawInterests.filter((item): item is string => typeof item === "string")
+        : [];
+
+      if (isActive) {
+        setProfile({
+          email: user.email ?? "",
+          createdAt: user.created_at ?? "",
+          interests,
+        });
+      }
+
+      try {
+        const favorites = await getFavorites(session.access_token);
+        if (isActive) {
+          setFavorites(favorites);
+          setFavoritesError("");
+        }
+      } catch (error) {
+        if (!isActive) {
+          return;
+        }
+
+        if (error instanceof ApiRequestError && error.status === 401) {
+          setNotAuthenticated(true);
+          setProfile(null);
+          return;
+        }
+
+        setFavorites([]);
+        setFavoritesError(
+          "No pudimos cargar tus favoritos. Revisa tu conexión e intenta de nuevo."
+        );
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadProfile();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  async function handleLogout() {
+    await createClient().auth.signOut();
+    router.replace("/auth");
+    router.refresh();
+  }
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <p className="text-body-sm text-on-surface-variant">Cargando tu perfil…</p>
+      </div>
+    );
+  }
+
+  if (notAuthenticated || !profile) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="w-full max-w-md rounded-3xl border border-outline-variant/70 bg-white p-8 text-center shadow-sm">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
+            <Icon name="user" className="h-7 w-7" />
+          </span>
+          <h1 className="mt-4 text-headline-md text-on-surface">
+            Inicia sesión para ver tu perfil
+          </h1>
+          <p className="mt-2 text-body-sm text-on-surface-variant">
+            Tu perfil, tus datos personales y tus favoritos son privados.
+            Inicia sesión o crea una cuenta para continuar.
+          </p>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <Button href="/auth">Iniciar sesión</Button>
+            <Button variant="outline" href="/explorar">
+              Explorar
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const savedCount = favorites?.length ?? 0;
+
   return (
     <div className="flex flex-col gap-4">
       <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-lg">
-              <Image
-                src="/images/rutiva/avatar.jpg"
-                alt="Foto de perfil de Junior"
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
+            <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-forest-deep text-2xl font-bold text-amber-gold">
+              {initials(profile.email)}
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-[32px] leading-[36px] font-bold tracking-tight text-on-surface sm:text-[40px] sm:leading-[44px]">
-                  Junior
+                  Mi perfil
                 </h1>
                 <Badge variant="green">
                   <Icon name="check" className="h-3.5 w-3.5" />
-                  Explorador verificado
+                  Cuenta activa
                 </Badge>
               </div>
-              <p className="mt-1 text-body-sm text-on-surface-variant">
-                Piura, Perú · Explorador desde 2025
+              <p className="mt-1 break-all text-body-sm text-on-surface-variant">
+                {profile.email}
               </p>
-              <p className="mt-2 max-w-xl text-body-sm leading-5 text-on-surface-variant">
-                Me gusta caminar, probar comida norteña y dejar rastros de los lugares que visito.
-                Aquí comparto rutas, fotos y consejos para que otros viajen mejor.
+              <p className="mt-1 text-label-sm text-on-surface-variant">
+                Miembro desde {formatDate(profile.createdAt)}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" icon={<Icon name="edit" className="h-4 w-4" />}>
-              Editar perfil
+            <Button
+              variant="outline"
+              icon={<Icon name="logout" className="h-4 w-4" />}
+              onClick={handleLogout}
+            >
+              Cerrar sesión
             </Button>
-            <Button icon={<Icon name="share" className="h-4 w-4" />}>
-              Compartir perfil
+            <Button
+              icon={<Icon name="share" className="h-4 w-4" />}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.href);
+                  setShared(true);
+                  window.setTimeout(() => setShared(false), 2000);
+                } catch {
+                  setShared(false);
+                }
+              }}
+            >
+              {shared ? "Enlace copiado" : "Compartir perfil"}
             </Button>
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <StatCard label="Rutas" value="12" icon="route" hint="completadas" />
-          <StatCard label="Álbumes" value="3" icon="album" hint="activos" />
-          <StatCard label="Estampitas" value="3" icon="sticker" hint="de 9" />
-          <StatCard label="Fotos" value="24" icon="camera" hint="guardadas" />
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <StatCard
+            label="Favoritos"
+            value={String(savedCount)}
+            icon="heart"
+            hint="destinos, rutas y negocios"
+          />
+          <StatCard
+            label="Intereses"
+            value={String(profile.interests.length)}
+            icon="grid"
+            hint="categorías seleccionadas"
+          />
+          <StatCard
+            label="Miembro desde"
+            value={formatDate(profile.createdAt)}
+            icon="calendar"
+            hint="cuenta de usuario"
+          />
         </div>
       </section>
 
-      <nav
-        aria-label="Secciones del perfil"
-        className="flex gap-2 overflow-x-auto pb-1"
-      >
-        {tabs.map((tab) => (
-          <a
-            key={tab.href}
-            href={tab.href}
-            className="min-h-[40px] shrink-0 rounded-full border border-outline-variant bg-white px-4 text-sm font-semibold text-on-surface-variant hover:bg-surface-container-low"
-          >
-            {tab.label}
-          </a>
-        ))}
-      </nav>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex flex-col gap-4 lg:col-span-8">
-          <section id="rutas">
-            <SectionHeader
-              title="Mis rutas"
-              description="Itinerarios que has guardado o planificado."
-              icon="route"
-              actionLabel="Ver planificador"
-              href="/planificador"
-            />
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {saved.map((destination) => (
-                <DestinationCard key={destination.slug} destination={destination} />
-              ))}
-            </div>
-          </section>
-
-          <section id="album">
-            <SectionHeader
-              title="Álbum reciente"
-              description="Los últimos recuerdos que añadiste."
-              icon="album"
-              actionLabel="Ver álbum"
-              href="/album"
-            />
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {albumPhotos.map((photo, index) => (
-                <div
-                  key={`${photo}-${index}`}
-                  className="relative aspect-square overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface-container-low"
-                >
-                  <Image
-                    src={photo}
-                    alt={`Recuerdo ${index + 1}`}
-                    fill
-                    sizes="(min-width:1024px) 25vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
+      {favoritesError ? (
+        <div className="rounded-2xl border border-amber-vivid/40 bg-amber-gold/10 p-3 text-label-sm text-forest-deep">
+          {favoritesError}
         </div>
-
-        <aside className="flex flex-col gap-4 lg:col-span-4">
-          <section id="estampitas">
-            <SectionHeader
-              title="Estampitas"
-              icon="sticker"
-              actionLabel="Ver todas"
-              href="/estampitas"
-            />
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              {myStickers.map((sticker) => (
-                <StickerTile key={sticker.id} sticker={sticker} />
-              ))}
-            </div>
-          </section>
-
-          <div className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm">
-            <h2 className="text-headline-md text-on-surface">Actividad reciente</h2>
-            <ol className="mt-3 flex flex-col gap-3">
-              {activity.map((item) => (
-                <li key={item.text} className="flex items-start gap-2">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-tertiary">
-                    <Icon name={item.icon} className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-body-sm leading-5 text-on-surface">{item.text}</p>
-                    <p className="text-label-sm text-on-surface-variant">{item.time}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm">
-            <h2 className="text-headline-md text-on-surface">Preferencias</h2>
-            <div className="mt-3 flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-body-sm text-on-surface">Notificaciones de viaje</span>
-                <span className="relative flex h-6 w-11 items-center rounded-full bg-amber-vivid">
-                  <span className="absolute right-1 top-1 h-4 w-4 rounded-full bg-white" />
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-body-sm text-on-surface">Modo oscuro</span>
-                <span className="relative flex h-6 w-11 items-center rounded-full bg-outline-variant">
-                  <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white" />
-                </span>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
+      ) : null}
 
       <section id="favoritos">
-        <SectionHeader
-          title="Favoritos"
-          description="Destinos que guardaste para tu próximo viaje."
-          icon="heart"
-          actionLabel="Explorar más"
-          href="/explorar"
-        />
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {favorites.map((destination) => (
-            <DestinationCard key={destination.slug} destination={destination} />
-          ))}
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-headline-md text-on-surface">Favoritos</h2>
+            <p className="mt-1 text-body-sm text-on-surface-variant">
+              Los destinos, rutas y negocios que guardaste en tu cuenta.
+            </p>
+          </div>
+          <Button href="/favoritos" variant="outline">
+            Ver todos
+          </Button>
+        </div>
+
+        {favorites === null ? (
+          <div className="mt-4 rounded-3xl border border-dashed border-outline-variant bg-white p-8 text-center">
+            <p className="text-body-sm text-on-surface-variant">
+              Cargando favoritos…
+            </p>
+          </div>
+        ) : favorites.length === 0 ? (
+          <div className="mt-4 rounded-3xl border border-dashed border-outline-variant bg-white p-8 text-center">
+            <Icon
+              name="heart"
+              className="mx-auto h-10 w-10 text-on-surface-variant"
+            />
+            <p className="mt-3 text-body-md text-on-surface">
+              Todavía no tienes favoritos
+            </p>
+            <p className="mx-auto mt-1 max-w-md text-body-sm text-on-surface-variant">
+              Guarda tu primer destino, ruta o negocio desde explorar.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <Button href="/explorar">Explorar destinos</Button>
+              <Button variant="outline" href="/rutas">
+                Ver rutas
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {favorites.slice(0, 4).map((favorite) => (
+              <Link
+                key={favorite.id}
+                href={favorite.href}
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/70 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={favorite.image}
+                    alt={favorite.alt}
+                    fill
+                    sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw"
+                    className="object-cover transition duration-300 group-hover:scale-105"
+                  />
+                  <span
+                    className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-label-sm font-semibold ${TYPE_CLASS[favorite.type]}`}
+                  >
+                    {TYPE_LABEL[favorite.type]}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-4">
+                  <p className="text-title-md text-on-surface">
+                    {favorite.title}
+                  </p>
+                  <p className="text-body-sm text-on-surface-variant">
+                    {favorite.detail}
+                  </p>
+                  <p className="mt-auto inline-flex items-start gap-1 text-label-sm text-on-surface-variant">
+                    <Icon name="pin" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    {favorite.location}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section id="intereses">
+        <div className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-headline-md text-on-surface">Intereses</h2>
+              <p className="mt-1 text-body-sm text-on-surface-variant">
+                Categorías que seleccionaste en el onboarding para personalizar
+                tus recomendaciones.
+              </p>
+            </div>
+            <Button href="/onboarding" variant="ghost">
+              Editar intereses
+            </Button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {profile.interests.length > 0 ? (
+              profile.interests.map((interest) => (
+                <span
+                  key={interest}
+                  className="rounded-full border border-outline-variant bg-surface-container-low px-3 py-1.5 text-label-sm font-medium text-on-surface"
+                >
+                  {interest}
+                </span>
+              ))
+            ) : (
+              <p className="text-body-sm text-on-surface-variant">
+                Aún no has seleccionado intereses. Completa el onboarding para
+                recibir recomendaciones a tu medida.
+              </p>
+            )}
+          </div>
         </div>
       </section>
     </div>

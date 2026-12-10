@@ -5,10 +5,21 @@ export function Rating({
   reviews,
   className = "",
 }: {
-  value: number;
+  value: number | null | undefined;
   reviews?: number;
   className?: string;
 }) {
+  if (value === null || value === undefined) {
+    return (
+      <span
+        className={`inline-flex items-center gap-1 text-label-sm text-on-surface-variant ${className}`}
+      >
+        <Icon name="star" className="h-4 w-4 text-outline" />
+        <span>Sin valoración</span>
+      </span>
+    );
+  }
+
   return (
     <span
       className={`inline-flex items-center gap-1 text-label-sm text-on-surface ${className}`}

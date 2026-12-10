@@ -25,10 +25,10 @@ type DestinationRow = {
   location: string;
   image: string;
   alt: string;
-  rating: string | number;
-  reviews: number;
+  rating: string | number | null;
+  reviews: number | null;
   duration: string;
-  price: string;
+  price: string | null;
   description: string;
   tags: string[] | null;
   featured: boolean | null;
@@ -42,7 +42,7 @@ type DestinationDetailRow = {
 };
 
 function mapDestination(row: DestinationRow): Destination {
-  return {
+  const mapped = {
     slug: row.slug,
     name: row.name,
     category: row.category as Destination["category"],
@@ -50,14 +50,18 @@ function mapDestination(row: DestinationRow): Destination {
     location: row.location,
     image: row.image,
     alt: row.alt,
-    rating: Number(row.rating),
-    reviews: row.reviews,
+    rating: row.rating === null ? null : Number(row.rating),
+    reviews: row.reviews ?? null,
     duration: row.duration,
-    price: row.price,
+    price: row.price === null ? null : row.price,
     description: row.description,
     tags: row.tags ?? [],
     featured: row.featured ?? false,
   };
+
+  // El schema real permite null en rating/reviews/price; la interfaz pública
+  // mantiene su tipo original, así que la normalización se cierra aquí.
+  return mapped as Destination;
 }
 
 function mapDestinationDetail(row: DestinationDetailRow): DestinationDetail {

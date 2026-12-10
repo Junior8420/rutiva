@@ -2,27 +2,76 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { Icon } from "@/components/app/Icon";
 import { Button } from "@/components/ui/Button";
+import { createClient } from "@/lib/supabase/client";
 import {
   AUTH_INTERESTS,
-  AUTH_SOCIALS,
   ONBOARDING_STEPS,
 } from "@/lib/rutivaData";
 
-type Mode = "login" | "register";
+type Mode = "login" | "register" | "reset";
+
+function errorMessage(error: { message: string }): string {
+  const message = error.message.toLowerCase();
+
+  if (message.includes("invalid login credentials")) {
+    return "Correo o contraseña incorrectos.";
+  }
+  if (message.includes("email not confirmed")) {
+    return "Confirma tu correo antes de iniciar sesión. Revisa tu bandeja de entrada.";
+  }
+  if (
+    message.includes("user already registered") ||
+    message.includes("already been registered")
+  ) {
+    return "Ese correo ya tiene cuenta. Inicia sesión.";
+  }
+  if (message.includes("password should be at least")) {
+    return "La contraseña debe tener al menos 6 caracteres.";
+  }
+  if (message.includes("unable to validate email") || message.includes("invalid email")) {
+    return "Ingresa un correo válido.";
+  }
+  if (message.includes("rate limit")) {
+    return "Demasiados intentos. Espera un minuto e intenta de nuevo.";
+  }
+
+  return error.message;
+}
 
 export function AuthScreen() {
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [terms, setTerms] = useState(false);
   const [interests, setInterests] = useState<string[]>(["Cultura"]);
+  const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [verificationSent, setVerificationSent] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+
+  useEffect(() => {
+    let isActive = true;
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (isActive) {
+        setUser(session?.user ?? null);
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   function toggleInterest(interest: string) {
     setInterests((previous) =>
@@ -34,34 +83,104 @@ export function AuthScreen() {
 
   function switchMode(next: Mode) {
     setMode(next);
-    setSubmitted(false);
     setError("");
     setNotice("");
+    setVerificationSent(false);
+    setResetSent(false);
   }
 
-  function reset() {
-    setName("");
-    setEmail("");
-    setPassword("");
-    setTerms(false);
-    setError("");
-    setNotice("");
-    setSubmitted(false);
-  }
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
+    setNotice("");
+
+    const supabase = createClient();
+
+    if (mode === "reset") {
+      if (!email.trim()) {
+        setError("Ingresa tu correo para recibir el enlace de recuperación.");
+        return;
+      }
+
+      setLoading(true);
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+      );
+      setLoading(false);
+
+      if (resetError) {
+        setError(errorMessage(resetError));
+        return;
+      }
+
+      setResetSent(true);
+      return;
+    }
+
     if (!email.trim() || !password.trim()) {
       setError("Completa tu correo y tu contraseña para continuar.");
       return;
     }
+
     if (mode === "register" && (!name.trim() || !terms)) {
       setError("Completa tu nombre y acepta los términos para crear la cuenta.");
       return;
     }
-    setError("");
-    setNotice("");
-    setSubmitted(true);
+
+    setLoading(true);
+
+    if (mode === "login") {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword(
+        { email: email.trim(), password },
+      );
+      setLoading(false);
+
+      if (signInError) {
+        setError(errorMessage(signInError));
+        return;
+      }
+
+      setUser(data.session?.user ?? null);
+      router.replace("/");
+      router.refresh();
+      return;
+    }
+
+    const { data, error: signUpError } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: {
+          nombre: name.trim(),
+          interests,
+        },
+        emailRedirectTo: `${window.location.origin}/auth`,
+      },
+    });
+    setLoading(false);
+
+    if (signUpError) {
+      setError(errorMessage(signUpError));
+      return;
+    }
+
+    if (data.session) {
+      setUser(data.session.user);
+      router.replace("/");
+      router.refresh();
+      return;
+    }
+
+    setVerificationSent(true);
+  }
+
+  async function handleLogout() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setUser(null);
+    setPassword("");
+    router.replace("/auth");
+    router.refresh();
   }
 
   return (
@@ -176,8 +295,8 @@ export function AuthScreen() {
               })}
             </div>
             <p className="mt-3 text-[10px] leading-4 text-on-primary-container/80">
-              Tu privacidad es importante. En esta demo no se envían datos
-              reales.
+              Tus preferencias se guardan en tu cuenta para personalizar tu
+              experiencia.
             </p>
           </div>
         </div>
@@ -257,61 +376,98 @@ export function AuthScreen() {
           </div>
 
           <h2 className="mt-4 text-headline-md text-on-surface">
-            {mode === "login" ? "Iniciar sesión" : "Crea tu cuenta"}
+            {user
+              ? "Tu sesión"
+              : mode === "register"
+                ? "Crea tu cuenta"
+                : mode === "reset"
+                  ? "Recuperar contraseña"
+                  : "Iniciar sesión"}
           </h2>
           <p className="mt-1 text-body-sm text-on-surface-variant">
-            {mode === "login"
+            {user
               ? "Accede a tus rutas, favoritos y planes."
-              : "Guarda tus intereses y empieza a explorar Piura."}
+              : mode === "register"
+                ? "Guarda tus intereses y empieza a explorar Piura."
+                : mode === "reset"
+                  ? "Te enviaremos un enlace a tu correo para restablecer tu contraseña."
+                  : "Accede a tus rutas, favoritos y planes."}
           </p>
 
-          <div className="mt-4 grid grid-cols-2 rounded-full bg-surface-container-low p-1">
-            <button
-              type="button"
-              onClick={() => switchMode("login")}
-              aria-pressed={mode === "login"}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
-                mode === "login"
-                  ? "bg-white text-on-surface shadow-sm"
-                  : "text-on-surface-variant"
-              }`}
-            >
-              Iniciar sesión
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode("register")}
-              aria-pressed={mode === "register"}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
-                mode === "register"
-                  ? "bg-white text-on-surface shadow-sm"
-                  : "text-on-surface-variant"
-              }`}
-            >
-              Crear cuenta
-            </button>
-          </div>
-
-          {submitted ? (
-            <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
+          {user ? (
+            <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
                 <Icon name="check" className="h-7 w-7" />
               </span>
               <h3 className="mt-3 text-headline-md text-on-surface">
-                {mode === "login" ? "Bienvenido a Rutiva" : "Cuenta creada"}
+                Ya tienes sesión
               </h3>
-              <p className="mt-1 text-body-sm text-on-surface-variant">
-                Esta es una demo de autenticación; no se enviaron credenciales
-                reales.
+              <p className="mt-1 break-all text-body-sm text-on-surface-variant">
+                {user.email ?? "correo sin definir"}
               </p>
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button href="/explorar">Ir a Rutiva</Button>
+                <Button href="/perfil">Ir a mi perfil</Button>
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={reset}
+                  onClick={handleLogout}
                 >
-                  Editar datos
+                  <Icon name="logout" className="h-4 w-4" />
+                  Cerrar sesión
+                </Button>
+              </div>
+            </div>
+          ) : verificationSent ? (
+            <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
+                <Icon name="send" className="h-7 w-7" />
+              </span>
+              <h3 className="mt-3 text-headline-md text-on-surface">
+                Revisa tu correo
+              </h3>
+              <p className="mt-1 text-body-sm text-on-surface-variant">
+                Si la cuenta no existía, te enviamos un mensaje para confirmar
+                tu correo. Abre el enlace y luego vuelve aquí para iniciar
+                sesión.
+              </p>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <Button
+                  type="button"
+                  onClick={() => switchMode("login")}
+                >
+                  Ir a iniciar sesión
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    setVerificationSent(false);
+                    setMode("register");
+                  }}
+                >
+                  Cambiar correo
+                </Button>
+              </div>
+            </div>
+          ) : resetSent ? (
+            <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
+                <Icon name="send" className="h-7 w-7" />
+              </span>
+              <h3 className="mt-3 text-headline-md text-on-surface">
+                Correo enviado
+              </h3>
+              <p className="mt-1 text-body-sm text-on-surface-variant">
+                Si ese correo está registrado, recibirás un enlace para
+                restablecer tu contraseña. Revisa también la carpeta de spam.
+              </p>
+              <div className="mt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => switchMode("login")}
+                >
+                  Volver a iniciar sesión
                 </Button>
               </div>
             </div>
@@ -323,118 +479,168 @@ export function AuthScreen() {
                 </p>
               ) : null}
 
-              <form
-                className="mt-4 flex flex-col gap-3"
-                onSubmit={handleSubmit}
-                noValidate
-              >
-                {mode === "register" ? (
+              {mode === "reset" ? (
+                <form
+                  className="mt-4 flex flex-col gap-3"
+                  onSubmit={handleSubmit}
+                  noValidate
+                >
                   <div>
                     <label
-                      htmlFor="auth-name"
+                      htmlFor="auth-email"
                       className="text-label-sm font-semibold text-on-surface"
                     >
-                      Nombre
+                      Correo
                     </label>
                     <input
-                      id="auth-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
+                      id="auth-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
                       required
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      placeholder="Tu nombre"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="tucorreo@ejemplo.com"
                       className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
                     />
                   </div>
-                ) : null}
 
-                <div>
-                  <label
-                    htmlFor="auth-email"
-                    className="text-label-sm font-semibold text-on-surface"
+                  {error ? (
+                    <p className="text-sm font-medium text-error" role="alert">
+                      {error}
+                    </p>
+                  ) : null}
+
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    icon={<Icon name="arrow-right" className="h-4 w-4" />}
                   >
-                    Correo
-                  </label>
-                  <input
-                    id="auth-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    placeholder="tucorreo@ejemplo.com"
-                    className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="auth-password"
-                    className="text-label-sm font-semibold text-on-surface"
-                  >
-                    Contraseña
-                  </label>
-                  <input
-                    id="auth-password"
-                    name="password"
-                    type="password"
-                    autoComplete={mode === "login" ? "current-password" : "new-password"}
-                    required
-                    minLength={6}
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    placeholder="Mínimo 6 caracteres"
-                    className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
-                  />
-                </div>
-
-                {mode === "register" ? (
-                  <label className="flex items-start gap-2 text-label-sm text-on-surface-variant">
-                    <input
-                      type="checkbox"
-                      checked={terms}
-                      onChange={(event) => setTerms(event.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-outline-variant accent-amber-vivid"
-                    />
-                    <span>
-                      Acepto los términos y la política de privacidad de esta
-                      demo.
-                    </span>
-                  </label>
-                ) : null}
-
-                {error ? (
-                  <p
-                    className="text-sm font-medium text-error"
-                    role="alert"
-                  >
-                    {error}
-                  </p>
-                ) : null}
-
-                <Button
-                  type="submit"
-                  icon={<Icon name="arrow-right" className="h-4 w-4" />}
+                    {loading ? "Enviando…" : "Enviar enlace"}
+                  </Button>
+                </form>
+              ) : (
+                <form
+                  className="mt-4 flex flex-col gap-3"
+                  onSubmit={handleSubmit}
+                  noValidate
                 >
-                  {mode === "login" ? "Entrar" : "Crear cuenta"}
-                </Button>
-              </form>
+                  {mode === "register" ? (
+                    <div>
+                      <label
+                        htmlFor="auth-name"
+                        className="text-label-sm font-semibold text-on-surface"
+                      >
+                        Nombre
+                      </label>
+                      <input
+                        id="auth-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
+                        placeholder="Tu nombre"
+                        className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                      />
+                    </div>
+                  ) : null}
+
+                  <div>
+                    <label
+                      htmlFor="auth-email"
+                      className="text-label-sm font-semibold text-on-surface"
+                    >
+                      Correo
+                    </label>
+                    <input
+                      id="auth-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="tucorreo@ejemplo.com"
+                      className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="auth-password"
+                      className="text-label-sm font-semibold text-on-surface"
+                    >
+                      Contraseña
+                    </label>
+                    <input
+                      id="auth-password"
+                      name="password"
+                      type="password"
+                      autoComplete={mode === "login" ? "current-password" : "new-password"}
+                      required
+                      minLength={6}
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      placeholder="Mínimo 6 caracteres"
+                      className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
+                    />
+                  </div>
+
+                  {mode === "register" ? (
+                    <label className="flex items-start gap-2 text-label-sm text-on-surface-variant">
+                      <input
+                        type="checkbox"
+                        checked={terms}
+                        onChange={(event) => setTerms(event.target.checked)}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-outline-variant accent-amber-vivid"
+                      />
+                      <span>
+                        Acepto los términos y la política de privacidad para
+                        crear mi cuenta.
+                      </span>
+                    </label>
+                  ) : null}
+
+                  {error ? (
+                    <p className="text-sm font-medium text-error" role="alert">
+                      {error}
+                    </p>
+                  ) : null}
+
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    icon={<Icon name="arrow-right" className="h-4 w-4" />}
+                  >
+                    {loading
+                      ? "Procesando…"
+                      : mode === "login"
+                        ? "Entrar"
+                        : "Crear cuenta"}
+                  </Button>
+                </form>
+              )}
 
               <div className="mt-3 flex flex-col gap-1 text-label-sm text-on-surface-variant">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setNotice(
-                      "En esta demo no hay recuperación de contraseña real.",
-                    )
-                  }
-                  className="min-h-11 w-fit text-left underline"
-                >
-                  Olvidé mi contraseña
-                </button>
+                {mode === "login" ? (
+                  <button
+                    type="button"
+                    onClick={() => switchMode("reset")}
+                    className="min-h-11 w-fit text-left underline"
+                  >
+                    Olvidé mi contraseña
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => switchMode("login")}
+                    className="min-h-11 w-fit text-left underline"
+                  >
+                    Volver a iniciar sesión
+                  </button>
+                )}
                 <div className="flex flex-wrap gap-4">
                   <a href="/ayuda" className="inline-flex min-h-11 items-center underline">
                     Privacidad
@@ -445,33 +651,38 @@ export function AuthScreen() {
                 </div>
               </div>
 
-              <div className="mt-4">
-                <div className="flex items-center gap-3 text-label-sm text-on-surface-variant">
-                  <span className="h-px flex-1 bg-outline-variant" />
-                  o continúa con
-                  <span className="h-px flex-1 bg-outline-variant" />
+              {(mode === "login" || mode === "register") ? (
+                <div className="mt-4 grid grid-cols-2 rounded-full bg-surface-container-low p-1">
+                  <button
+                    type="button"
+                    onClick={() => switchMode("login")}
+                    aria-pressed={mode === "login"}
+                    className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
+                      mode === "login"
+                        ? "bg-white text-on-surface shadow-sm"
+                        : "text-on-surface-variant"
+                    }`}
+                  >
+                    Iniciar sesión
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchMode("register")}
+                    aria-pressed={mode === "register"}
+                    className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
+                      mode === "register"
+                        ? "bg-white text-on-surface shadow-sm"
+                        : "text-on-surface-variant"
+                    }`}
+                  >
+                    Crear cuenta
+                  </button>
                 </div>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {AUTH_SOCIALS.map((social) => (
-                    <button
-                      key={social.provider}
-                      type="button"
-                      onClick={() =>
-                        setNotice(
-                          `Inicio con ${social.provider} es simulado en esta demo.`,
-                        )
-                      }
-                      className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-outline-variant bg-white px-3 text-sm font-medium text-on-surface transition hover:bg-surface-container-low"
-                    >
-                      <Icon name={social.icon} className="h-4 w-4 shrink-0" />
-                      {social.provider}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              ) : null}
 
               <p className="mt-4 text-center text-xs text-on-surface-variant">
-                Los datos son de ejemplo; no se envían credenciales reales.
+                Al crear una cuenta aceptas los términos y la política de
+                privacidad de Rutiva.
               </p>
             </>
           )}

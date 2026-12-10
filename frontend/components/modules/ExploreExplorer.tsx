@@ -41,10 +41,14 @@ export function ExploreExplorer({
     });
 
     if (sort === "precio") {
-      return [...next].sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+      return [...next].sort(
+        (a, b) => parsePrice(a.price) - parsePrice(b.price)
+      );
     }
     if (sort === "calificacion") {
-      return [...next].sort((a, b) => b.rating - a.rating);
+      return [...next].sort(
+        (a, b) => (b.rating ?? 0) - (a.rating ?? 0)
+      );
     }
     return next;
   }, [category, destinations, query, sort]);
@@ -138,7 +142,10 @@ export function ExploreExplorer({
   );
 }
 
-function parsePrice(price: string) {
+function parsePrice(price: string | null | undefined) {
+  if (price === null || price === undefined || price.trim().length === 0) {
+    return Number.POSITIVE_INFINITY;
+  }
   if (price.toLowerCase().includes("gratis")) return 0;
   const numeric = Number.parseInt(price.replace(/[^0-9]/g, ""), 10);
   return Number.isFinite(numeric) ? numeric : 0;

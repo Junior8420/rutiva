@@ -181,11 +181,11 @@ export function TransportExplorer() {
           </div>
 
           <Button
-            href="/planificador"
+            href="/rutas"
             className="mt-1 w-full"
             icon={<Icon name="route" className="h-4 w-4" />}
           >
-            Agregar al planificador
+            Ver rutas
           </Button>
         </section>
 
@@ -266,8 +266,8 @@ export function TransportExplorer() {
           title="Un recorrido por modo"
           description="Tres ejemplos para ver cómo se combinan transporte, paradas y costo."
           icon="route"
-          actionLabel="Ir al planificador"
-          href="/planificador"
+          actionLabel="Ver rutas"
+          href="/rutas"
         />
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {TRANSPORT_ROUTES.map((route) => (
@@ -317,7 +317,7 @@ export function TransportExplorer() {
                   ))}
                 </ol>
                 <Button
-                  href="/planificador"
+                  href={`/rutas?destino=${route.slug}`}
                   variant="outline"
                   size="sm"
                   className="mt-2 w-full"
@@ -367,16 +367,16 @@ export function TransportExplorer() {
               No estás seguro de qué modo elegir
             </h2>
             <p className="mt-1 text-body-sm text-on-primary-container">
-              Usa el planificador para combinar transporte, paradas y presupuesto.
-              Si necesitas apoyo, elige el modo que mejor se adapte a tu
-              movilidad.
+              Explora las rutas sugeridas para combinar transporte, paradas y
+              presupuesto. Si necesitas apoyo, elige el modo que mejor se
+              adapte a tu movilidad.
             </p>
           </div>
           <Button
-            href="/planificador"
+            href="/rutas"
             icon={<Icon name="arrow-right" className="h-4 w-4" />}
           >
-            Ir al planificador
+            Ver rutas
           </Button>
         </div>
         <p className="mt-3 text-label-sm text-on-primary-container">

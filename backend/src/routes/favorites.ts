@@ -1,11 +1,10 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import { z } from "zod";
 import { favoritesRepository } from "../repositories/favorites.repository.js";
 import { asyncHandler } from "../lib/asyncHandler.js";
+import { authRequired } from "../lib/auth.js";
 import { notFoundError } from "../lib/errors.js";
 import { parseWith } from "../lib/validate.js";
-
-const router = Router();
 
 const createFavoriteSchema = z.object({
   type: z.enum(["destino", "ruta", "negocio", "album"]),
@@ -32,48 +31,58 @@ const idParamsSchema = z.object({
   id: z.string().min(1).max(100),
 });
 
-function getUserId(req: { headers: Record<string, unknown> }): string {
-  const header = req.headers["x-user-id"];
-  return typeof header === "string" && header.length > 0 && header.length <= 100
-    ? header
-    : "anonymous";
+/**
+ * Router de favoritos. Todas las rutas exigen autenticación: el usuario
+ * siempre es `req.userId`, proveniente del JWT verificado, nunca de una
+ * cabecera enviada por el cliente (se eliminó `x-user-id`).
+ *
+ * `requireAuth` se inyecta desde app.ts: en producción usa el JWKS real de
+ * Supabase y en los tests un stub, sin llamar a la red.
+ */
+export function createFavoritesRouter({
+  requireAuth = authRequired,
+}: { requireAuth?: RequestHandler } = {}): Router {
+  const router = Router();
+
+  router.get(
+    "/",
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      res.json(await favoritesRepository.list(req.userId as string));
+    })
+  );
+
+  router.post(
+    "/",
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      const favorite = parseWith(createFavoriteSchema, req.body);
+      const created = await favoritesRepository.create(req.userId as string, {
+        ...favorite,
+        // Server-authoritative: el cliente no define el orden temporal.
+        addedAt: Date.now(),
+      });
+
+      res.status(201).json(created);
+    })
+  );
+
+  router.delete(
+    "/:id",
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      const { id } = parseWith(idParamsSchema, req.params);
+      const removed = await favoritesRepository.remove(req.userId as string, id);
+
+      if (!removed) {
+        throw notFoundError("Favorito no encontrado");
+      }
+
+      res.status(204).send();
+    })
+  );
+
+  return router;
 }
 
-router.get(
-  "/",
-  asyncHandler(async (req, res) => {
-    res.json(await favoritesRepository.list(getUserId(req)));
-  })
-);
-
-router.post(
-  "/",
-  asyncHandler(async (req, res) => {
-    const userId = getUserId(req);
-    const favorite = parseWith(createFavoriteSchema, req.body);
-    const created = await favoritesRepository.create(userId, {
-      ...favorite,
-      // Server-authoritative: el cliente no define el orden temporal.
-      addedAt: Date.now(),
-    });
-
-    res.status(201).json(created);
-  })
-);
-
-router.delete(
-  "/:id",
-  asyncHandler(async (req, res) => {
-    const userId = getUserId(req);
-    const { id } = parseWith(idParamsSchema, req.params);
-    const removed = await favoritesRepository.remove(userId, id);
-
-    if (!removed) {
-      throw notFoundError("Favorito no encontrado");
-    }
-
-    res.status(204).send();
-  })
-);
-
-export default router;
+export default createFavoritesRouter();

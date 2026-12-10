@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type Express } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -6,28 +6,51 @@ import destinationsRouter from "./routes/destinations.js";
 import businessesRouter from "./routes/businesses.js";
 import contentRouter from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
-import favoritesRouter from "./routes/favorites.js";
+import { createFavoritesRouter } from "./routes/favorites.js";
 import { ApiError } from "./lib/errors.js";
 import { hasDatabase } from "./lib/db.js";
+import {
+  createAuthMiddleware,
+  verifySupabaseToken,
+  type VerifyToken,
+} from "./lib/auth.js";
 
-export const app = express();
+export interface CreateAppOptions {
+  /**
+   * Verificador de JWT. Por defecto valida contra el JWKS público de Supabase
+   * (src/lib/auth.ts). Los tests inyectan un stub para no usar la red.
+   */
+  verifyToken?: VerifyToken;
+}
 
-const allowedOrigin = process.env.CORS_ORIGIN;
+export function createApp(options: CreateAppOptions = {}): Express {
+  const { verifyToken } = options;
+  const auth = createAuthMiddleware(verifyToken ?? verifySupabaseToken);
+  const app = express();
+
+  // Detrás de un proxy/edge (Vercel): sin esto express-rate-limit ve la IP del
+  // proxy y rate-limitaría a todos los clientes por igual. Va antes del limit.
+  app.set("trust proxy", 1);
+
+  // CORS_ORIGIN es la allowlist exacta de orígenes del frontend (p. ej.
+  // https://app.rutiva.example). No es un patrón ni "*": en producción el
+  // servidor falla al arrancar si falta, para no abrir el API a cualquier origen.
+  const allowedOrigin = process.env.CORS_ORIGIN;
 
 // Fail-fast en producción: sin allowlist de CORS ni base de datos explícita,
-// el API no arranca (evita CORS abierto y modo mock silencioso en despliegues).
-if (process.env.NODE_ENV === "production") {
-  if (!allowedOrigin) {
-    throw new Error(
-      "CORS_ORIGIN es obligatorio en producción (allowlist de orígenes)"
-    );
+  // el API no arranca (evita CORS abierto y modo mock silencioso en despliegues).
+  if (process.env.NODE_ENV === "production") {
+    if (!allowedOrigin) {
+      throw new Error(
+        "CORS_ORIGIN es obligatorio en producción (allowlist de orígenes)"
+      );
+    }
+    if (!process.env.DATABASE_URL) {
+      throw new Error(
+        "DATABASE_URL es obligatorio en producción (no se admite modo memoria)"
+      );
+    }
   }
-  if (!process.env.DATABASE_URL) {
-    throw new Error(
-      "DATABASE_URL es obligatorio en producción (no se admite modo memoria)"
-    );
-  }
-}
 
 app.use(helmet());
 app.use(cors(allowedOrigin ? { origin: allowedOrigin } : undefined));
@@ -54,7 +77,7 @@ app.use("/api/destinations", destinationsRouter);
 app.use("/api/businesses", businessesRouter);
 app.use("/api/content", contentRouter);
 app.use("/api/routes", routesRouter);
-app.use("/api/favorites", favoritesRouter);
+app.use("/api/favorites", createFavoritesRouter({ requireAuth: auth.requireAuth }));
 
 app.use((_req, _res, next) => {
   next(new ApiError(404, "NOT_FOUND", "Ruta no encontrada"));
@@ -134,3 +157,9 @@ app.use(
     });
   }
 );
+
+  return app;
+}
+
+// App por defecto con el verificador real (JWKS de Supabase), para index.ts.
+export const app = createApp();

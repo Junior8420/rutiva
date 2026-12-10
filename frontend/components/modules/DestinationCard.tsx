@@ -8,7 +8,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
   const category = CATEGORY_META[destination.category];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/70 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant/70 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link
         href={`/destinos/${destination.slug}`}
         className="relative block aspect-[4/3] overflow-hidden"
@@ -32,13 +32,20 @@ export function DestinationCard({ destination }: { destination: Destination }) {
       <button
         type="button"
         aria-label={`Guardar ${destination.name}`}
-        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-on-surface shadow-sm transition hover:bg-white hover:text-amber-vivid"
+        className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-on-surface shadow-sm transition hover:bg-white hover:text-amber-vivid"
       >
         <Icon name="heart" className="h-4 w-4" />
       </button>
 
       <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <h3 className="text-title-md text-on-surface">{destination.name}</h3>
+        <Link
+          href={`/destinos/${destination.slug}`}
+          className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-vivid"
+        >
+          <h3 className="text-title-md text-on-surface transition group-hover:text-tertiary">
+            {destination.name}
+          </h3>
+        </Link>
         <p className="text-body-sm text-on-surface-variant">{destination.subtitle}</p>
         <p className="inline-flex items-center gap-1 text-label-sm text-on-surface-variant">
           <Icon name="pin" className="h-3.5 w-3.5 shrink-0" />

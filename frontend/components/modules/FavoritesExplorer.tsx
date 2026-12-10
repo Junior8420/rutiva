@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { StatCard } from "@/components/ui/StatCard";
 import {
+  ApiRequestError,
   createFavorite,
   deleteFavorite,
   getFavorites,
 } from "@/lib/api";
+import { createClient } from "@/lib/supabase/client";
 import { type Favorite, type FavoriteType } from "@/lib/rutivaData";
 
 const TYPE_META: Record<
@@ -57,6 +59,9 @@ const SORT_OPTIONS = [
 
 type SortOption = (typeof SORT_OPTIONS)[number]["id"];
 
+const SESSION_EXPIRED_MESSAGE =
+  "Tu sesión ha expirado. Inicia sesión para continuar.";
+
 export function FavoritesExplorer() {
   const [filter, setFilter] = useState<"todos" | FavoriteType>("todos");
   const [query, setQuery] = useState("");
@@ -66,22 +71,48 @@ export function FavoritesExplorer() {
   const [error, setError] = useState<string | null>(null);
   const [lastRemoved, setLastRemoved] = useState<Favorite | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [hasSession, setHasSession] = useState(false);
 
   useEffect(() => {
     let isActive = true;
+    const supabase = createClient();
 
     async function loadFavorites() {
-      setIsLoading(true);
-      setError(null);
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session?.access_token) {
+        if (isActive) {
+          setIsLoading(false);
+          setAccessToken(null);
+          setHasSession(false);
+        }
+        return;
+      }
+
+      if (isActive) {
+        setIsLoading(true);
+        setError(null);
+        setHasSession(true);
+      }
 
       try {
-        const data = await getFavorites();
+        const data = await getFavorites(session.access_token);
         if (isActive) {
+          setAccessToken(session.access_token);
           setFavorites(data);
         }
-      } catch {
+      } catch (error) {
         if (isActive) {
-          setError("No pudimos cargar tus favoritos.");
+          if (error instanceof ApiRequestError && error.status === 401) {
+            setAccessToken(null);
+            setHasSession(false);
+            setError(SESSION_EXPIRED_MESSAGE);
+          } else {
+            setError("No pudimos cargar tus favoritos.");
+          }
         }
       } finally {
         if (isActive) {
@@ -90,7 +121,7 @@ export function FavoritesExplorer() {
       }
     }
 
-    loadFavorites();
+    void loadFavorites();
 
     return () => {
       isActive = false;
@@ -138,21 +169,34 @@ export function FavoritesExplorer() {
   }, [savedFavorites]);
 
   async function removeFavorite(favorite: Favorite) {
-    const success = await deleteFavorite(favorite.id);
-    if (!success) {
-      setError("No se pudo eliminar el favorito.");
+    if (!accessToken) {
+      setError(SESSION_EXPIRED_MESSAGE);
       return;
     }
 
-    setFavorites((current) =>
-      current.filter((item) => item.id !== favorite.id)
-    );
-    setLastRemoved(favorite);
-    setError(null);
+    try {
+      const success = await deleteFavorite(favorite.id, accessToken);
+      if (!success) {
+        setError("No se pudo eliminar el favorito.");
+        return;
+      }
+
+      setFavorites((current) =>
+        current.filter((item) => item.id !== favorite.id)
+      );
+      setLastRemoved(favorite);
+      setError(null);
+    } catch (error) {
+      setError(
+        error instanceof ApiRequestError && error.status === 401
+          ? SESSION_EXPIRED_MESSAGE
+          : "No se pudo eliminar el favorito."
+      );
+    }
   }
 
   async function undoRemove() {
-    if (!lastRemoved) {
+    if (!lastRemoved || !accessToken) {
       return;
     }
 
@@ -170,16 +214,18 @@ export function FavoritesExplorer() {
       href: lastRemoved.href,
     };
 
-    const restored = await createFavorite(payload);
-
-    if (!restored) {
-      setError("No se pudo restaurar el favorito.");
-      return;
+    try {
+      const restored = await createFavorite(payload, accessToken);
+      setFavorites((current) => [...current, restored]);
+      setLastRemoved(null);
+      setError(null);
+    } catch (error) {
+      setError(
+        error instanceof ApiRequestError && error.status === 401
+          ? SESSION_EXPIRED_MESSAGE
+          : "No se pudo restaurar el favorito."
+      );
     }
-
-    setFavorites((current) => [...current, restored]);
-    setLastRemoved(null);
-    setError(null);
   }
 
   async function shareFavorite(favorite: Favorite) {
@@ -195,6 +241,41 @@ export function FavoritesExplorer() {
   }
 
   const categoryCount = new Set(savedFavorites.map((favorite) => favorite.type)).size;
+
+  if (isLoading && !hasSession) {
+    return (
+      <div className="rounded-3xl border border-dashed border-outline-variant bg-white p-10 text-center shadow-sm">
+        <p className="text-body-sm text-on-surface-variant">
+          Cargando tus favoritos…
+        </p>
+      </div>
+    );
+  }
+
+  if (!isLoading && !hasSession) {
+    return (
+      <div className="rounded-3xl border border-dashed border-outline-variant bg-white p-10 text-center shadow-sm">
+        <Icon
+          name="heart"
+          className="mx-auto h-10 w-10 text-on-surface-variant"
+        />
+        <h2 className="mt-3 text-headline-md text-on-surface">
+          Inicia sesión para ver tus favoritos
+        </h2>
+        <p className="mx-auto mt-1 max-w-md text-body-sm text-on-surface-variant">
+          Tus favoritos son privados y se guardan en tu cuenta. Inicia sesión
+          para verlos o crea una cuenta para empezar a guardar destinos, rutas
+          y negocios.
+        </p>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <Button href="/auth">Iniciar sesión</Button>
+          <Button variant="outline" href="/explorar">
+            Explorar destinos
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -316,21 +397,13 @@ export function FavoritesExplorer() {
         </div>
       ) : null}
 
-      {isLoading ? (
-        <div className="rounded-3xl border border-dashed border-outline-variant bg-white p-8 text-center">
-          <p className="text-body-sm text-on-surface-variant">
-            Cargando tus favoritos…
-          </p>
-        </div>
-      ) : null}
-
       {error ? (
         <div className="rounded-2xl border border-amber-vivid/40 bg-amber-gold/10 p-3 text-label-sm text-forest-deep">
           {error}
         </div>
       ) : null}
 
-      {visibleFavorites.length > 0 ? (
+      {!isLoading && visibleFavorites.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visibleFavorites.map((favorite) => {
             const typeMeta = TYPE_META[favorite.type];
@@ -462,10 +535,7 @@ export function FavoritesExplorer() {
             </Button>
           </div>
         </div>
-        <p className="mt-3 text-label-sm text-on-primary-container">
-          Tus favoritos son privados por defecto.
-        </p>
-      </div>
+        </div>
     </div>
   );
 }

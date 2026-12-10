@@ -23,6 +23,7 @@ const positions: Record<string, { x: number; y: number }> = {
 
 export function MapExplorer({ destinations }: { destinations: Destination[] }) {
   const [selectedSlug, setSelectedSlug] = useState(destinations[0]?.slug);
+  const [zoom, setZoom] = useState(1);
   const selected = destinations.find((destination) => destination.slug === selectedSlug);
 
   return (
@@ -41,16 +42,20 @@ export function MapExplorer({ destinations }: { destinations: Destination[] }) {
               {destinations.length} lugares
             </Badge>
             <Link
-              href="/planificador"
+              href="/rutas"
               className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-outline-variant bg-white px-3 text-label-sm font-semibold text-on-surface hover:bg-surface-container-low"
             >
               <Icon name="route" className="h-4 w-4" />
-              Planificar
+              Ver rutas
             </Link>
           </div>
         </div>
 
         <div className="relative mt-3 h-[420px] overflow-hidden rounded-2xl border border-outline-variant/70 bg-surface-variant sm:h-[520px]">
+          <div
+            className="absolute inset-0 transition-transform duration-200 ease-out"
+            style={{ transform: `scale(${zoom})` }}
+          >
           <svg
             viewBox="0 0 800 400"
             preserveAspectRatio="xMidYMid slice"
@@ -121,9 +126,12 @@ export function MapExplorer({ destinations }: { destinations: Destination[] }) {
             );
           })}
 
+          </div>
+
           <div className="absolute right-3 top-3 flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-white shadow-sm">
             <button
               type="button"
+              onClick={() => setZoom((value) => Math.min(2, +(value + 0.25).toFixed(2)))}
               aria-label="Acercar mapa"
               className="flex h-11 w-11 items-center justify-center border-b border-outline-variant font-headline text-title-md"
             >
@@ -131,6 +139,7 @@ export function MapExplorer({ destinations }: { destinations: Destination[] }) {
             </button>
             <button
               type="button"
+              onClick={() => setZoom((value) => Math.max(1, +(value - 0.25).toFixed(2)))}
               aria-label="Alejar mapa"
               className="flex h-11 w-11 items-center justify-center font-headline text-title-md"
             >
@@ -166,7 +175,7 @@ export function MapExplorer({ destinations }: { destinations: Destination[] }) {
                       Ver ficha
                     </Link>
                     <Link
-                      href={`/planificador?destino=${selected.slug}`}
+                      href={`/rutas?destino=${selected.slug}`}
                       className="rounded-full border border-outline-variant px-3 py-1.5 text-label-sm font-semibold text-on-surface hover:bg-surface-container-low"
                     >
                       <Icon name="route" className="mr-1 inline h-3.5 w-3.5" />

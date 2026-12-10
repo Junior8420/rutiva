@@ -13,7 +13,6 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/destinos", label: "Destinos" },
   { href: "/explorar", label: "Explorar" },
   { href: "/mapa", label: "Mapa" },
-  { href: "/planificador", label: "Planificador" },
   { href: "/exploradores", label: "Exploradores" },
   { href: "/comunidad", label: "Comunidad" },
 ];
@@ -36,12 +35,6 @@ export const MODULES: Module[] = [
     href: "/mapa",
     description:
       "Marcadores de destinos, negocios y descubrimientos, con enlaces a aplicaciones de mapas.",
-  },
-  {
-    title: "Planificador",
-    href: "/planificador",
-    description:
-      "Itinerarios sugeridos según origen, duración, transporte, presupuesto e intereses.",
   },
   {
     title: "Exploradores",

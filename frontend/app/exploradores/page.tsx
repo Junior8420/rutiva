@@ -22,7 +22,7 @@ export default async function ExploradoresPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
-        eyebrow="Comunidad"
+        eyebrow="Exploradores"
         title="Exploradores"
         description="Publicaciones de descubrimientos con fotografías, referencias de ubicación y consejos, sujetas a revisión antes de publicarse."
         actions={

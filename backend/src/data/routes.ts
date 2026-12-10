@@ -49,281 +49,31 @@ export interface Route {
 }
 
 export const ROUTES: Route[] = [
-  {
-    slug: "aventura-cultural-catacaos",
-    name: "Aventura Cultural en Catacaos",
-    category: "cultura",
-    mode: "Motero",
-    duration: "6 h",
-    durationBucket: "Medio día",
-    price: "S/ 67 aprox.",
-    priceValue: 67,
-    rating: 4.8,
-    reviews: 124,
-    stops: 4,
-    description:
-      "Plaza, taller de filigrana, almuerzo y el complejo arqueológico Narihualá en un recorrido curado.",
-    image: "/images/rutiva/route-cathedral.jpg",
-    alt: "Catedral de Catacaos bajo cielo soleado",
-    tags: ["Cultura", "Catacaos", "Filigrana", "Fotografía"],
-    featured: true,
-  },
-  {
-    slug: "catarata-morropon",
-    name: "Catarata Escondida de Morropón",
-    category: "naturaleza",
-    mode: "Auto",
-    duration: "5 h",
-    durationBucket: "Medio día",
-    price: "S/ 95 aprox.",
-    priceValue: 95,
-    rating: 4.9,
-    reviews: 98,
-    stops: 3,
-    description:
-      "Salida temprana, caminata a la catarata y almuerzo local en Morropón.",
-    image: "/images/rutiva/album-catarata.jpg",
-    alt: "Catarata en la sierra de Piura",
-    tags: ["Naturaleza", "Caminata", "Morropón", "Fotografía"],
-  },
-  {
-    slug: "ruta-chabe",
-    name: "Ruta del Chabé",
-    category: "naturaleza",
-    mode: "Caminante",
-    duration: "3 h",
-    durationBucket: "Medio día",
-    price: "Gratis",
-    priceValue: 0,
-    rating: 4.7,
-    reviews: 61,
-    stops: 3,
-    description:
-      "Un paseo por el valle con paradas para fotos, descanso y conversación con la zona.",
-    image: "/images/rutiva/naturaleza.jpg",
-    alt: "Cerro y paisaje natural de Piura",
-    tags: ["Naturaleza", "Caminata", "Aventura", "Atardecer"],
-  },
-  {
-    slug: "playas-verloren",
-    name: "Playas de Verloren al atardecer",
-    category: "playas",
-    mode: "Turismo",
-    duration: "4 h",
-    durationBucket: "Medio día",
-    price: "S/ 45 aprox.",
-    priceValue: 45,
-    rating: 4.8,
-    reviews: 154,
-    stops: 3,
-    description:
-      "Llegada, caminata costera y atardecer junto al mar con transporte organizado.",
-    image: "/images/rutiva/playas.jpg",
-    alt: "Playa de Verloren con el mar y el cielo abierto",
-    tags: ["Playas", "Aventura", "Atardecer", "Fotografía"],
-  },
-  {
-    slug: "ceramica-cafe-catacaos",
-    name: "Cerámica y Café en Catacaos",
-    category: "gastronomia",
-    mode: "Auto",
-    duration: "4 h",
-    durationBucket: "Medio día",
-    price: "S/ 55 aprox.",
-    priceValue: 55,
-    rating: 4.8,
-    reviews: 88,
-    stops: 4,
-    description:
-      "Taller de cerámica, almuerzo y café en un recorrido artesanal por Catacaos.",
-    image: "/images/rutiva/album-iglesia.jpg",
-    alt: "Casona histórica de Piura",
-    tags: ["Gastronomía", "Cultura", "Catacaos", "Fotografía"],
-  },
-  {
-    slug: "ruta-motor-costa",
-    name: "Ruta del Motor por la costa",
-    category: "motero",
-    mode: "Motero",
-    duration: "Día completo",
-    durationBucket: "Día completo",
-    price: "S/ 180 aprox.",
-    priceValue: 180,
-    rating: 4.9,
-    reviews: 142,
-    stops: 5,
-    description:
-      "Miradores, almuerzo, playa y regreso por la carretera costera con paradas programadas.",
-    image: "/images/rutiva/motero.jpg",
-    alt: "Motociclista en una ruta costera",
-    tags: ["Motero", "Ruta", "Aventura", "Costera"],
-  },
+  {"slug": "piura-centro-catacaos-narihuala", "name": "Piura centro, Catacaos y Narihualá", "category": "cultura", "mode": "Turismo", "duration": "6 h", "durationBucket": "Medio día", "price": "Gratis", "priceValue": 0, "rating": 0, "reviews": 0, "stops": 5, "description": "Un día para recorrer a pie el centro histórico de Piura, bajar a Catacaos a comprar filigrana y seguir a la huaca tallán de Narihualá.", "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Plaza_de_Armas_de_Piura.jpg", "alt": "Plaza de Armas de Piura", "tags": ["Cultura", "Ruta"], "featured": false},
+  {"slug": "corredor-playas-talara", "name": "Corredor de playas de Talara", "category": "playas", "mode": "Auto", "duration": "10 h", "durationBucket": "Día completo", "price": "Gratis", "priceValue": 0, "rating": 0, "reviews": 0, "stops": 5, "description": "Un día de carretera por la costa: Máncora, Vichayito, Punta Veleros, Los Órganos y El Ñuro, con paradas de playa y snorkel.", "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/M%C3%A1ncora_Beach.jpg", "alt": "Máncora", "tags": ["Playas", "Ruta"], "featured": false},
+  {"slug": "colan-paita", "name": "Colán y Paita", "category": "playas", "mode": "Turismo", "duration": "6 h", "durationBucket": "Medio día", "price": "Gratis", "priceValue": 0, "rating": 0, "reviews": 0, "stops": 4, "description": "Una escapada al sur de Piura para combinar la playa de Colán, la iglesia de San Lucas y el puerto histórico de Paita, con opción de Isla Foca.", "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Col%C3%A1n.jpg", "alt": "Colán", "tags": ["Playas", "Ruta"], "featured": false},
+  {"slug": "sierra-ayabaca", "name": "Sierra de Ayabaca", "category": "cultura", "mode": "Auto", "duration": "12 h", "durationBucket": "Día completo", "price": "Gratis", "priceValue": 0, "rating": 0, "reviews": 0, "stops": 3, "description": "Una ida y vuelta larga a la sierra piurana para conocer Ayabaca, la ciudadela de Aypate y la devoción del Señor Cautivo.", "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/AyabacaTown.jpg", "alt": "Ayabaca", "tags": ["Cultura", "Ruta"], "featured": false}
 ];
 
 export const ROUTE_DETAIL: Record<string, RouteDetail> = {
-  "aventura-cultural-catacaos": {
-    stops: [
-      {
-        time: "09:00",
-        name: "Plaza de Armas de Catacaos",
-        note: "Revisa el mapa y elige el orden.",
-      },
-      {
-        time: "10:30",
-        name: "Taller de Filigrana",
-        note: "Conoce la técnica y compra una pieza.",
-      },
-      {
-        time: "12:30",
-        name: "Almuerzo típico",
-        note: "Picantería cerca del centro.",
-      },
-      {
-        time: "14:30",
-        name: "Complejo Arqueológico Narihualá",
-        note: "Visita y fotos; lleva calzado cómodo.",
-      },
-    ],
-    cost: { transport: 25, guide: 30, lunch: 12, total: 67 },
-    notes: [
-      "Los horarios de talleres pueden cambiar; confirma antes de salir.",
-      "Lleva agua, protección solar y ropa cómoda.",
-      "El precio es una estimación y puede variar según el transporte.",
-    ],
-  },
-  "catarata-morropon": {
-    stops: [
-      {
-        time: "08:00",
-        name: "Salida temprana",
-        note: "Evita el calor del mediodía.",
-      },
-      {
-        time: "10:30",
-        name: "Caminata a la catarata",
-        note: "Calzado adecuado y agua suficiente.",
-      },
-      {
-        time: "13:00",
-        name: "Almuerzo en Morropón",
-        note: "Prueba la comida local.",
-      },
-    ],
-    cost: { transport: 55, guide: 20, lunch: 20, total: 95 },
-    notes: [
-      "El estado del camino puede afectar el tiempo de llegada.",
-      "No te acerques a las rocas muy cerca del agua.",
-      "El precio es una estimación de transporte, guía y almuerzo.",
-    ],
-  },
-  "ruta-chabe": {
-    stops: [
-      {
-        time: "09:00",
-        name: "Inicio en La Arena",
-        note: "Revisa el mapa y la ruta.",
-      },
-      {
-        time: "10:00",
-        name: "Mirador del Chabé",
-        note: "Parada para fotos y descanso.",
-      },
-      {
-        time: "12:00",
-        name: "Regreso",
-        note: "Lleva agua y calzado para la caminata.",
-      },
-    ],
+  "piura-centro-catacaos-narihuala": {
+    stops: [{"time": "", "name": "Plaza de Armas de Piura"}, {"time": "", "name": "Catedral de Piura"}, {"time": "", "name": "Casa Museo Almirante Miguel Grau"}, {"time": "", "name": "Catacaos (Calle Comercio)"}, {"time": "", "name": "Huaca Narihualá"}],
     cost: { transport: 0, guide: 0, lunch: 0, total: 0 },
-    notes: [
-      "La ruta es gratuita, pero puede tener costos opcionales.",
-      "Consulta el estado del camino antes de salir.",
-      "Es un recorrido moderado; ve con alguien si es tu primera vez.",
-    ],
+    notes: ["El centro de Piura se recorre a pie; para Catacaos y Narihualá usa taxi o colectivo y acuerda el precio antes de subir, porque no hay taxímetro.", "Confirma el horario del museo de Narihualá antes de ir: cerró por lluvias y reabrió el 5 de enero de 2024.", "Lleva agua, sombrero y protector solar; el centro es plano pero caluroso casi todo el año."],
   },
-  "playas-verloren": {
-    stops: [
-      {
-        time: "15:00",
-        name: "Llegada a la playa",
-        note: "Busca sombra y agua.",
-      },
-      {
-        time: "16:00",
-        name: "Caminata costera",
-        note: "Lleva calzado para la arena.",
-      },
-      {
-        time: "18:30",
-        name: "Atardecer",
-        note: "La mejor hora para quedarse.",
-      },
-    ],
-    cost: { transport: 30, guide: 0, lunch: 15, total: 45 },
-    notes: [
-      "El transporte público llega con poca frecuencia.",
-      "Lleva protección solar, agua y un elemento seco para el móvil.",
-      "El precio es una estimación de transporte y una parada de almuerzo.",
-    ],
+  "corredor-playas-talara": {
+    stops: [{"time": "", "name": "Máncora"}, {"time": "", "name": "Vichayito"}, {"time": "", "name": "Punta Veleros"}, {"time": "", "name": "Los Órganos"}, {"time": "", "name": "El Ñuro"}],
+    cost: { transport: 0, guide: 0, lunch: 0, total: 0 },
+    notes: ["Sal temprano desde Máncora y evita conducir de noche: la Antigua Panamericana tiene tramos desviados y poca iluminación.", "En temporada, el tour de ballenas sale del muelle de Los Órganos a las 06:40; reserva con 24 horas de anticipación.", "En El Ñuro sigue las indicaciones de los guías para nadar con las tortugas y no molestar a las animales."],
   },
-  "ceramica-cafe-catacaos": {
-    stops: [
-      {
-        time: "10:00",
-        name: "Taller de cerámica",
-        note: "Aprende una técnica y lleva tu pieza.",
-      },
-      {
-        time: "12:00",
-        name: "Almuerzo",
-        note: "Prueba la comida local.",
-      },
-      {
-        time: "14:00",
-        name: "Café y recorrido",
-        note: "Descansa y observa el centro.",
-      },
-    ],
-    cost: { transport: 25, guide: 15, lunch: 15, total: 55 },
-    notes: [
-      "El taller puede requerir reserva previa.",
-      "Confirma los horarios del taller y el restaurante.",
-      "El precio es una estimación de transporte, taller y almuerzo.",
-    ],
+  "colan-paita": {
+    stops: [{"time": "", "name": "Colán"}, {"time": "", "name": "Iglesia de San Lucas de Colán"}, {"time": "", "name": "Puerto de Paita"}, {"time": "", "name": "Isla Foca"}],
+    cost: { transport: 0, guide: 0, lunch: 0, total: 0 },
+    notes: ["Colán queda a unos 15 km al norte de Paita y a cerca de una hora de Piura; combina la mañana de playa con la visita a la iglesia.", "Desde La Islilla salen embarcaciones hacia Isla Foca para ver lobos marinos y pingüinos de Humboldt; confirma el estado del mar.", "En temporada de ballenas (julio-octubre) consulta por los paseos desde Paita o Los Órganos antes de embarcar."],
   },
-  "ruta-motor-costa": {
-    stops: [
-      {
-        time: "08:00",
-        name: "Salida",
-        note: "Revisa clima, vía y equipo.",
-      },
-      {
-        time: "10:00",
-        name: "Mirador",
-        note: "Parada corta y fotos.",
-      },
-      {
-        time: "13:00",
-        name: "Almuerzo",
-        note: "Lleva suficiente agua.",
-      },
-      {
-        time: "16:00",
-        name: "Playa",
-        note: "Descansa y cambia de ropa.",
-      },
-      {
-        time: "18:00",
-        name: "Regreso",
-        note: "Llega con margen para la noche.",
-      },
-    ],
-    cost: { transport: 90, guide: 60, lunch: 30, total: 180 },
-    notes: [
-      "Requiere experiencia y equipo de protección.",
-      "Revisa el estado del asfalto y la señalización.",
-      "El precio es una estimación de transporte, guía y almuerzo.",
-    ],
-  },
+  "sierra-ayabaca": {
+    stops: [{"time": "", "name": "Ayabaca"}, {"time": "", "name": "Ciudadela de Aypate"}, {"time": "", "name": "Santuario del Señor Cautivo"}],
+    cost: { transport: 0, guide: 0, lunch: 0, total: 0 },
+    notes: ["Es una ruta de unas 5 horas cada sentido: sal muy temprano y lleva combustible, agua y ropa de abrigo para la altura.", "En octubre la peregrinación del Señor Cautivo atrae a miles de personas; reserva alojamiento con antelación.", "Consulta el clima de sierra y las condiciones de la carretera antes de salir."],
+  }
 };

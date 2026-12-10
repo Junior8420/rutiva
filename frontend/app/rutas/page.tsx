@@ -1,8 +1,16 @@
+import Link from "next/link";
 import { Icon } from "@/components/app/Icon";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RouteExplorer } from "@/components/modules/RouteExplorer";
-import { getFavorites, getRoutesWithDetails } from "@/lib/api";
+import { createClient } from "@/lib/supabase/server";
+import {
+  ApiRequestError,
+  getFavorites,
+  getRoutesWithDetails,
+} from "@/lib/api";
+
+type Favorite = Awaited<ReturnType<typeof getFavorites>>[number];
 
 export const instant = false;
 
@@ -15,18 +23,32 @@ function routeSlugFromHref(href: string): string {
 }
 
 export default async function RutasPage() {
-  const [routesWithDetails, favorites] = await Promise.all([
-    getRoutesWithDetails(),
-    getFavorites().catch(() => []),
-  ]);
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  const routesWithDetails = await getRoutesWithDetails();
+  let favorites: Favorite[] = [];
+  let favoritesUnauthorized = false;
+  if (session?.access_token) {
+    try {
+      favorites = await getFavorites(session.access_token);
+    } catch (error) {
+      favoritesUnauthorized =
+        error instanceof ApiRequestError && error.status === 401;
+    }
+  }
+
   const routes = routesWithDetails.map((item) => item.route);
   const routeDetails = Object.fromEntries(
-    routesWithDetails.map((item) => [item.route.slug, item.detail])
+    routesWithDetails.map((item) => [item.route.slug, item.detail]),
   );
+  const showAuthPrompt = !session?.access_token || favoritesUnauthorized;
   const favoriteBySlug = Object.fromEntries(
     favorites
       .map((favorite) => [routeSlugFromHref(favorite.href), favorite] as const)
-      .filter(([slug]) => slug.length > 0)
+      .filter(([slug]) => slug.length > 0),
   );
 
   return (
@@ -34,30 +56,48 @@ export default async function RutasPage() {
       <PageHeader
         eyebrow="Planifica"
         title="Rutas sugeridas"
-        description="Recorre rutas curadas por tiempo, transporte y presupuesto. Filtra, compara y guarda tu itinerario en el planificador."
+        description="Recorre rutas curadas por tiempo, transporte y presupuesto. Filtra, compara y guarda tus itinerarios favoritos."
         actions={
           <>
             <Button
-              href="/planificador"
-              icon={<Icon name="route" className="h-4 w-4" />}
+              href="/explorar"
+              icon={<Icon name="compass" className="h-4 w-4" />}
             >
-              Ir al planificador
+              Explorar destinos
             </Button>
             <Button
               variant="outline"
-              href={`/planificador?destino=${routes[0]?.slug ?? ""}`}
-              icon={<Icon name="plus" className="h-4 w-4" />}
+              href="/onboarding"
+              icon={<Icon name="heart" className="h-4 w-4" />}
             >
-              Crear ruta
+              Personalizar intereses
             </Button>
           </>
         }
       />
 
+      {showAuthPrompt ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-amber-vivid/40 bg-amber-gold/15 p-4 text-sm text-forest-deep sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl">
+            {favoritesUnauthorized
+              ? "Tu sesión ha expirado. Inicia sesión para guardar tus favoritos y verlas en tu perfil."
+              : "Inicia sesión para guardar rutas en favoritos y verlas en tu perfil. Sin sesión puedes seguir explorando las rutas sugeridas."}
+          </p>
+          <Link href="/auth">
+            <Button size="sm">Iniciar sesión</Button>
+          </Link>
+        </div>
+      ) : null}
+
       <RouteExplorer
         routes={routes}
         routeDetails={routeDetails}
         favoriteBySlug={favoriteBySlug}
+        accessToken={
+          session?.access_token && !favoritesUnauthorized
+            ? session.access_token
+            : undefined
+        }
       />
 
       <div className="rounded-2xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">
@@ -71,11 +111,11 @@ export default async function RutasPage() {
             </p>
           </div>
           <Button
-            href="/planificador"
+            href="/onboarding"
             variant="ghost"
             icon={<Icon name="arrow-right" className="h-4 w-4" />}
           >
-            Planificar con tus datos
+            Personalizar mis intereses
           </Button>
         </div>
       </div>

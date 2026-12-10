@@ -63,35 +63,24 @@ export function PostCard({ post }: { post: Post }) {
         </div>
       </div>
 
-      <footer className="flex items-center justify-between border-t border-outline-variant/60 px-4 py-2">
-        <button
-          type="button"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2 text-label-sm text-on-surface-variant hover:bg-surface-container-low hover:text-amber-vivid"
-        >
-          <Icon name="heart" className="h-4 w-4" />
-          {post.likes}
-        </button>
-        <button
-          type="button"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2 text-label-sm text-on-surface-variant hover:bg-surface-container-low"
-        >
-          <Icon name="comment" className="h-4 w-4" />
-          {post.comments}
-        </button>
-        <button
-          type="button"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2 text-label-sm text-on-surface-variant hover:bg-surface-container-low"
-        >
-          <Icon name="share" className="h-4 w-4" />
-          {post.shares}
-        </button>
-        <button
-          type="button"
-          aria-label="Guardar publicación"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-amber-vivid"
-        >
-          <Icon name="bookmark" className="h-4 w-4" />
-        </button>
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/60 px-4 py-2">
+        <div className="flex items-center gap-4 text-label-sm text-on-surface-variant">
+          <span className="inline-flex items-center gap-1">
+            <Icon name="heart" className="h-4 w-4" />
+            {post.likes}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Icon name="comment" className="h-4 w-4" />
+            {post.comments}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Icon name="share" className="h-4 w-4" />
+            {post.shares}
+          </span>
+        </div>
+        <span className="text-label-sm text-on-surface-variant">
+          Publicación
+        </span>
       </footer>
     </article>
   );

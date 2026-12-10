@@ -1,16 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { Icon } from "@/components/app/Icon";
 import { Button } from "@/components/ui/Button";
-import { AUTH_INTERESTS, ONBOARDING_STEPS } from "@/lib/rutivaData";
+import { createClient } from "@/lib/supabase/client";
+import { AUTH_INTERESTS } from "@/lib/rutivaData";
 
 export function OnboardingFlow() {
-  const [step, setStep] = useState(0);
-  const [name, setName] = useState("");
-  const [interests, setInterests] = useState<string[]>(["Cultura"]);
-  const [finished, setFinished] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [interests, setInterests] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isActive = true;
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!isActive) {
+        return;
+      }
+
+      setReady(true);
+
+      if (!session?.access_token) {
+        setUser(null);
+        return;
+      }
+
+      setUser(session.user);
+
+      const current = session.user.user_metadata?.intereses;
+      if (Array.isArray(current)) {
+        setInterests(
+          current.filter((item): item is string => typeof item === "string"),
+        );
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   function toggleInterest(interest: string) {
     setInterests((previous) =>
@@ -20,32 +55,82 @@ export function OnboardingFlow() {
     );
   }
 
-  function next() {
-    if (step < ONBOARDING_STEPS.length - 1) setStep(step + 1);
+  async function handleSave() {
+    if (interests.length === 0) {
+      setError("Selecciona al menos un interés para personalizar tu experiencia.");
+      return;
+    }
+
+    setSaving(true);
+    setError("");
+
+    const supabase = createClient();
+    const { error: updateError } = await supabase.auth.updateUser({
+      data: { intereses: interests },
+    });
+
+    setSaving(false);
+
+    if (updateError) {
+      setError(updateError.message || "No pudimos guardar tus intereses.");
+      return;
+    }
+
+    setSaved(true);
   }
 
-  function back() {
-    if (step > 0) setStep(step - 1);
+  if (!ready) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-surface px-4">
+        <p className="text-body-sm text-on-surface-variant">Cargando tu cuenta…</p>
+      </div>
+    );
   }
 
-  if (finished) {
+  if (!user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-8">
-        <div className="w-full max-w-md rounded-3xl border border-outline-variant/70 bg-white p-6 text-center shadow-sm sm:p-8">
+        <div className="w-full max-w-md rounded-3xl border border-outline-variant/70 bg-white p-8 text-center shadow-sm">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
+            <Icon name="user" className="h-7 w-7" />
+          </span>
+          <h1 className="mt-4 text-headline-md text-on-surface">
+            Inicia sesión para personalizar tu experiencia
+          </h1>
+          <p className="mt-2 text-body-sm text-on-surface-variant">
+            Tus intereses se guardan en tu cuenta y se usan para recomendarte
+            rutas y destinos. Crea una cuenta o inicia sesión para continuar.
+          </p>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <Button href="/auth">Iniciar sesión</Button>
+            <Button variant="outline" href="/explorar">
+              Explorar sin cuenta
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (saved) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-8">
+        <div className="w-full max-w-md rounded-3xl border border-outline-variant/70 bg-white p-8 text-center shadow-sm">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
             <Icon name="check" className="h-7 w-7" />
           </span>
-          <h1 className="mt-3 text-headline-md text-on-surface">
-            ¡Listo, {name.trim() || "viajero"}!
+          <h1 className="mt-4 text-headline-md text-on-surface">
+            ¡Intereses guardados!
           </h1>
-          <p className="mt-1 text-body-sm text-on-surface-variant">
-            Tu plan inicial está listo. Explora rutas, favoritos y negocios en
-            Piura.
+          <p className="mt-2 text-body-sm text-on-surface-variant">
+            Guardamos {interests.length}{" "}
+            {interests.length === 1 ? "interés" : "intereses"} en tu cuenta.
+            Ya podemos usarlas para recomendarte experiencias.
           </p>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Button href="/explorar">Explorar Piura</Button>
-            <Button href="/" variant="outline">
-              Volver al inicio
+            <Button href="/perfil" variant="outline">
+              Ver mi perfil
             </Button>
           </div>
         </div>
@@ -63,10 +148,10 @@ export function OnboardingFlow() {
           <span className="font-display text-2xl">Rutiva</span>
         </Link>
         <Link
-          href="/auth"
+          href="/"
           className="inline-flex min-h-11 items-center text-label-sm font-semibold text-tertiary underline"
         >
-          Volver a inicio de sesión
+          Volver al inicio
         </Link>
       </header>
 
@@ -74,166 +159,79 @@ export function OnboardingFlow() {
         <div className="w-full max-w-2xl">
           <div className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-8">
             <p className="text-label-sm font-semibold uppercase tracking-[0.18em] text-tertiary">
-                Paso {step + 1} de {ONBOARDING_STEPS.length}
-              </p>
+              Personalización · 1 de 1
+            </p>
 
-            <ol className="mt-4 grid grid-cols-3 gap-2">
-              {ONBOARDING_STEPS.map((item, index) => {
-                const active = index === step;
-                const complete = index < step;
+            <h1 className="mt-3 text-headline-md text-on-surface">
+              Elige tus intereses
+            </h1>
+            <p className="mt-1 text-body-sm text-on-surface-variant">
+              Selecciona una o más categorías para personalizar tus
+              recomendaciones. Esto se guarda en tu cuenta.
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {AUTH_INTERESTS.map((interest) => {
+                const active = interests.includes(interest);
                 return (
-                  <li
-                    key={item.number}
-                    className={`flex items-center gap-2 text-xs ${
-                      active || complete
-                        ? "font-semibold text-on-surface"
-                        : "text-on-surface-variant"
+                  <button
+                    key={interest}
+                    type="button"
+                    onClick={() => toggleInterest(interest)}
+                    aria-pressed={active}
+                    className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
+                      active
+                        ? "border-amber-vivid bg-amber-vivid text-forest-deep"
+                        : "border-outline-variant bg-white text-on-surface-variant hover:border-amber-vivid hover:text-on-surface"
                     }`}
                   >
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        complete
-                          ? "bg-tertiary text-white"
-                          : active
-                            ? "bg-amber-vivid text-forest-deep"
-                            : "bg-surface-container-low text-on-surface-variant"
-                      }`}
-                    >
-                      {complete ? (
-                        <Icon name="check" className="h-3.5 w-3.5" />
-                      ) : (
-                        item.number
-                      )}
-                    </span>
-                    <span className="hidden sm:inline">{item.title}</span>
-                  </li>
+                    {interest}
+                  </button>
                 );
               })}
-            </ol>
+            </div>
 
-            <div className="mt-6">
-              {step === 0 ? (
-                <>
-                  <h2 className="text-headline-md text-on-surface">
-                    Crea tu perfil
-                  </h2>
-                  <p className="mt-1 text-body-sm text-on-surface-variant">
-                    Usa un nombre con el que quieras que te reconozcan.
-                  </p>
-                  <label
-                    htmlFor="onboarding-name"
-                    className="mt-4 block text-label-sm font-semibold text-on-surface"
-                  >
-                    Nombre
-                  </label>
-                  <input
-                    id="onboarding-name"
-                    type="text"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    placeholder="Tu nombre"
-                    autoFocus
-                    className="mt-1 w-full rounded-xl border border-outline-variant bg-white px-3 py-2.5 text-base text-on-surface placeholder:text-on-surface-variant/60 focus:border-amber-vivid focus:outline-none focus:ring-2 focus:ring-amber-vivid/30"
-                  />
-                  <p className="mt-1 text-label-sm text-on-surface-variant">
-                    {name.trim()
-                      ? "Listo para continuar."
-                      : "Escribe tu nombre para habilitar Siguiente."}
-                  </p>
-                </>
-              ) : null}
-
-              {step === 1 ? (
-                <>
-                  <h2 className="text-headline-md text-on-surface">
-                    Elige tus intereses
-                  </h2>
-                  <p className="mt-1 text-body-sm text-on-surface-variant">
-                    Selecciona una o más categorías para personalizar tus
-                    recomendaciones.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {AUTH_INTERESTS.map((interest) => {
-                      const active = interests.includes(interest);
-                      return (
-                        <button
-                          key={interest}
-                          type="button"
-                          onClick={() => toggleInterest(interest)}
-                          aria-pressed={active}
-                          className={`min-h-11 rounded-full border px-3 text-sm font-semibold transition ${
-                            active
-                              ? "border-amber-vivid bg-amber-vivid text-forest-deep"
-                              : "border-outline-variant bg-white text-on-surface-variant hover:border-amber-vivid hover:text-on-surface"
-                          }`}
-                        >
-                          {interest}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-2 text-label-sm text-on-surface-variant">
-                    {interests.length} intereses seleccionados.
-                  </p>
-                </>
-              ) : null}
-
-              {step === 2 ? (
-                <>
-                  <h2 className="text-headline-md text-on-surface">
-                    Listo para explorar
-                  </h2>
-                  <p className="mt-1 text-body-sm text-on-surface-variant">
-                    Revisa tu plan inicial antes de continuar.
-                  </p>
-                  <div className="mt-4 rounded-2xl bg-surface-container-low p-4">
-                    <p className="text-label-sm font-semibold text-tertiary">
-                      Tu perfil
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-on-surface">
-                      {name.trim() || "Viajero"}
-                    </p>
-                    <p className="mt-2 text-label-sm text-on-surface-variant">
-                      Intereses: {interests.join(", ")}
-                    </p>
-                    <p className="mt-2 text-label-sm text-on-surface-variant">
-                      Plan inicial: Aventura Cultural en Catacaos · 4 h ·
-                      S/ 90 aprox.
-                    </p>
-                  </div>
-                </>
+            <div className="mt-4 flex flex-col gap-1">
+              <p className="text-label-sm text-on-surface-variant">
+                {interests.length}{" "}
+                {interests.length === 1 ? "interés seleccionado" : "intereses seleccionados"}
+              </p>
+              {user.email ? (
+                <p className="text-label-sm text-on-surface-variant">
+                  Cuenta: {user.email}
+                </p>
               ) : null}
             </div>
 
+            {error ? (
+              <p className="mt-3 rounded-xl bg-error/10 p-3 text-sm font-medium text-error" role="alert">
+                {error}
+              </p>
+            ) : null}
+
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              {step > 0 ? (
-                <Button type="button" variant="outline" onClick={back}>
-                  Volver
-                </Button>
-              ) : null}
-              {step < ONBOARDING_STEPS.length - 1 ? (
-                <Button
-                  type="button"
-                  onClick={next}
-                  disabled={step === 0 && name.trim().length === 0}
-                  icon={<Icon name="arrow-right" className="h-4 w-4" />}
-                >
-                  Siguiente
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  onClick={() => setFinished(true)}
-                  icon={<Icon name="check" className="h-4 w-4" />}
-                >
-                  Finalizar
-                </Button>
-              )}
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setInterests([])}
+                disabled={saving}
+              >
+                Limpiar
+              </Button>
+              <Button
+                type="button"
+                onClick={handleSave}
+                disabled={saving || interests.length === 0}
+                icon={<Icon name="check" className="h-4 w-4" />}
+              >
+                {saving ? "Guardando…" : "Guardar intereses"}
+              </Button>
             </div>
           </div>
 
           <p className="mt-3 text-center text-xs text-on-surface-variant">
-            Demo; no se guardan datos reales.
+            Solo tu cuenta puede ver estos datos. Puedes cambiarlos cuando quieras
+            desde tu perfil.
           </p>
         </div>
       </main>

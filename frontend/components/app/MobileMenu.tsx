@@ -76,20 +76,6 @@ export function MobileMenu() {
               <NavLink href="/comunidad" label="Comunidad" icon="community" />
               <NavLink href="/perfil" label="Perfil" icon="user" />
             </nav>
-
-            <div className="mt-auto rounded-2xl bg-white/10 p-4">
-              <p className="text-label-lg">Modo Motero</p>
-              <p className="mt-1 text-xs leading-5 text-on-primary-container">
-                Rutas y paradas para tu aventura
-              </p>
-              <Link
-                href="/planificador"
-                onClick={() => setOpen(false)}
-                className="mt-3 flex h-11 w-full items-center justify-center rounded-full bg-amber-vivid text-xs font-semibold text-forest-deep"
-              >
-                Activar →
-              </Link>
-            </div>
           </div>
         </div>
       ) : null}
