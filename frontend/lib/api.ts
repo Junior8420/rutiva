@@ -18,10 +18,17 @@ import {
   type Sticker,
 } from "./rutivaData";
 
+// Contrato de URL:
+// - Cliente (navegador): SIEMPRE `/api` (el proxy de next.config evita CORS).
+//   Nunca uses NEXT_PUBLIC_API_URL con localhost:4000 — rompería el proxy.
+// - Servidor (SSR): `API_INTERNAL_URL` (URL interna del backend). Fallback a
+//   http://127.0.0.1:4000/api solo para desarrollo local.
 const API_BASE_URL = (
   typeof window === "undefined"
-    ? process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api"
-    : process.env.NEXT_PUBLIC_API_URL ?? "/api"
+    ? process.env.API_INTERNAL_URL ??
+      process.env.NEXT_PUBLIC_API_URL ??
+      "http://127.0.0.1:4000/api"
+    : "/api"
 ).replace(/\/$/, "");
 
 export class ApiRequestError extends Error {
@@ -63,6 +70,12 @@ async function getJson<T>(path: string): Promise<T | null> {
       throw error;
     }
 
+    // Fallo de red/timeout: devolvemos el fallback mock, pero dejamos huella
+    // en consola para que el despliegue no enmascare un backend caído.
+    console.error(
+      `[api] fallback a datos de ejemplo para ${path}:`,
+      error instanceof Error ? error.message : error
+    );
     return null;
   }
 }

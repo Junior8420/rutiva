@@ -9,25 +9,32 @@ const router = Router();
 
 const createFavoriteSchema = z.object({
   type: z.enum(["destino", "ruta", "negocio", "album"]),
-  title: z.string().min(1),
-  detail: z.string().min(1),
-  location: z.string().min(1),
-  image: z.string().min(1),
-  alt: z.string().min(1),
-  meta: z.string().min(1),
+  title: z.string().min(1).max(200),
+  detail: z.string().min(1).max(500),
+  location: z.string().min(1).max(200),
+  image: z.string().min(1).max(500),
+  alt: z.string().min(1).max(300),
+  meta: z.string().min(1).max(200),
   rating: z.number().min(0).max(5).optional(),
   reviews: z.number().int().min(0).optional(),
-  addedAt: z.number().int().optional(),
-  href: z.string().min(1),
+  // Solo rutas internas de la app: evita javascript:/data:/enlaces externos
+  // inyectados desde la lista compartida (XSS almacenado / phishing).
+  href: z
+    .string()
+    .min(1)
+    .max(500)
+    .refine((value) => value.startsWith("/") && !value.startsWith("//"), {
+      message: "href debe ser una ruta interna que empiece por /",
+    }),
 });
 
 const idParamsSchema = z.object({
-  id: z.string().min(1),
+  id: z.string().min(1).max(100),
 });
 
 function getUserId(req: { headers: Record<string, unknown> }): string {
   const header = req.headers["x-user-id"];
-  return typeof header === "string" && header.length > 0
+  return typeof header === "string" && header.length > 0 && header.length <= 100
     ? header
     : "anonymous";
 }
@@ -46,7 +53,8 @@ router.post(
     const favorite = parseWith(createFavoriteSchema, req.body);
     const created = await favoritesRepository.create(userId, {
       ...favorite,
-      addedAt: favorite.addedAt ?? Date.now(),
+      // Server-authoritative: el cliente no define el orden temporal.
+      addedAt: Date.now(),
     });
 
     res.status(201).json(created);

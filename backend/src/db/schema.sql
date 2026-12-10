@@ -96,10 +96,11 @@ create table if not exists favorites (
   meta text not null,
   rating numeric,
   reviews int,
-  added_at int not null,
+  added_at bigint not null,
   href text not null,
   created_at timestamptz not null default now()
 );
 
 create index if not exists favorites_user_id_idx on favorites(user_id);
-create unique index if not exists favorites_user_title_key on favorites(user_id, title);
+drop index if exists favorites_user_title_key;
+create unique index if not exists favorites_user_type_title_key on favorites(user_id, type, title);

@@ -49,11 +49,14 @@ export default function FavoritosPage() {
       <div className="rounded-2xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-label-lg text-on-surface">Datos de ejemplo</p>
+            <p className="text-label-lg text-on-surface">
+              Datos de demostración compartidos
+            </p>
             <p className="mt-1 text-body-sm text-on-surface-variant">
-              Esta lista es un ejemplo interactivo. Los precios, horarios y
-              disponibilidad son estimaciones o datos mock; no corresponden a
-              reservas reales.
+              Esta lista se sirve desde la base de datos para el usuario
+              invitado compartido entre todos los visitantes del modo demo.
+              Los precios, horarios y disponibilidad son estimaciones; la
+              autenticación individual llega en una próxima fase.
             </p>
           </div>
           <Button

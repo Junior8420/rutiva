@@ -191,7 +191,7 @@ async function upsertFavorites(pool: Pool) {
       `insert into favorites
         (user_id, type, title, detail, location, image, alt, meta, rating, reviews, added_at, href)
        values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-       on conflict (user_id, title) do update set
+       on conflict (user_id, type, title) do update set
          type = excluded.type,
          detail = excluded.detail,
          location = excluded.location,

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { FAVORITES, type Favorite } from "../data/favorites.js";
+import { ApiError } from "../lib/errors.js";
 import { getPool, hasDatabase } from "../lib/db.js";
 
 type FavoriteRow = {
@@ -14,7 +15,7 @@ type FavoriteRow = {
   meta: string;
   rating: string | number | null;
   reviews: number | null;
-  added_at: number;
+  added_at: number | string;
   href: string;
 };
 
@@ -45,7 +46,7 @@ function mapFavorite(row: FavoriteRow): Favorite {
     meta: row.meta,
     rating: row.rating === null ? undefined : Number(row.rating),
     reviews: row.reviews ?? undefined,
-    addedAt: row.added_at,
+    addedAt: Number(row.added_at),
     href: row.href,
   };
 }
@@ -76,6 +77,13 @@ export const favoritesRepository = {
     favorite: Omit<Favorite, "id">
   ): Promise<Favorite> {
     if (!hasDatabase()) {
+      if (process.env.NODE_ENV === "production") {
+        throw new ApiError(
+          503,
+          "STORAGE_UNAVAILABLE",
+          "Base de datos no disponible; escritura deshabilitada"
+        );
+      }
       const id = randomUUID();
       const stored = toStored({ ...favorite, id }, userId);
       memoryFavorites.set(key(userId, id), stored);
@@ -109,6 +117,13 @@ export const favoritesRepository = {
 
   async remove(userId: string, id: string): Promise<boolean> {
     if (!hasDatabase()) {
+      if (process.env.NODE_ENV === "production") {
+        throw new ApiError(
+          503,
+          "STORAGE_UNAVAILABLE",
+          "Base de datos no disponible; escritura deshabilitada"
+        );
+      }
       return memoryFavorites.delete(key(userId, id));
     }
 

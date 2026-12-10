@@ -12,6 +12,10 @@ export function getPool(): Pool {
     pool = new Pool({
       connectionString: process.env.DATABASE_URL,
       ssl: { rejectUnauthorized: false },
+      // Topes explícitos: sin esto, una consulta colgada bloquea al pool para siempre.
+      max: 10,
+      connectionTimeoutMillis: 10_000,
+      statement_timeout: 10_000,
     });
   }
 

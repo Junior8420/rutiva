@@ -14,6 +14,21 @@ export const app = express();
 
 const allowedOrigin = process.env.CORS_ORIGIN;
 
+// Fail-fast en producción: sin allowlist de CORS ni base de datos explícita,
+// el API no arranca (evita CORS abierto y modo mock silencioso en despliegues).
+if (process.env.NODE_ENV === "production") {
+  if (!allowedOrigin) {
+    throw new Error(
+      "CORS_ORIGIN es obligatorio en producción (allowlist de orígenes)"
+    );
+  }
+  if (!process.env.DATABASE_URL) {
+    throw new Error(
+      "DATABASE_URL es obligatorio en producción (no se admite modo memoria)"
+    );
+  }
+}
+
 app.use(helmet());
 app.use(cors(allowedOrigin ? { origin: allowedOrigin } : undefined));
 app.use(express.json());
@@ -61,6 +76,53 @@ app.use(
         },
       });
       return;
+    }
+
+    // Body-parser: JSON malformado → 400; cuerpo demasiado grande → 413.
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "type" in error &&
+      typeof (error as { type?: string }).type === "string"
+    ) {
+      const type = (error as { type: string }).type;
+      if (type === "entity.parse.failed") {
+        res.status(400).json({
+          error: { code: "BAD_REQUEST", message: "JSON inválido" },
+        });
+        return;
+      }
+      if (type === "entity.too.large") {
+        res.status(413).json({
+          error: { code: "PAYLOAD_TOO_LARGE", message: "Cuerpo demasiado grande" },
+        });
+        return;
+      }
+    }
+
+    // Códigos de PostgreSQL → respuestas HTTP con sentido.
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      typeof (error as { code?: string }).code === "string"
+    ) {
+      const pgCode = (error as { code: string }).code;
+      const pgMappings: Record<string, { status: number; code: string; message: string }> = {
+        "23505": { status: 409, code: "CONFLICT", message: "El recurso ya existe" },
+        "23503": { status: 409, code: "CONFLICT", message: "Referencia inválida" },
+        "23514": { status: 400, code: "VALIDATION", message: "Datos fuera de rango" },
+        "22003": { status: 400, code: "VALIDATION", message: "Valor numérico fuera de rango" },
+        "22001": { status: 400, code: "VALIDATION", message: "Valor demasiado largo" },
+        "22P02": { status: 400, code: "VALIDATION", message: "Formato inválido" },
+      };
+      const mapped = pgMappings[pgCode];
+      if (mapped) {
+        res.status(mapped.status).json({
+          error: { code: mapped.code, message: mapped.message },
+        });
+        return;
+      }
     }
 
     console.error(error);
