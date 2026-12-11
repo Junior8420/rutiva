@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { Icon } from "@/components/app/Icon";
 import { Button } from "@/components/ui/Button";
@@ -57,6 +57,19 @@ export function AuthScreen() {
   const [loading, setLoading] = useState(false);
   const [verificationSent, setVerificationSent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const nextTarget = useRef("/");
+
+  useEffect(() => {
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next && next.startsWith("/") && !next.startsWith("//")) {
+      nextTarget.current = next;
+    }
+  }, []);
+
+  function redirectAfterAuth() {
+    router.replace(nextTarget.current);
+    router.refresh();
+  }
 
   useEffect(() => {
     let isActive = true;
@@ -141,8 +154,7 @@ export function AuthScreen() {
       }
 
       setUser(data.session?.user ?? null);
-      router.replace("/");
-      router.refresh();
+      redirectAfterAuth();
       return;
     }
 
@@ -166,8 +178,7 @@ export function AuthScreen() {
 
     if (data.session) {
       setUser(data.session.user);
-      router.replace("/");
-      router.refresh();
+      redirectAfterAuth();
       return;
     }
 
@@ -642,8 +653,12 @@ export function AuthScreen() {
                   </button>
                 )}
                 <div className="flex flex-wrap gap-4">
-                  <span className="inline-flex min-h-11 items-center">Privacidad</span>
-                  <span className="inline-flex min-h-11 items-center">Términos</span>
+                  <Link href="/privacidad" className="inline-flex min-h-11 items-center underline">
+                    Privacidad
+                  </Link>
+                  <Link href="/terminos" className="inline-flex min-h-11 items-center underline">
+                    Términos
+                  </Link>
                 </div>
               </div>
 

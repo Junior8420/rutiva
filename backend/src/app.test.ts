@@ -125,6 +125,29 @@ describe("Rutiva backend", () => {
     assert.ok(res.body.length > 0);
   });
 
+  it("POST /api/content/posts requiere token y crea publicación", async () => {
+    const noToken = await request(app)
+      .post("/api/content/posts")
+      .send({ text: "Sin token" });
+
+    assert.equal(noToken.status, 401);
+
+    const res = await request(app)
+      .post("/api/content/posts")
+      .set("Authorization", bearer(TEST_USER))
+      .send({ text: "Publicación de prueba desde el test", tags: ["qa"] });
+
+    assert.equal(res.status, 201);
+    assert.equal(res.body.text, "Publicación de prueba desde el test");
+    assert.equal(res.body.kind, "comunidad");
+    assert.equal(res.body.userId, TEST_USER);
+    assert.equal(res.body.author, "Viajero");
+
+    const list = await request(app).get("/api/content/posts");
+    assert.equal(list.status, 200);
+    assert.ok(list.body.some((post: { id: string }) => post.id === res.body.id));
+  });
+
   it("GET /api/routes devuelve rutas", async () => {
     const res = await request(app).get("/api/routes");
 

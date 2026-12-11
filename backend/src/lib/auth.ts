@@ -183,6 +183,7 @@ export function createAuthMiddleware(verifyToken: VerifyToken = verifySupabaseTo
 
     try {
       const payload = await verifyToken(token);
+      req.user = payload;
       req.userId = payload.sub;
       next();
     } catch (error) {
@@ -227,6 +228,8 @@ declare global {
   namespace Express {
     interface Request {
       userId?: string;
+      /** Payload JWT completo (para metadatos del autor, p. ej. user_metadata). */
+      user?: JWTPayload;
     }
   }
 }

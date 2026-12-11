@@ -4,7 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import destinationsRouter from "./routes/destinations.js";
 import businessesRouter from "./routes/businesses.js";
-import contentRouter from "./routes/content.js";
+import { createContentRouter } from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
 import businessLeadsRouter from "./routes/business-leads.js";
 import { createFavoritesRouter } from "./routes/favorites.js";
@@ -76,7 +76,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/destinations", destinationsRouter);
 app.use("/api/businesses", businessesRouter);
-app.use("/api/content", contentRouter);
+app.use("/api/content", createContentRouter(auth.requireAuth));
 app.use("/api/routes", routesRouter);
 app.use("/api/business-leads", businessLeadsRouter);
 app.use("/api/favorites", createFavoritesRouter({ requireAuth: auth.requireAuth }));

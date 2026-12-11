@@ -60,6 +60,7 @@ create index if not exists business_leads_created_at_idx on business_leads(creat
 
 create table if not exists content_posts (
   id text primary key,
+  user_id text,
   author text not null,
   handle text not null,
   avatar_tone int not null default 0,
@@ -96,6 +97,10 @@ create table if not exists content_stickers (
   category text not null,
   created_at timestamptz not null default now()
 );
+
+-- Migración idempotente para bases ya creadas antes de tener autores.
+alter table content_posts add column if not exists user_id text;
+create index if not exists content_posts_user_id_idx on content_posts(user_id);
 
 create table if not exists favorites (
   id uuid primary key default uuid_generate_v4(),

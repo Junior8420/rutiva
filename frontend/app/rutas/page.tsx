@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RouteExplorer } from "@/components/modules/RouteExplorer";
 import { createClient } from "@/lib/supabase/server";
-import { ApiRequestError, getFavorites } from "@/lib/api";
-import { ROUTE_DETAIL, ROUTES } from "@/lib/rutivaData";
+import { ApiRequestError, getFavorites, getRoutesWithDetails } from "@/lib/api";
 
 type Favorite = Awaited<ReturnType<typeof getFavorites>>[number];
 
@@ -36,9 +35,13 @@ export default async function RutasPage() {
     }
   }
 
-  // Misma fuente que el home: ROUTES/ROUTE_DETAIL de lib/rutivaData.ts.
-  const routes = ROUTES;
-  const routeDetails = ROUTE_DETAIL;
+  // Rutas y paradas salen del backend (Supabase). En desarrollo, si el
+  // backend no responde, el cliente de API usa el seed local.
+  const routesWithDetails = await getRoutesWithDetails();
+  const routes = routesWithDetails.map((entry) => entry.route);
+  const routeDetails = Object.fromEntries(
+    routesWithDetails.map((entry) => [entry.route.slug, entry.detail])
+  );
   const showAuthPrompt = !session?.access_token || favoritesUnauthorized;
   const favoriteBySlug = Object.fromEntries(
     favorites

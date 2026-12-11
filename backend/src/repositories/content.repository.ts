@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import {
   ALBUMS,
   POSTS,
@@ -6,10 +7,20 @@ import {
   type Post,
   type Sticker,
 } from "../data/rutivaData.js";
+import { ApiError } from "../lib/errors.js";
 import { getPool, hasDatabase } from "../lib/db.js";
+
+type CreatePostInput = {
+  text: string;
+  location?: string;
+  tags?: string[];
+  authorName?: string;
+  authorHandle?: string;
+};
 
 type PostRow = {
   id: string;
+  user_id: string | null;
   author: string;
   handle: string;
   avatar_tone: number;
@@ -47,6 +58,7 @@ type StickerRow = {
 function mapPost(row: PostRow): Post {
   return {
     id: row.id,
+    userId: row.user_id ?? undefined,
     author: row.author,
     handle: row.handle,
     avatarTone: row.avatar_tone,
@@ -86,15 +98,18 @@ function mapSticker(row: StickerRow): Sticker {
   };
 }
 
+// Publicaciones nuevas en memoria cuando no hay BD (solo desarrollo/tests).
+const memoryPosts: Post[] = [];
+
 export const contentRepository = {
   async listPosts(): Promise<Post[]> {
     if (!hasDatabase()) {
-      return POSTS;
+      return [...POSTS, ...memoryPosts];
     }
 
     const pool = getPool();
     const result = await pool.query<PostRow>(
-      "select * from content_posts order by pinned desc, created_at asc"
+      "select * from content_posts order by pinned desc, created_at desc"
     );
 
     return result.rows.map(mapPost);
@@ -124,5 +139,64 @@ export const contentRepository = {
     );
 
     return result.rows.map(mapSticker);
+  },
+
+  async createPost(userId: string, input: CreatePostInput): Promise<Post> {
+    const handleRaw = (
+      input.authorHandle ?? "viajero"
+    )
+      .replace(/^@/, "")
+      .replace(/[^a-zA-Z0-9_]/g, "")
+      .slice(0, 30);
+    const handle = `@${handleRaw || "viajero"}`;
+    const author = input.authorName?.trim().slice(0, 80) || "Viajero";
+
+    const base: Post = {
+      id: randomUUID(),
+      userId,
+      author,
+      handle,
+      avatarTone: 0,
+      text: input.text,
+      location: input.location,
+      time: "Ahora",
+      likes: 0,
+      comments: 0,
+      shares: 0,
+      tags: input.tags ?? [],
+      kind: "comunidad",
+      pinned: false,
+    };
+
+    if (!hasDatabase()) {
+      if (process.env.NODE_ENV === "production") {
+        throw new ApiError(
+          503,
+          "STORAGE_UNAVAILABLE",
+          "Base de datos no disponible; publicación deshabilitada"
+        );
+      }
+      memoryPosts.push(base);
+      return base;
+    }
+
+    const pool = getPool();
+    const result = await pool.query<PostRow>(
+      `insert into content_posts
+        (id, user_id, author, handle, avatar_tone, image, image_alt, body, location, time, likes, comments, shares, tags, kind, pinned)
+       values ($1, $2, $3, $4, 0, null, null, $5, $6, 'Ahora', 0, 0, 0, $7, 'comunidad', false)
+       returning *`,
+      [
+        base.id,
+        userId,
+        author,
+        handle,
+        input.text,
+        input.location ?? null,
+        input.tags ?? [],
+      ]
+    );
+
+    return mapPost(result.rows[0]);
   },
 };

@@ -82,6 +82,7 @@ export interface DestinationDetail {
 
 export interface Post {
   id: string;
+  userId?: string;
   author: string;
   handle: string;
   avatarTone: number;

@@ -21,15 +21,23 @@ import {
 // Contrato de URL:
 // - Cliente (navegador): SIEMPRE `/api` (el proxy de next.config evita CORS).
 //   Nunca uses NEXT_PUBLIC_API_URL con localhost:4000 — rompería el proxy.
-// - Servidor (SSR): `API_INTERNAL_URL` (URL interna del backend). Fallback a
-//   http://127.0.0.1:4000/api solo para desarrollo local.
+// - Servidor (SSR): `API_INTERNAL_URL`, obligatoria en producción. No hay
+//   fallback a localhost en despliegues: un backend caído debe fallar, no
+//   servir datos de ejemplo como si reales.
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+
 const API_BASE_URL = (
   typeof window === "undefined"
     ? process.env.API_INTERNAL_URL ??
-      process.env.NEXT_PUBLIC_API_URL ??
-      "http://127.0.0.1:4000/api"
+      (IS_PRODUCTION ? "" : process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api")
     : "/api"
 ).replace(/\/$/, "");
+
+if (IS_PRODUCTION && typeof window === "undefined" && !process.env.API_INTERNAL_URL) {
+  throw new Error(
+    "API_INTERNAL_URL es obligatoria en producción: sin ella el SSR no puede hablar con el backend."
+  );
+}
 
 export class ApiRequestError extends Error {
   status?: number;
@@ -90,8 +98,11 @@ async function getJson<T>(path: string): Promise<T | null> {
       throw error;
     }
 
-    // Fallo de red/timeout: devolvemos el fallback mock, pero dejamos huella
-    // en consola para que el despliegue no enmascare un backend caído.
+    if (IS_PRODUCTION) {
+      throw new ApiRequestError("No se pudo conectar con el servidor", 0);
+    }
+
+    // Fallo de red/timeout en desarrollo: fallback explícito y visible en consola.
     console.error(
       `[api] fallback a datos de ejemplo para ${path}:`,
       error instanceof Error ? error.message : error
@@ -100,11 +111,22 @@ async function getJson<T>(path: string): Promise<T | null> {
   }
 }
 
+/** Falla en producción aunque el backend responda 404 a una lista. */
+async function getRequired<T>(path: string): Promise<T> {
+  const data = await getJson<T>(path);
+  if (data === null) {
+    throw new ApiRequestError("Recurso no encontrado", 404);
+  }
+  return data;
+}
+
 export async function getDestinations(): Promise<Destination[]> {
   try {
-    const data = await getJson<Destination[]>("/destinations");
-    return data ?? DESTINOS;
-  } catch {
+    return await getRequired<Destination[]>("/destinations");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return DESTINOS;
   }
 }
@@ -121,7 +143,11 @@ export async function getDestinationBySlug(
     }
 
     return null;
-  } catch {
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
+
     const destination = DESTINOS.find((item) => item.slug === slug);
     if (!destination) {
       return null;
@@ -136,9 +162,11 @@ export async function getDestinationBySlug(
 
 export async function getBusinesses(): Promise<Business[]> {
   try {
-    const data = await getJson<Business[]>("/businesses");
-    return data ?? BUSINESSES;
-  } catch {
+    return await getRequired<Business[]>("/businesses");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return BUSINESSES;
   }
 }
@@ -153,34 +181,43 @@ export async function getBusinessBySlug(
     }
 
     return null;
-  } catch {
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return BUSINESSES.find((item) => item.slug === slug) ?? null;
   }
 }
 
 export async function getPosts(): Promise<Post[]> {
   try {
-    const data = await getJson<Post[]>("/content/posts");
-    return data ?? POSTS;
-  } catch {
+    return await getRequired<Post[]>("/content/posts");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return POSTS;
   }
 }
 
 export async function getAlbums(): Promise<Album[]> {
   try {
-    const data = await getJson<Album[]>("/content/albums");
-    return data ?? ALBUMS;
-  } catch {
+    return await getRequired<Album[]>("/content/albums");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return ALBUMS;
   }
 }
 
 export async function getStickers(): Promise<Sticker[]> {
   try {
-    const data = await getJson<Sticker[]>("/content/stickers");
-    return data ?? STICKERS;
-  } catch {
+    return await getRequired<Sticker[]>("/content/stickers");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return STICKERS;
   }
 }
@@ -192,9 +229,11 @@ export type RouteWithDetail = {
 
 export async function getRoutes(): Promise<Route[]> {
   try {
-    const data = await getJson<Route[]>("/routes");
-    return data ?? ROUTES;
-  } catch {
+    return await getRequired<Route[]>("/routes");
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
     return ROUTES;
   }
 }
@@ -205,7 +244,11 @@ export async function getRouteBySlug(
   try {
     const data = await getJson<RouteWithDetail>(`/routes/${slug}`);
     return data;
-  } catch {
+  } catch (error) {
+    if (IS_PRODUCTION) {
+      throw error;
+    }
+
     const route = ROUTES.find((item) => item.slug === slug);
     if (!route) {
       return null;
@@ -335,4 +378,45 @@ export async function deleteFavorite(
   }
 
   return true;
+}
+
+export type CreatePostInput = {
+  text: string;
+  location?: string;
+  tags?: string[];
+};
+
+export async function createPost(
+  input: CreatePostInput,
+  accessToken: string,
+): Promise<Post> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/content/posts`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...authorizationHeaders(token),
+      },
+      body: JSON.stringify(input),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new ApiRequestError("No se pudo publicar", 0);
+  }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  if (!response.ok) {
+    throw new ApiRequestError("No se pudo publicar", response.status);
+  }
+
+  return (await response.json()) as Post;
 }

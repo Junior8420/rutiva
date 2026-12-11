@@ -18,9 +18,42 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Rutiva — Explora, descubre y comparte",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://rutiva.vercel.app"
+  ),
+  title: {
+    default: "Rutiva — Explora, descubre y comparte",
+    template: "%s · Rutiva",
+  },
   description:
     "Página web para descubrir destinos del Perú, planificar recorridos y compartir experiencias de viaje. Piloto en Piura.",
+  openGraph: {
+    type: "website",
+    siteName: "Rutiva",
+    locale: "es_PE",
+    title: "Rutiva — Explora, descubre y comparte",
+    description:
+      "Descubre destinos, arma rutas y comparte experiencias en Piura, Perú.",
+    url: "/",
+    images: [
+      {
+        url: "/images/rutiva/hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Rutiva, piloto de viajes en Piura",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rutiva — Explora, descubre y comparte",
+    description:
+      "Descubre destinos, arma rutas y comparte experiencias en Piura, Perú.",
+    images: ["/images/rutiva/hero.jpg"],
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
