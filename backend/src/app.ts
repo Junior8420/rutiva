@@ -1,7 +1,19 @@
-import express, { type Express } from "express";
+import express, { type Express, type RequestHandler } from "express";
 import cors from "cors";
-import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import helmetImport from "helmet";
+import rateLimitImport from "express-rate-limit";
+
+// @vercel/node chequea tipos con resolución CJS sin esModuleInterop: los tipos
+// de helmet y express-rate-limit quedan como namespace no llamable (TS2349)
+// aunque tsc con NodeNext los resuelve bien. Normalizamos a RequestHandler
+// para que ambos resolutores compilen el mismo código.
+const helmet = helmetImport as unknown as () => RequestHandler;
+const rateLimit = rateLimitImport as unknown as (options: {
+  windowMs: number;
+  limit: number;
+  standardHeaders: boolean;
+  legacyHeaders: boolean;
+}) => RequestHandler;
 import destinationsRouter from "./routes/destinations.js";
 import businessesRouter from "./routes/businesses.js";
 import { createContentRouter } from "./routes/content.js";
