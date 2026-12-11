@@ -80,7 +80,15 @@ export default async function DestinoPage({
   };
   const category = CATEGORY_META[destination.category];
   const gallery = detail.gallery.length > 0 ? detail.gallery : [destination.image];
-  const related = destinations.filter((item) => item.slug !== destination.slug).slice(0, 3);
+  // "Cercanos": misma categoría primero, luego el resto (comparables entre sí).
+  const related = [
+    ...destinations.filter(
+      (item) => item.slug !== destination.slug && item.category === destination.category,
+    ),
+    ...destinations.filter(
+      (item) => item.slug !== destination.slug && item.category !== destination.category,
+    ),
+  ].slice(0, 3);
 
   return (
     <div className="flex flex-col gap-4">
@@ -107,31 +115,46 @@ export default async function DestinoPage({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:row-span-2">
+          {gallery.length === 1 ? (
+            // Una sola imagen: héroe a todo el ancho (evita media grilla vacía).
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
               <Image
                 src={gallery[0]}
                 alt={destination.alt}
                 fill
+                priority
                 sizes="(min-width:1024px) 66vw, 100vw"
                 className="object-cover"
               />
             </div>
-            {gallery.slice(1, 3).map((src, index) => (
-              <div
-                key={`${src}-${index}`}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl"
-              >
+          ) : (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:row-span-2">
                 <Image
-                  src={src}
-                  alt={`${destination.name} · vista ${index + 2}`}
+                  src={gallery[0]}
+                  alt={destination.alt}
                   fill
-                  sizes="(min-width:1024px) 33vw, 50vw"
+                  priority
+                  sizes="(min-width:1024px) 66vw, 100vw"
                   className="object-cover"
                 />
               </div>
-            ))}
-          </div>
+              {gallery.slice(1, 3).map((src, index) => (
+                <div
+                  key={`${src}-${index}`}
+                  className="relative aspect-[4/3] overflow-hidden rounded-2xl"
+                >
+                  <Image
+                    src={src}
+                    alt={`${destination.name} · vista ${index + 2}`}
+                    fill
+                    sizes="(min-width:1024px) 33vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4 lg:col-span-4">
@@ -208,34 +231,36 @@ export default async function DestinoPage({
         </aside>
       </div>
 
-      <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
-        <SectionHeader
-          title="Itinerario sugerido"
-          description="Una propuesta flexible para organizar tu visita."
-          icon="route"
-          actionLabel="Ver rutas"
-          href={`/rutas?destino=${destination.slug}`}
-        />
-        <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {detail.stops.map((stop, index) => (
-            <li
-              key={`${stop.time}-${stop.name}`}
-              className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tertiary-container text-label-sm font-semibold text-on-tertiary-container">
-                  {index + 1}
-                </span>
-                <span className="text-label-sm font-semibold text-on-surface-variant">{stop.time}</span>
-              </div>
-              <p className="mt-2 text-title-md text-on-surface">{stop.name}</p>
-              {stop.note ? (
-                <p className="mt-1 text-body-sm text-on-surface-variant">{stop.note}</p>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      </section>
+      {detail.stops.length > 0 ? (
+        <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
+          <SectionHeader
+            title="Itinerario sugerido"
+            description="Una propuesta flexible para organizar tu visita."
+            icon="route"
+            actionLabel="Ver rutas"
+            href={`/rutas?destino=${destination.slug}`}
+          />
+          <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {detail.stops.map((stop, index) => (
+              <li
+                key={`${stop.time}-${stop.name}`}
+                className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tertiary-container text-label-sm font-semibold text-on-tertiary-container">
+                    {index + 1}
+                  </span>
+                  <span className="text-label-sm font-semibold text-on-surface-variant">{stop.time}</span>
+                </div>
+                <p className="mt-2 text-title-md text-on-surface">{stop.name}</p>
+                {stop.note ? (
+                  <p className="mt-1 text-body-sm text-on-surface-variant">{stop.note}</p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
 
       <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
         <SectionHeader
@@ -244,22 +269,29 @@ export default async function DestinoPage({
           icon="star"
         />
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {detail.reviews.map((review) => (
-            <div
-              key={review.name}
-              className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
-            >
-              <div className="flex items-center gap-2">
-                <Avatar name={review.name} tone={review.tone} className="h-9 w-9 text-[10px]" />
-                <div className="min-w-0">
-                  <p className="text-label-sm text-on-surface">{review.name}</p>
-                  <Rating value={review.rating} />
+          {detail.reviews.length === 0 ? (
+            <p className="text-body-sm text-on-surface-variant sm:col-span-3">
+              Aún no hay reseñas de este lugar. Las que aparezcan aquí serán de viajeros reales de
+              la comunidad.
+            </p>
+          ) : (
+            detail.reviews.map((review) => (
+              <div
+                key={review.name}
+                className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <Avatar name={review.name} tone={review.tone} className="h-9 w-9 text-[10px]" />
+                  <div className="min-w-0">
+                    <p className="text-label-sm text-on-surface">{review.name}</p>
+                    <Rating value={review.rating} />
+                  </div>
                 </div>
+                <p className="mt-1 text-label-sm text-on-surface-variant">{review.date}</p>
+                <p className="mt-2 text-body-sm leading-5 text-on-surface">{review.text}</p>
               </div>
-              <p className="mt-1 text-label-sm text-on-surface-variant">{review.date}</p>
-              <p className="mt-2 text-body-sm leading-5 text-on-surface">{review.text}</p>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </section>
 
