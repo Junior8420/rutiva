@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // El entorno usa 127.0.0.1:3000; Next bloquea por defecto los recursos
+  // dev (HMR/runtime) desde ese origen, lo que rompe la hidratación en local.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   poweredByHeader: false,
   async headers() {
     return [

@@ -9,7 +9,7 @@ export function Rating({
   reviews?: number;
   className?: string;
 }) {
-  if (value === null || value === undefined) {
+  if (value === null || value === undefined || value === 0) {
     return (
       <span
         className={`inline-flex items-center gap-1 text-label-sm text-on-surface-variant ${className}`}

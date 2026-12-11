@@ -19,14 +19,6 @@ const categories: Array<{
     iconClassName: "bg-amber-vivid text-forest-deep",
   },
   {
-    label: "Gastronomía",
-    subtitle: "Sabores de Piura",
-    href: "/explorar?categoria=gastronomia",
-    image: "/images/rutiva/gastronomia.jpg",
-    icon: "utensils",
-    iconClassName: "bg-amber-gold text-forest-deep",
-  },
-  {
     label: "Playas",
     subtitle: "Sol y mar",
     href: "/explorar?categoria=playas",
@@ -42,20 +34,12 @@ const categories: Array<{
     icon: "mountain",
     iconClassName: "bg-emerald-vivid text-on-primary",
   },
-  {
-    label: "Modo Motero",
-    subtitle: "Rutas y paradas",
-    href: "/explorar?categoria=motero",
-    image: "/images/rutiva/motero.jpg",
-    icon: "motorcycle",
-    iconClassName: "bg-purple-accent text-on-primary",
-  },
 ];
 
 export function CategoryGrid() {
   return (
     <section aria-label="Categorías de exploración">
-      <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-5 md:overflow-visible">
+      <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
         {categories.map((category) => (
           <Link
             key={category.label}

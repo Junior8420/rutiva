@@ -64,16 +64,19 @@ export function BusinessInterestForm() {
     setError("");
 
     try {
+      const payload = {
+        business_name: form.name.trim(),
+        category: form.category,
+        contact_email: form.email.trim(),
+        ...(form.whatsapp.trim() ? { whatsapp: form.whatsapp.trim() } : {}),
+        ...(form.description.trim()
+          ? { description: form.description.trim() }
+          : {}),
+      };
       const response = await fetch("/api/business-leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          business_name: form.name.trim(),
-          category: form.category,
-          contact_email: form.email.trim(),
-          whatsapp: form.whatsapp.trim() || null,
-          description: form.description.trim() || null,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {

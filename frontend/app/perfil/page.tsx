@@ -93,7 +93,8 @@ export default function PerfilPage() {
         return;
       }
 
-      const rawInterests = user.user_metadata?.intereses;
+      const rawInterests =
+        user.user_metadata?.intereses ?? user.user_metadata?.interests;
       const interests = Array.isArray(rawInterests)
         ? rawInterests.filter((item): item is string => typeof item === "string")
         : [];
