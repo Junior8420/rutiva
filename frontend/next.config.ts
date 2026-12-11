@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
         hostname: "upload.wikimedia.org",
       },
     ],
+    // Wikimedia Commons aplica rate-limit (429) si el optimizador revalida
+    // seguido: cachear cada variante optimizada 30 días reduce los upstream
+    // a prácticamente uno por imagen y evita tarjetas con imagen caída.
+    minimumCacheTTL: 2678400,
   },
 };
 
