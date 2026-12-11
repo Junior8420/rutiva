@@ -12,10 +12,14 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Cierra el drawer al navegar (incluye clics en sus enlaces).
-  useEffect(() => {
+  // Cierra el drawer al navegar (incluye clics en sus enlaces y el botón atrás).
+  // Ajuste de estado en render (patrón React para derivar de props/ruta):
+  // evita el setState en useEffect que marca react-hooks/set-state-in-effect.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) {
