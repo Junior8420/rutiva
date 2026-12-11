@@ -36,6 +36,9 @@ function errorMessage(error: { message: string }): string {
   if (message.includes("unable to validate email") || message.includes("invalid email")) {
     return "Ingresa un correo válido.";
   }
+  if (message.includes("email rate limit")) {
+    return "El servicio de correo alcanzó su límite horario (el SMTP gratuito de Supabase permite 2 correos por hora). Espera hasta una hora o configura un SMTP propio.";
+  }
   if (message.includes("rate limit")) {
     return "Demasiados intentos. Espera un minuto e intenta de nuevo.";
   }
