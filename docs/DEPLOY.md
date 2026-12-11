@@ -32,3 +32,18 @@ HTTPS automático de Vercel. Ambos se despliegan con cada push a `main`.
    `cd frontend && npm run lint && npx tsc --noEmit && npx next build`.
 3. Verificación post-deploy: `/api/health` del backend, home y `/explorar` del
    frontend, login y favoritos con una cuenta real.
+
+## Notas aprendidas en el primer despliegue (2026-12-11)
+
+- `helmet`/`express-rate-limit`: el chequeo de tipos de `@vercel/node` resuelve
+  sus tipos CJS sin `esModuleInterop`; en `app.ts` se normalizan a
+  `RequestHandler` con cast. No "arreglar" quitando el cast.
+- El proxy de sesión vive en `frontend/proxy.ts` (convención Next 16).
+  NO volver a `middleware.ts`: Vercel lo emite sin empaquetar y el runtime
+  Node no resuelve el alias `@/` (MIDDLEWARE_INVOCATION_FAILED).
+- `frontend/package.json` lleva `"type": "module"` por el mismo motivo.
+- `backend/vercel.json` reescribe `/api/*` → `/api/index` (entrypoint serverless).
+- El optimizador de imágenes usa `minimumCacheTTL` de 30 días por el 429 de
+  Wikimedia Commons.
+- `rutiva.vercel.app` NO es nuestro: es otra app del mismo usuario. El dominio
+  canónico del frontend es `https://rutiva-ten.vercel.app`.
