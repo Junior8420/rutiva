@@ -79,9 +79,15 @@ export function AuthScreen() {
     const supabase = createClient();
 
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (isActive) {
-        setUser(session?.user ?? null);
+      if (!isActive) return;
+      if (session?.user && !tokenHash && !code) {
+        // Ya hay sesión: esta pantalla es innecesaria (el perfil permite
+        // cerrar sesión). Llevar directo al perfil.
+        router.replace("/perfil");
+        router.refresh();
+        return;
       }
+      setUser(session?.user ?? null);
     });
 
     // Confirmación de correo: el enlace llega con ?token_hash=&type=signup
@@ -229,14 +235,7 @@ export function AuthScreen() {
     setVerificationSent(true);
   }
 
-  async function handleLogout() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    setUser(null);
-    setPassword("");
-    router.replace("/auth");
-    router.refresh();
-  }
+  // handleLogout eliminado: el cierre de sesión vive en /perfil.
 
   return (
     <div className="flex min-h-screen bg-surface lg:h-screen">
@@ -450,27 +449,12 @@ export function AuthScreen() {
           </p>
 
           {user ? (
-            <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-vivid text-forest-deep">
-                <Icon name="check" className="h-7 w-7" />
-              </span>
-              <h3 className="mt-3 text-headline-md text-on-surface">
-                Ya tienes sesión
-              </h3>
-              <p className="mt-1 break-all text-body-sm text-on-surface-variant">
-                {user.email ?? "correo sin definir"}
+            // Con sesión activa esta pantalla es innecesaria (se cierra sesión
+            // desde /perfil): solo se muestra mientras redirige.
+            <div className="mt-4 rounded-3xl border border-outline-variant/70 bg-white p-6 text-center">
+              <p className="text-body-sm text-on-surface-variant">
+                Ya tienes sesión. Te llevamos a tu perfil…
               </p>
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button href="/perfil">Ir a mi perfil</Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleLogout}
-                >
-                  <Icon name="logout" className="h-4 w-4" />
-                  Cerrar sesión
-                </Button>
-              </div>
             </div>
           ) : verificationSent ? (
             <div className="mt-4 rounded-3xl border border-amber-vivid/40 bg-amber-gold/10 p-6 text-center">
