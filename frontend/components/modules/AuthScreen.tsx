@@ -46,9 +46,13 @@ function errorMessage(error: { message: string }): string {
   return error.message;
 }
 
-export function AuthScreen() {
+export function AuthScreen({
+  initialMode = "login",
+}: {
+  initialMode?: "login" | "register";
+}) {
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -67,6 +71,7 @@ export function AuthScreen() {
     if (next && next.startsWith("/") && !next.startsWith("//")) {
       nextTarget.current = next;
     }
+    // El modo inicial llega como prop desde el servidor (/auth?modo=registro).
   }, []);
 
   function redirectAfterAuth() {

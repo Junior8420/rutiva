@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -118,39 +117,48 @@ export function Topbar() {
         >
           <Icon name="heart" className="h-5 w-5" />
         </Link>
-        <Link
-          href={email ? "/perfil" : "/auth"}
-          aria-label={email ? "Mi perfil" : "Iniciar sesión"}
-          className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-low"
-          title={email ?? "Iniciar sesión"}
-        >
-          {email && avatarUrl ? (
-            // URL del usuario: <img> directo (el optimizador solo acepta
-            // hosts en remotePatterns).
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={avatarUrl}
-              alt="Tu foto de perfil"
-              className="h-10 w-10 rounded-full border-2 border-white object-cover"
+        {email ? (
+          <Link
+            href="/perfil"
+            aria-label="Mi perfil"
+            className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-low"
+            title={email}
+          >
+            {avatarUrl ? (
+              // URL del usuario: <img> directo (el optimizador solo acepta
+              // hosts en remotePatterns).
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={avatarUrl}
+                alt="Tu foto de perfil"
+                className="h-10 w-10 rounded-full border-2 border-white object-cover"
+              />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-forest-deep text-sm font-bold text-white">
+                {initials}
+              </span>
+            )}
+            <Icon
+              name="chevron-down"
+              className="hidden h-4 w-4 text-on-surface-variant sm:block"
             />
-          ) : email ? (
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-forest-deep text-sm font-bold text-white">
-              {initials}
-            </span>
-          ) : (
-            <Image
-              src="/images/rutiva/avatar.jpg"
-              alt="Foto de perfil"
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-full border-2 border-white object-cover"
-            />
-          )}
-          <Icon
-            name="chevron-down"
-            className="hidden h-4 w-4 text-on-surface-variant sm:block"
-          />
-        </Link>
+          </Link>
+        ) : (
+          <>
+            <Link
+              href="/auth"
+              className="inline-flex min-h-[40px] items-center rounded-full border border-outline-variant bg-white px-4 text-sm font-semibold text-on-surface shadow-sm transition hover:bg-surface-container-low"
+            >
+              Iniciar sesión
+            </Link>
+            <Link
+              href="/auth?modo=registro"
+              className="inline-flex min-h-[40px] items-center rounded-full bg-amber-vivid px-4 text-sm font-semibold text-forest-deep shadow-sm transition hover:opacity-90"
+            >
+              Crear cuenta
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/app/Icon";
 
-export function HomeHero() {
+export function HomeHero({ authenticated = false }: { authenticated?: boolean }) {
   return (
     <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl shadow-sm sm:min-h-[320px] lg:min-h-[290px]">
       <Image
@@ -17,12 +17,17 @@ export function HomeHero() {
 
       <div className="relative z-10 flex flex-col gap-4 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:p-8">
         <div className="flex max-w-xl flex-col gap-3">
+          <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-amber-gold">
+            Plataforma de turismo y rutas de Piura, Perú
+          </p>
           <h1 className="font-display italic text-[30px] leading-[34px] text-white sm:text-[36px] sm:leading-[40px] lg:text-display-lg lg:leading-[48px]">
             Tu próxima aventura <span className="text-amber-gold">comienza aquí</span>
           </h1>
           <p className="max-w-lg text-body-md text-on-primary-container">
-            Descubre lugares increíbles en Piura, colecciona recuerdos y vive la
-            experiencia.
+            Rutiva te ayuda a descubrir destinos reales de Piura, armar rutas
+            con transporte y presupuesto, guardar tus favoritos y coleccionar
+            recuerdos de cada viaje. Crea tu cuenta gratis y empieza a
+            planificar.
           </p>
 
           <form
@@ -53,6 +58,23 @@ export function HomeHero() {
               <Icon name="search" className="h-5 w-5" />
             </button>
           </form>
+
+          {authenticated ? null : (
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <Link
+                href="/auth?modo=registro"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-amber-vivid px-5 text-label-lg font-semibold text-forest-deep shadow-md transition hover:opacity-90"
+              >
+                Crear cuenta gratis
+              </Link>
+              <Link
+                href="/auth"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 text-label-lg font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                Iniciar sesión
+              </Link>
+            </div>
+          )}
         </div>
 
         <div className="hidden w-full max-w-[230px] shrink-0 flex-col gap-3 rounded-2xl border border-white/20 bg-forest-base/90 p-4 text-on-primary shadow-md md:flex">

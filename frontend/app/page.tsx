@@ -5,11 +5,22 @@ import { MapCard } from "@/components/home/MapCard";
 import { PlannerCard } from "@/components/home/PlannerCard";
 import { RouteCard } from "@/components/home/RouteCard";
 import { StickerCollection } from "@/components/home/StickerCollection";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export const instant = false;
+
+export default async function Home() {
+  // La portada explica qué es Rutiva y ofrece registro/inicio de sesión
+  // (patrón tipo NetAcad). Con sesión activa, los CTAs de auth desaparecen.
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const authenticated = Boolean(session?.user);
+
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
-      <HomeHero />
+      <HomeHero authenticated={authenticated} />
       <CategoryGrid />
 
       <section className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
