@@ -7,7 +7,13 @@ import {
   ALBUMS,
   STICKERS,
 } from "../data/rutivaData.js";
+import { readFileSync } from "node:fs";
 import "dotenv/config";
+
+// Coordenadas reales (geocodificadas con OpenStreetMap) para el mapa.
+const COORDINATES: Record<string, { lat: number; lng: number }> = JSON.parse(
+  readFileSync(new URL("../data/coordinates.json", import.meta.url), "utf8"),
+);
 
 function toNull<T>(value: T | undefined): T | null {
   return value === undefined ? null : value;
@@ -17,8 +23,8 @@ async function upsertDestinations(pool: Pool) {
   for (const item of DESTINOS) {
     await pool.query(
       `insert into destinations
-        (slug, name, category, subtitle, location, image, alt, rating, reviews, duration, price, description, tags, featured)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+        (slug, name, category, subtitle, location, image, alt, rating, reviews, duration, price, description, tags, featured, lat, lng)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        on conflict (slug) do update set
          name = excluded.name,
          category = excluded.category,
@@ -32,7 +38,9 @@ async function upsertDestinations(pool: Pool) {
          price = excluded.price,
          description = excluded.description,
          tags = excluded.tags,
-         featured = excluded.featured`,
+         featured = excluded.featured,
+         lat = excluded.lat,
+         lng = excluded.lng`,
       [
         item.slug,
         item.name,
@@ -48,6 +56,8 @@ async function upsertDestinations(pool: Pool) {
         item.description,
         item.tags,
         item.featured ?? false,
+        COORDINATES[item.slug]?.lat ?? null,
+        COORDINATES[item.slug]?.lng ?? null,
       ]
     );
   }
@@ -72,8 +82,8 @@ async function upsertBusinesses(pool: Pool) {
   for (const item of BUSINESSES) {
     await pool.query(
       `insert into businesses
-        (slug, name, type, category, image, alt, rating, reviews, price, address, hours, description, tags, services)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+        (slug, name, type, category, image, alt, rating, reviews, price, address, hours, description, tags, services, lat, lng)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        on conflict (slug) do update set
          name = excluded.name,
          type = excluded.type,
@@ -87,7 +97,9 @@ async function upsertBusinesses(pool: Pool) {
          hours = excluded.hours,
          description = excluded.description,
          tags = excluded.tags,
-         services = excluded.services`,
+         services = excluded.services,
+         lat = excluded.lat,
+         lng = excluded.lng`,
       [
         item.slug,
         item.name,
@@ -103,6 +115,8 @@ async function upsertBusinesses(pool: Pool) {
         item.description,
         item.tags,
         item.services,
+        COORDINATES[item.slug]?.lat ?? null,
+        COORDINATES[item.slug]?.lng ?? null,
       ]
     );
   }

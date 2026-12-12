@@ -16,6 +16,8 @@ type BusinessRow = {
   description: string;
   tags: string[] | null;
   services: string[] | null;
+  lat: string | number | null;
+  lng: string | number | null;
 };
 
 function mapBusiness(row: BusinessRow): Business {
@@ -34,6 +36,8 @@ function mapBusiness(row: BusinessRow): Business {
     description: row.description,
     tags: row.tags ?? [],
     services: row.services ?? [],
+    lat: row.lat === null ? null : Number(row.lat),
+    lng: row.lng === null ? null : Number(row.lng),
   };
 
   // El schema real permite null en rating/reviews/price/hours; la interfaz

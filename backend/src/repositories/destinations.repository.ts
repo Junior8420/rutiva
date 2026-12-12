@@ -32,6 +32,8 @@ type DestinationRow = {
   description: string;
   tags: string[] | null;
   featured: boolean | null;
+  lat: string | number | null;
+  lng: string | number | null;
 };
 
 type DestinationDetailRow = {
@@ -57,6 +59,9 @@ function mapDestination(row: DestinationRow): Destination {
     description: row.description,
     tags: row.tags ?? [],
     featured: row.featured ?? false,
+    // Coordenadas reales para el mapa (null si el lugar no está geolocado).
+    lat: row.lat === null ? null : Number(row.lat),
+    lng: row.lng === null ? null : Number(row.lng),
   };
 
   // El schema real permite null en rating/reviews/price; la interfaz pública

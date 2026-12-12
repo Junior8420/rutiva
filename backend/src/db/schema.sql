@@ -16,6 +16,8 @@ create table if not exists destinations (
   description text not null,
   tags text[] not null default '{}',
   featured boolean not null default false,
+  lat numeric,
+  lng numeric,
   created_at timestamptz not null default now()
 );
 

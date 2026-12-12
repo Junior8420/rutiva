@@ -6,6 +6,8 @@ import { RouteExplorer } from "@/components/modules/RouteExplorer";
 import { createClient } from "@/lib/supabase/server";
 import {
   ApiRequestError,
+  getBusinesses,
+  getDestinations,
   getFavorites,
   getRoutesWithDetails,
 } from "@/lib/api";
@@ -47,6 +49,24 @@ export default async function PlanificadorPage() {
   const routeDetails = Object.fromEntries(
     routesWithDetails.map((entry) => [entry.route.slug, entry.detail])
   );
+
+  // Coordenadas reales por nombre (normalizado) para marcar la ruta en el mapa.
+  const [destinations, businesses] = await Promise.all([
+    getDestinations(),
+    getBusinesses(),
+  ]);
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  const coordsByName: Record<string, { lat: number; lng: number }> = {};
+  for (const item of [...destinations, ...businesses]) {
+    if (item.lat != null && item.lng != null) {
+      coordsByName[normalize(item.name)] = { lat: item.lat as number, lng: item.lng as number };
+    }
+  }
 
   const showAuthPrompt = !session?.access_token || favoritesUnauthorized;
   const favoriteBySlug = Object.fromEntries(
@@ -99,6 +119,8 @@ export default async function PlanificadorPage() {
             ? session.access_token
             : undefined
         }
+        coordsByName={coordsByName}
+        apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
       />
 
       <div className="rounded-2xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">

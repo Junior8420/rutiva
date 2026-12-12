@@ -72,6 +72,9 @@ export interface Destination {
   description: string;
   tags: string[];
   featured?: boolean;
+  // Coordenadas reales para el mapa (geocodificadas; null si falta).
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface DestinationDetail {
@@ -114,6 +117,9 @@ export interface Business {
   description: string;
   tags: string[];
   services: string[];
+  // Coordenadas reales para el mapa (geocodificadas; null si falta).
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface Album {

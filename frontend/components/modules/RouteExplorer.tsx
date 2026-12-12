@@ -9,6 +9,11 @@ import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { ApiRequestError, createFavorite, deleteFavorite } from "@/lib/api";
 import {
+  GooglePlacesMap,
+  colorForCategory,
+  type MapPlace,
+} from "@/components/modules/GooglePlacesMap";
+import {
   ROUTE_BUDGET_OPTIONS,
   ROUTE_DURATION_OPTIONS,
   ROUTE_INTERESTS,
@@ -23,11 +28,23 @@ function formatCost(value: number) {
   return value === 0 ? "Gratis" : `S/ ${value}`;
 }
 
+/** Clave para emparejar paradas con lugares geolocados. */
+function normalizeName(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
 type RouteExplorerProps = {
   routes: Route[];
   routeDetails: Record<string, RouteDetail | null>;
   favoriteBySlug: Record<string, Favorite>;
   accessToken?: string;
+  /** nombre normalizado -> coordenadas reales, para marcar la ruta en el mapa */
+  coordsByName?: Record<string, { lat: number; lng: number }>;
+  apiKey?: string;
 };
 
 export function RouteExplorer({
@@ -35,6 +52,8 @@ export function RouteExplorer({
   routeDetails,
   favoriteBySlug: initialFavoriteBySlug,
   accessToken,
+  coordsByName = {},
+  apiKey,
 }: RouteExplorerProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -91,6 +110,27 @@ export function RouteExplorer({
   const activeCategory = activeRoute
     ? ROUTE_CATEGORY_META[activeRoute.category]
     : null;
+
+  // Paradas de la ruta activa con coordenadas reales, en orden: se marcan
+  // numeradas y unidas por linea en el mapa de Google.
+  const routePlaces = useMemo<MapPlace[]>(() => {
+    if (!activeDetail?.stops?.length) return [];
+    const places: MapPlace[] = [];
+    for (const stop of activeDetail.stops) {
+      const coords = coordsByName[normalizeName(stop.name)];
+      if (coords) {
+        places.push({
+          key: `stop-${stop.name}-${places.length}`,
+          name: stop.name,
+          lat: coords.lat,
+          lng: coords.lng,
+          color: colorForCategory(activeRoute?.category ?? "cultura"),
+          subtitle: stop.time,
+        });
+      }
+    }
+    return places;
+  }, [activeDetail, coordsByName, activeRoute]);
 
   async function toggleSaved(slug: string) {
     if (!accessToken) {
@@ -515,6 +555,28 @@ export function RouteExplorer({
                     ))}
                   </ol>
                 </div>
+
+                {/* La ruta marcada en el mapa: paradas numeradas unidas por
+                    linea, con coordenadas reales geocodificadas. */}
+                {routePlaces.length >= 1 ? (
+                  <div>
+                    <h3 className="text-title-md text-on-surface">
+                      Tu ruta en el mapa
+                    </h3>
+                    <p className="mt-1 text-body-sm text-on-surface-variant">
+                      Tus {routePlaces.length} paradas en orden, listas para
+                      navegar.
+                    </p>
+                    <div className="mt-3">
+                      <GooglePlacesMap
+                        places={routePlaces}
+                        route={routePlaces}
+                        apiKey={apiKey}
+                        height="380px"
+                      />
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="rounded-2xl bg-surface-container-low p-3">
                   <div className="flex items-center justify-between gap-2 text-label-sm">

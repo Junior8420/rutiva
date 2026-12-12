@@ -1,0 +1,110 @@
+{
+  "plaza-armas-piura": {
+    "lat": -5.1971233,
+    "lng": -80.6266177
+  },
+  "catacaos": {
+    "lat": -5.4732762,
+    "lng": -80.3581542
+  },
+  "narihuala": {
+    "lat": -5.2943636,
+    "lng": -80.6861365
+  },
+  "chulucanas": {
+    "lat": -5.1289773,
+    "lng": -80.196882
+  },
+  "mancora": {
+    "lat": -4.1551963,
+    "lng": -81.0061242
+  },
+  "vichayito": {
+    "lat": -4.1457229,
+    "lng": -81.1091423
+  },
+  "los-organos": {
+    "lat": -4.1776004,
+    "lng": -81.0689574
+  },
+  "colan": {
+    "lat": -4.9622386,
+    "lng": -81.0373433
+  },
+  "cabo-blanco": {
+    "lat": -4.2510429,
+    "lng": -81.230721
+  },
+  "punta-veleros": {
+    "lat": -4.1792325,
+    "lng": -81.1356706
+  },
+  "el-nuro": {
+    "lat": -4.215385,
+    "lng": -81.1724582
+  },
+  "ayabaca": {
+    "lat": -4.755769,
+    "lng": -79.7739968
+  },
+  "sechura": {
+    "lat": -5.8635862,
+    "lng": -80.6439719
+  },
+  "la-tomasita": {
+    "lat": -5.2026949,
+    "lng": -80.628979
+  },
+  "cevicheria-pedrito": {
+    "lat": -5.4732762,
+    "lng": -80.3581542
+  },
+  "la-bocca": {
+    "lat": -5.189418,
+    "lng": -80.6564771
+  },
+  "pacifico-adventures": {
+    "lat": -4.1791529,
+    "lng": -81.1339941
+  },
+  "oceanica-expediciones": {
+    "lat": -4.1735405,
+    "lng": -81.1257939
+  },
+  "turismo-zavaleta": {
+    "lat": -4.1073424,
+    "lng": -81.0567311
+  },
+  "artesania-catacaos": {
+    "lat": -5.2668607,
+    "lng": -80.6767607
+  },
+  "cafe-central": {
+    "lat": -5.191679,
+    "lng": -80.6283368
+  },
+  "el-nuevo-ajicito": {
+    "lat": -5.1701031,
+    "lng": -80.6284176
+  },
+  "mancora-beach-hotel": {
+    "lat": -4.121106,
+    "lng": -81.0906571
+  },
+  "aranwa-vichayito": {
+    "lat": -4.1417859,
+    "lng": -81.1072985
+  },
+  "el-estadio": {
+    "lat": -5.1685,
+    "lng": -80.64
+  },
+  "hotel-beso-de-sal": {
+    "lat": -4.9583,
+    "lng": -81.057
+  },
+  "catedral-piura": {
+    "lat": -5.1964304,
+    "lng": -80.6267634
+  }
+}
