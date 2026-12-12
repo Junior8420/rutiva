@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ApiRequestError, getFavorites } from "@/lib/api";
 import { createClient } from "@/lib/supabase/client";
+import { uploadUserImage } from "@/lib/uploadImage";
 import { Icon } from "@/components/app/Icon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -64,7 +65,8 @@ export default function PerfilPage() {
   const [favoritesError, setFavoritesError] = useState("");
   const [shared, setShared] = useState(false);
   const [editingPhoto, setEditingPhoto] = useState(false);
-  const [photoUrlInput, setPhotoUrlInput] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState("");
   const [savingPhoto, setSavingPhoto] = useState(false);
   const [photoError, setPhotoError] = useState("");
 
@@ -157,37 +159,57 @@ export default function PerfilPage() {
     router.refresh();
   }
 
-  // Edición de foto de perfil: guarda la URL en user_metadata.avatar_url.
+  // Edición de foto de perfil: el archivo se sube a Supabase Storage
+  // (bucket user-photos, carpeta del usuario) y queda la URL pública en
+  // user_metadata.avatar_url.
   async function handleSavePhoto() {
-    const url = photoUrlInput.trim();
     setPhotoError("");
 
-    if (!url) {
-      setPhotoError("Pega la URL de una imagen o borra el campo para quitarla.");
-      return;
-    }
-    if (!/^https:\/\/.+/i.test(url) || url.startsWith("https://") === false) {
-      setPhotoError("La URL debe empezar por https://");
+    if (!photoFile) {
+      setPhotoError("Elige una foto de tu dispositivo.");
       return;
     }
 
     setSavingPhoto(true);
-    const supabase = createClient();
-    const { error: updateError } = await supabase.auth.updateUser({
-      data: { avatar_url: url },
-    });
-    setSavingPhoto(false);
+    try {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setPhotoError("Tu sesión ha expirado. Inicia sesión de nuevo.");
+        return;
+      }
 
-    if (updateError) {
-      setPhotoError("No pudimos guardar tu foto. Intenta de nuevo.");
-      return;
+      const publicUrl = await uploadUserImage(
+        photoFile,
+        user.id,
+        "perfil",
+        `avatar.jpg`, // upsert: reemplaza la foto anterior
+      );
+
+      const { error: updateError } = await supabase.auth.updateUser({
+        data: { avatar_url: publicUrl },
+      });
+      if (updateError) {
+        setPhotoError("No pudimos guardar tu foto. Intenta de nuevo.");
+        return;
+      }
+
+      setProfile((current) =>
+        current ? { ...current, avatarUrl: publicUrl } : current,
+      );
+      setEditingPhoto(false);
+      setPhotoFile(null);
+    } catch (error) {
+      setPhotoError(
+        error instanceof Error
+          ? error.message
+          : "No pudimos guardar tu foto. Intenta de nuevo.",
+      );
+    } finally {
+      setSavingPhoto(false);
     }
-
-    setProfile((current) =>
-      current ? { ...current, avatarUrl: url } : current,
-    );
-    setEditingPhoto(false);
-    setPhotoUrlInput("");
   }
 
   if (loading) {
@@ -265,7 +287,8 @@ export default function PerfilPage() {
                 onClick={() => {
                   setEditingPhoto((current) => !current);
                   setPhotoError("");
-                  setPhotoUrlInput(profile.avatarUrl);
+                  setPhotoFile(null);
+                  setPhotoPreview("");
                 }}
                 className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-outline-variant bg-white px-3 text-xs font-semibold text-on-surface transition hover:bg-surface-container-low"
               >
@@ -330,21 +353,33 @@ export default function PerfilPage() {
           >
             <div className="flex-1">
               <label
-                htmlFor="avatar-url"
+                htmlFor="avatar-file"
                 className="text-label-sm font-semibold text-on-surface"
               >
-                URL de tu foto (https)
+                Foto de tu dispositivo (JPG, PNG, WEBP o GIF, máx. 5 MB)
               </label>
               <input
-                id="avatar-url"
-                name="avatar-url"
-                type="url"
-                inputMode="url"
-                placeholder="https://ejemplo.com/mi-foto.jpg"
-                value={photoUrlInput}
-                onChange={(event) => setPhotoUrlInput(event.target.value)}
-                className="mt-1 h-11 w-full rounded-xl border border-outline-variant bg-white px-3 text-sm text-on-surface focus:border-tertiary focus:outline-none"
+                id="avatar-file"
+                name="avatar-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={(event) => {
+                  const nextFile = event.target.files?.[0] ?? null;
+                  setPhotoFile(nextFile);
+                  setPhotoPreview(nextFile ? URL.createObjectURL(nextFile) : "");
+                  setPhotoError("");
+                }}
+                className="mt-1 block w-full rounded-xl border border-outline-variant bg-white p-2.5 text-sm text-on-surface file:mr-3 file:h-9 file:rounded-lg file:border-0 file:bg-tertiary file:px-3 file:text-sm file:font-semibold file:text-on-tertiary hover:file:opacity-90 focus:border-tertiary focus:outline-none"
               />
+              {photoPreview ? (
+                // Vista previa local del archivo elegido (blob:).
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={photoPreview}
+                  alt="Vista previa de tu nueva foto"
+                  className="mt-2 h-20 w-20 rounded-full border border-outline-variant object-cover"
+                />
+              ) : null}
               {photoError ? (
                 <p className="mt-1 text-xs font-medium text-error" role="alert">
                   {photoError}

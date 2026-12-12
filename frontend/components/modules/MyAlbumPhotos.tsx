@@ -7,6 +7,7 @@ import {
   getAlbumPhotos,
   type AlbumPhoto,
 } from "@/lib/api";
+import { uploadUserImage } from "@/lib/uploadImage";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "@/components/app/Icon";
 import { Button } from "@/components/ui/Button";
@@ -21,7 +22,8 @@ export function MyAlbumPhotos() {
   const [notAuthenticated, setNotAuthenticated] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [formOpen, setFormOpen] = useState(false);
-  const [url, setUrl] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState("");
   const [caption, setCaption] = useState("");
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
@@ -64,27 +66,55 @@ export function MyAlbumPhotos() {
 
   async function handleAdd() {
     if (!accessToken) return;
-    const cleanUrl = url.trim();
-    const cleanCaption = caption.trim();
-
-    if (!/^https:\/\//i.test(cleanUrl)) {
-      setFormError("La URL de la foto debe empezar por https://");
+    if (!file) {
+      setFormError("Elige una foto de tu dispositivo.");
       return;
     }
+    const cleanCaption = caption.trim();
 
     setSaving(true);
     setFormError("");
     try {
-      const created = await addAlbumPhoto(accessToken, cleanUrl, cleanCaption);
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setFormError("Tu sesión ha expirado. Inicia sesión de nuevo.");
+        return;
+      }
+      // Subida real: el archivo va a Supabase Storage y en la BD queda la
+      // URL pública que genera Storage.
+      const publicUrl = await uploadUserImage(
+        file,
+        user.id,
+        "album",
+        `foto-${Date.now()}.jpg`,
+      );
+      const created = await addAlbumPhoto(accessToken, publicUrl, cleanCaption);
       setPhotos((current) => [created, ...(current ?? [])]);
-      setUrl("");
+      setFile(null);
+      setPreviewUrl("");
       setCaption("");
       setFormOpen(false);
-    } catch {
-      setFormError("No se pudo guardar la foto. Intenta de nuevo.");
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : "No se pudo guardar la foto. Intenta de nuevo.",
+      );
     } finally {
       setSaving(false);
     }
+  }
+
+  function handleFileChange(nextFile: File | null) {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setFile(nextFile);
+    setPreviewUrl(nextFile ? URL.createObjectURL(nextFile) : "");
+    setFormError("");
   }
 
   async function handleDelete(id: string) {
@@ -147,21 +177,28 @@ export function MyAlbumPhotos() {
         >
           <div>
             <label
-              htmlFor="photo-url"
+              htmlFor="photo-file"
               className="text-label-sm font-semibold text-on-surface"
             >
-              URL de la foto (https)
+              Foto de tu dispositivo (JPG, PNG, WEBP o GIF, máx. 5 MB)
             </label>
             <input
-              id="photo-url"
-              type="url"
-              inputMode="url"
+              id="photo-file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
               required
-              placeholder="https://ejemplo.com/mi-foto.jpg"
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              className="mt-1 h-11 w-full rounded-xl border border-outline-variant bg-white px-3 text-sm text-on-surface focus:border-tertiary focus:outline-none"
+              onChange={(event) => handleFileChange(event.target.files?.[0] ?? null)}
+              className="mt-1 block w-full rounded-xl border border-outline-variant bg-white p-2.5 text-sm text-on-surface file:mr-3 file:h-9 file:rounded-lg file:border-0 file:bg-tertiary file:px-3 file:text-sm file:font-semibold file:text-on-tertiary hover:file:opacity-90 focus:border-tertiary focus:outline-none"
             />
+            {previewUrl ? (
+              // Vista previa local del archivo elegido (blob:).
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={previewUrl}
+                alt="Vista previa de la foto elegida"
+                className="mt-2 h-32 w-32 rounded-xl border border-outline-variant object-cover"
+              />
+            ) : null}
           </div>
           <div>
             <label
