@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/Button";
  */
 export function MyAlbumPhotos() {
   const [photos, setPhotos] = useState<AlbumPhoto[] | null>(null);
+  const [viewing, setViewing] = useState<AlbumPhoto | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [notAuthenticated, setNotAuthenticated] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -252,18 +253,30 @@ export function MyAlbumPhotos() {
           {photos.map((photo) => (
             <figure
               key={photo.id}
-              className="group relative overflow-hidden rounded-2xl border border-outline-variant"
+              className="relative overflow-hidden rounded-2xl border border-outline-variant"
             >
-              {/* URL del usuario: <img> directo (el optimizador solo acepta
-                  hosts en remotePatterns). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.url}
-                alt={photo.caption || "Foto de tu álbum"}
-                className="aspect-square w-full object-cover"
-              />
+              {/* Click en la foto: verla en grande con su descripcion. */}
+              <button
+                type="button"
+                onClick={() => setViewing(photo)}
+                aria-label={
+                  photo.caption
+                    ? `Ver foto: ${photo.caption}`
+                    : "Ver foto en grande"
+                }
+                className="block w-full cursor-zoom-in"
+              >
+                {/* URL de usuario: <img> directo (el optimizador solo acepta
+                    hosts en remotePatterns). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo.url}
+                  alt={photo.caption || "Foto de tu álbum"}
+                  className="aspect-square w-full object-cover"
+                />
+              </button>
               {photo.caption ? (
-                <figcaption className="absolute inset-x-0 bottom-0 bg-forest-deep/85 p-2 text-[11px] leading-4 text-white">
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-forest-deep/85 p-2 text-[11px] leading-4 text-white">
                   {photo.caption}
                 </figcaption>
               ) : null}
@@ -279,6 +292,67 @@ export function MyAlbumPhotos() {
           ))}
         </div>
       )}
+
+      {/* Visor de foto: imagen grande + descripcion, con Escape y clic
+          fuera para cerrar. */}
+      {viewing ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={viewing.caption || "Foto de tu álbum"}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/90 p-4 backdrop-blur-sm"
+          onClick={() => setViewing(null)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setViewing(null);
+          }}
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setViewing(null)}
+              aria-label="Cerrar visor"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-on-surface shadow-md transition hover:bg-white"
+            >
+              <Icon name="close" className="h-5 w-5" />
+            </button>
+            {/* URL de usuario: <img> directo. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={viewing.url}
+              alt={viewing.caption || "Foto de tu álbum"}
+              className="max-h-[70vh] w-full bg-forest-deep/5 object-contain"
+            />
+            <div className="flex items-start justify-between gap-3 p-4 sm:p-5">
+              <div className="min-w-0">
+                <p className="text-headline-sm text-on-surface">
+                  {viewing.caption || "Sin descripción"}
+                </p>
+                <p className="mt-1 text-label-sm text-on-surface-variant">
+                  {new Date(viewing.createdAt).toLocaleDateString("es-PE", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                icon={<Icon name="close" className="h-4 w-4" />}
+                onClick={async () => {
+                  await handleDelete(viewing.id);
+                  setViewing(null);
+                }}
+              >
+                Quitar foto
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
