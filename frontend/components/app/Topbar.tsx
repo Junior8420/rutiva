@@ -1,9 +1,59 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./Icon";
 import { MobileMenu } from "./MobileMenu";
 
+/**
+ * Barra superior. El avatar refleja la sesión real: si hay usuario lleva a
+ * /perfil; si no, a /auth. La insignia de notificaciones era un valor falso
+ * ("2" hardcodeado) y se retiró hasta que exista un sistema real.
+ */
 export function Topbar() {
+  const [email, setEmail] = useState<string | null>(null);
+  const [initials, setInitials] = useState("·");
+
+  useEffect(() => {
+    let isActive = true;
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!isActive) return;
+      const user = session?.user;
+      if (user) {
+        setEmail(user.email ?? null);
+        const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+        const nombre = typeof meta.nombre === "string" ? meta.nombre : "";
+        const source = nombre || user.email || "";
+        setInitials(
+          source
+            .split(/[\s@.]+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((part) => part[0]?.toUpperCase() ?? "")
+            .join("") || "·",
+        );
+      } else {
+        setEmail(null);
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!isActive) return;
+      setEmail(session?.user?.email ?? null);
+    });
+
+    return () => {
+      isActive = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-outline-variant bg-surface/95 px-4 backdrop-blur sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
@@ -61,28 +111,25 @@ export function Topbar() {
         >
           <Icon name="heart" className="h-5 w-5" />
         </Link>
-        <button
-          type="button"
-          aria-label="Notificaciones, 2 sin leer"
-          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface hover:bg-surface-container-low"
-        >
-          <Icon name="bell" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-[10px] font-semibold text-on-error">
-            2
-          </span>
-        </button>
         <Link
-          href="/auth"
-          aria-label="Cuenta"
+          href={email ? "/perfil" : "/auth"}
+          aria-label={email ? "Mi perfil" : "Iniciar sesión"}
           className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-low"
+          title={email ?? "Iniciar sesión"}
         >
-          <Image
-            src="/images/rutiva/avatar.jpg"
-            alt="Foto de perfil"
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-full border-2 border-white object-cover"
-          />
+          {email ? (
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-forest-deep text-sm font-bold text-white">
+              {initials}
+            </span>
+          ) : (
+            <Image
+              src="/images/rutiva/avatar.jpg"
+              alt="Foto de perfil"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full border-2 border-white object-cover"
+            />
+          )}
           <Icon
             name="chevron-down"
             className="hidden h-4 w-4 text-on-surface-variant sm:block"

@@ -84,9 +84,50 @@ export function AuthScreen() {
       }
     });
 
+    // Confirmación de correo: el enlace llega con ?token_hash=&type=signup
+    // (plantilla personalizada, funciona desde cualquier dispositivo) o con
+    // ?code= (PKCE del mismo navegador). Intercambiar por sesión y llevar al
+    // usuario a su perfil sin volver a mostrar el formulario.
+    const params = new URLSearchParams(window.location.search);
+    const tokenHash = params.get("token_hash");
+    const verifyType = params.get("type");
+    const code = params.get("code");
+
+    void (async () => {
+      if (tokenHash && verifyType) {
+        setLoading(true);
+        const { error: verifyError } = await supabase.auth.verifyOtp({
+          type: "signup" as const,
+          token_hash: tokenHash,
+        });
+        setLoading(false);
+        if (!verifyError && isActive) {
+          window.history.replaceState(null, "", window.location.pathname);
+          nextTarget.current = "/perfil";
+          redirectAfterAuth();
+        } else if (verifyError && isActive) {
+          setError(
+            "El enlace de confirmación no es válido o ya fue usado. Inicia sesión; si tu correo sigue sin confirmar, intenta el enlace otra vez.",
+          );
+        }
+        return;
+      }
+
+      if (code) {
+        const { error: codeError } = await supabase.auth.exchangeCodeForSession(
+          code,
+        );
+        if (!codeError && isActive) {
+          window.history.replaceState(null, "", window.location.pathname);
+          redirectAfterAuth();
+        }
+      }
+    })();
+
     return () => {
       isActive = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function toggleInterest(interest: string) {
