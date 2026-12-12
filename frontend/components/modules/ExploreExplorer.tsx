@@ -11,7 +11,9 @@ const categories: Array<{ value: "todas" | Category; label: string }> = [
   { value: "gastronomia", label: "Gastronomía" },
   { value: "playas", label: "Playas" },
   { value: "naturaleza", label: "Naturaleza" },
-  { value: "motero", label: "Modo Motero" },
+  // "Motero" retirado de la exploración: es un modo de transporte, no una
+  // categoría de destino. Se elige en el planificador DESPUÉS de definir
+  // qué lugares visitar.
 ];
 
 export function ExploreExplorer({

@@ -20,6 +20,7 @@ import { createContentRouter } from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
 import businessLeadsRouter from "./routes/business-leads.js";
 import { createFavoritesRouter } from "./routes/favorites.js";
+import { createUserAlbumRouter } from "./routes/album-photos.js";
 import { ApiError } from "./lib/errors.js";
 import { hasDatabase } from "./lib/db.js";
 import {
@@ -92,6 +93,7 @@ app.use("/api/content", createContentRouter(auth.requireAuth));
 app.use("/api/routes", routesRouter);
 app.use("/api/business-leads", businessLeadsRouter);
 app.use("/api/favorites", createFavoritesRouter({ requireAuth: auth.requireAuth }));
+app.use("/api/album/photos", createUserAlbumRouter({ requireAuth: auth.requireAuth }));
 
 app.use((_req, _res, next) => {
   next(new ApiError(404, "NOT_FOUND", "Ruta no encontrada"));

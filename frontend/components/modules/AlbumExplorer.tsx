@@ -70,11 +70,17 @@ export function AlbumExplorer({ albums }: { albums: Album[] }) {
             className="mt-1 w-full"
             variant="outline"
             icon={<Icon name="plus" className="h-4 w-4" />}
+            onClick={() => {
+              document
+                .getElementById("mis-fotos")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
           >
             Agregar foto
           </Button>
           <p className="text-label-sm text-on-surface-variant">
-            Tus álbumes son privados por defecto. Puedes compartir un enlace cuando lo decidas.
+            Usa «Agregar foto» para guardar tus propias fotos en tu álbum
+            privado.
           </p>
         </div>
       </div>

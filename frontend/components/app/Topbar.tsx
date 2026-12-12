@@ -15,14 +15,16 @@ import { MobileMenu } from "./MobileMenu";
 export function Topbar() {
   const [email, setEmail] = useState<string | null>(null);
   const [initials, setInitials] = useState("·");
+  const [avatarUrl, setAvatarUrl] = useState("");
 
   useEffect(() => {
     let isActive = true;
     const supabase = createClient();
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!isActive) return;
-      const user = session?.user;
+    const readUser = (user: {
+      email?: string;
+      user_metadata?: Record<string, unknown>;
+    } | null) => {
       if (user) {
         setEmail(user.email ?? null);
         const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
@@ -36,16 +38,21 @@ export function Topbar() {
             .map((part) => part[0]?.toUpperCase() ?? "")
             .join("") || "·",
         );
+        setAvatarUrl(typeof meta.avatar_url === "string" ? meta.avatar_url : "");
       } else {
         setEmail(null);
+        setAvatarUrl("");
       }
+    };
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (isActive) readUser(session?.user ?? null);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!isActive) return;
-      setEmail(session?.user?.email ?? null);
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (isActive) readUser(session?.user ?? null);
     });
 
     return () => {
@@ -117,7 +124,16 @@ export function Topbar() {
           className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-low"
           title={email ?? "Iniciar sesión"}
         >
-          {email ? (
+          {email && avatarUrl ? (
+            // URL del usuario: <img> directo (el optimizador solo acepta
+            // hosts en remotePatterns).
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl}
+              alt="Tu foto de perfil"
+              className="h-10 w-10 rounded-full border-2 border-white object-cover"
+            />
+          ) : email ? (
             <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-forest-deep text-sm font-bold text-white">
               {initials}
             </span>

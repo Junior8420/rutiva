@@ -273,7 +273,111 @@ export async function getRoutesWithDetails(): Promise<RouteWithDetail[]> {
   }));
 }
 
+export type AlbumPhoto = {
+  id: string;
+  url: string;
+  caption: string;
+  createdAt: string;
+};
+
+export async function getAlbumPhotos(
+  accessToken: string,
+): Promise<AlbumPhoto[]> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/album/photos`, {
+      cache: "no-store",
+      headers: authorizationHeaders(token),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new ApiRequestError("No se pudieron obtener tus fotos", 0);
+  }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  if (!response.ok) {
+    throw new ApiRequestError(
+      "No se pudieron obtener tus fotos",
+      response.status,
+    );
+  }
+
+  return (await response.json()) as AlbumPhoto[];
+}
+
+export async function addAlbumPhoto(
+  accessToken: string,
+  url: string,
+  caption: string,
+): Promise<AlbumPhoto> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/album/photos`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...authorizationHeaders(token),
+      },
+      body: JSON.stringify({ url, caption }),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new ApiRequestError("No se pudo guardar la foto", 0);
+  }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  if (!response.ok) {
+    throw new ApiRequestError("No se pudo guardar la foto", response.status);
+  }
+
+  return (await response.json()) as AlbumPhoto;
+}
+
+export async function deleteAlbumPhoto(
+  accessToken: string,
+  id: string,
+): Promise<boolean> {
+  const token = requireAccessToken(accessToken);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/album/photos/${id}`, {
+      method: "DELETE",
+      headers: authorizationHeaders(token),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw new ApiRequestError("No se pudo quitar la foto", 0);
+  }
+
+  if (response.status === 401) {
+    throw new ApiRequestError(
+      "Tu sesión ha expirado. Inicia sesión para continuar.",
+      401,
+    );
+  }
+
+  return response.status === 204 || response.ok;
+}
+
 export async function getFavorites(accessToken: string): Promise<Favorite[]> {
+
   const token = requireAccessToken(accessToken);
 
   let response: Response;

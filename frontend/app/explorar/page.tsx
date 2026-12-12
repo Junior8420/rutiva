@@ -11,7 +11,8 @@ const CATEGORY_VALUES: Category[] = [
   "gastronomia",
   "playas",
   "naturaleza",
-  "motero",
+  // "motero" fuera de explorar: es un modo de transporte (se elige en el
+  // planificador después de seleccionar los destinos).
 ];
 
 export const instant = false;

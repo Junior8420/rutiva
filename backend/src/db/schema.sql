@@ -102,6 +102,16 @@ create table if not exists content_stickers (
 alter table content_posts add column if not exists user_id text;
 create index if not exists content_posts_user_id_idx on content_posts(user_id);
 
+-- Fotos propias del usuario en "Mi Álbum" (privadas por defecto).
+create table if not exists user_album_photos (
+  id uuid primary key default uuid_generate_v4(),
+  user_id text not null,
+  url text not null,
+  caption text not null default '',
+  created_at timestamptz not null default now()
+);
+create index if not exists user_album_photos_user_id_idx on user_album_photos(user_id);
+
 create table if not exists favorites (
   id uuid primary key default uuid_generate_v4(),
   user_id text not null,

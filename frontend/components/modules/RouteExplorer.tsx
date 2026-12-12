@@ -179,8 +179,13 @@ export function RouteExplorer({
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Paso 1: definir qué visitar (búsqueda, duración, presupuesto, interés).
+          El transporte (paso 2) va al final: se elige después de los destinos. */}
       <div className="rounded-3xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_160px_160px_180px]">
+        <p className="text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+          Paso 1 · Elige qué visitar
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_160px_180px]">
           <div className="relative">
             <Icon
               name="search"
@@ -198,23 +203,6 @@ export function RouteExplorer({
               className="h-12 w-full rounded-full border border-outline-variant bg-surface-cream pl-12 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-tertiary focus:outline-none"
             />
           </div>
-
-          <label className="flex flex-col gap-1">
-            <span className="text-label-sm font-semibold text-on-surface-variant">
-              Transporte
-            </span>
-            <select
-              value={mode}
-              onChange={(event) => setMode(event.target.value)}
-              className="min-h-[44px] w-full rounded-full border border-outline-variant bg-white px-3 text-sm text-on-surface focus:border-tertiary focus:outline-none"
-            >
-              {ROUTE_MODE_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
 
           <label className="flex flex-col gap-1">
             <span className="text-label-sm font-semibold text-on-surface-variant">
@@ -282,6 +270,30 @@ export function RouteExplorer({
               </button>
             );
           })}
+        </div>
+
+        {/* Paso 2: el transporte se elige después de definir los lugares. */}
+        <div className="mt-4 rounded-2xl bg-surface-cream p-4">
+          <p className="text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">
+            Paso 2 · Elige cómo moverte
+          </p>
+          <p className="mt-1 text-label-sm text-on-surface-variant">
+            Con los lugares ya definidos, selecciona el transporte de tu ruta.
+          </p>
+          <label className="mt-2 flex max-w-xs flex-col gap-1">
+            <span className="sr-only">Transporte</span>
+            <select
+              value={mode}
+              onChange={(event) => setMode(event.target.value)}
+              className="min-h-[44px] w-full rounded-full border border-outline-variant bg-white px-3 text-sm text-on-surface focus:border-tertiary focus:outline-none"
+            >
+              {ROUTE_MODE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
 

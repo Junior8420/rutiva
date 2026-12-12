@@ -30,6 +30,7 @@ type Profile = {
   email: string;
   createdAt: string;
   interests: string[];
+  avatarUrl: string;
 };
 
 function formatDate(value: string): string {
@@ -62,6 +63,10 @@ export default function PerfilPage() {
   const [notAuthenticated, setNotAuthenticated] = useState(false);
   const [favoritesError, setFavoritesError] = useState("");
   const [shared, setShared] = useState(false);
+  const [editingPhoto, setEditingPhoto] = useState(false);
+  const [photoUrlInput, setPhotoUrlInput] = useState("");
+  const [savingPhoto, setSavingPhoto] = useState(false);
+  const [photoError, setPhotoError] = useState("");
 
   useEffect(() => {
     let isActive = true;
@@ -104,6 +109,10 @@ export default function PerfilPage() {
           email: user.email ?? "",
           createdAt: user.created_at ?? "",
           interests,
+          avatarUrl:
+            typeof user.user_metadata?.avatar_url === "string"
+              ? user.user_metadata.avatar_url
+              : "",
         });
       }
 
@@ -148,6 +157,39 @@ export default function PerfilPage() {
     router.refresh();
   }
 
+  // Edición de foto de perfil: guarda la URL en user_metadata.avatar_url.
+  async function handleSavePhoto() {
+    const url = photoUrlInput.trim();
+    setPhotoError("");
+
+    if (!url) {
+      setPhotoError("Pega la URL de una imagen o borra el campo para quitarla.");
+      return;
+    }
+    if (!/^https:\/\/.+/i.test(url) || url.startsWith("https://") === false) {
+      setPhotoError("La URL debe empezar por https://");
+      return;
+    }
+
+    setSavingPhoto(true);
+    const supabase = createClient();
+    const { error: updateError } = await supabase.auth.updateUser({
+      data: { avatar_url: url },
+    });
+    setSavingPhoto(false);
+
+    if (updateError) {
+      setPhotoError("No pudimos guardar tu foto. Intenta de nuevo.");
+      return;
+    }
+
+    setProfile((current) =>
+      current ? { ...current, avatarUrl: url } : current,
+    );
+    setEditingPhoto(false);
+    setPhotoUrlInput("");
+  }
+
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -188,9 +230,20 @@ export default function PerfilPage() {
       <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-forest-deep text-2xl font-bold text-amber-gold">
-              {initials(profile.email)}
-            </span>
+            {profile.avatarUrl ? (
+              // <img> y no next/image: la URL la pone el usuario y el
+              // optimizador solo acepta hosts en remotePatterns.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={profile.avatarUrl}
+                alt="Tu foto de perfil"
+                className="h-24 w-24 shrink-0 rounded-full border border-outline-variant object-cover"
+              />
+            ) : (
+              <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-forest-deep text-2xl font-bold text-amber-gold">
+                {initials(profile.email)}
+              </span>
+            )}
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-[32px] leading-[36px] font-bold tracking-tight text-on-surface sm:text-[40px] sm:leading-[44px]">
@@ -207,6 +260,18 @@ export default function PerfilPage() {
               <p className="mt-1 text-label-sm text-on-surface-variant">
                 Miembro desde {formatDate(profile.createdAt)}
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingPhoto((current) => !current);
+                  setPhotoError("");
+                  setPhotoUrlInput(profile.avatarUrl);
+                }}
+                className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-outline-variant bg-white px-3 text-xs font-semibold text-on-surface transition hover:bg-surface-container-low"
+              >
+                <Icon name="camera" className="h-4 w-4" />
+                {profile.avatarUrl ? "Cambiar foto" : "Editar foto"}
+              </button>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -254,6 +319,52 @@ export default function PerfilPage() {
             hint="cuenta de usuario"
           />
         </div>
+
+        {editingPhoto ? (
+          <form
+            className="mt-4 flex flex-col gap-2 rounded-2xl border border-outline-variant bg-surface-cream p-4 sm:flex-row sm:items-start"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleSavePhoto();
+            }}
+          >
+            <div className="flex-1">
+              <label
+                htmlFor="avatar-url"
+                className="text-label-sm font-semibold text-on-surface"
+              >
+                URL de tu foto (https)
+              </label>
+              <input
+                id="avatar-url"
+                name="avatar-url"
+                type="url"
+                inputMode="url"
+                placeholder="https://ejemplo.com/mi-foto.jpg"
+                value={photoUrlInput}
+                onChange={(event) => setPhotoUrlInput(event.target.value)}
+                className="mt-1 h-11 w-full rounded-xl border border-outline-variant bg-white px-3 text-sm text-on-surface focus:border-tertiary focus:outline-none"
+              />
+              {photoError ? (
+                <p className="mt-1 text-xs font-medium text-error" role="alert">
+                  {photoError}
+                </p>
+              ) : null}
+            </div>
+            <div className="flex items-end gap-2 sm:pt-6">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setEditingPhoto(false)}
+              >
+                Cancelar
+              </Button>
+              <Button type="submit" disabled={savingPhoto}>
+                {savingPhoto ? "Guardando…" : "Guardar foto"}
+              </Button>
+            </div>
+          </form>
+        ) : null}
       </section>
 
       {favoritesError ? (
