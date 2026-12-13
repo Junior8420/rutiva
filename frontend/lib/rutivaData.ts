@@ -1257,7 +1257,6 @@ export const AUTH_INTERESTS = [
   "Gastronomía",
   "Playas",
   "Fotografía",
-  "Motero",
 ] as const;
 
 export interface AuthSocial {
