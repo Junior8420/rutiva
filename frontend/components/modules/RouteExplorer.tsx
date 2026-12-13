@@ -10,9 +10,11 @@ import { Rating } from "@/components/ui/Rating";
 import { ApiRequestError, createFavorite, deleteFavorite } from "@/lib/api";
 import {
   GooglePlacesMap,
+} from "@/components/modules/GooglePlacesMap";
+import {
   colorForCategory,
   type MapPlace,
-} from "@/components/modules/GooglePlacesMap";
+} from "@/lib/mapData";
 import {
   ROUTE_BUDGET_OPTIONS,
   ROUTE_DURATION_OPTIONS,

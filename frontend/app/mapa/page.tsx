@@ -1,4 +1,6 @@
-import { GooglePlacesMap, colorForCategory, type MapPlace } from "@/components/modules/GooglePlacesMap";
+import { GooglePlacesMap } from "@/components/modules/GooglePlacesMap";
+import { colorForCategory } from "@/lib/mapData";
+import { type MapPlace } from "@/lib/mapData";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/app/Icon";
