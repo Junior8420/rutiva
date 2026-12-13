@@ -18,7 +18,8 @@ type BusinessRow = {
   services: string[] | null;
   lat: string | number | null;
   lng: string | number | null;
-};
+  whatsapp: string | null;
+  };
 
 function mapBusiness(row: BusinessRow): Business {
   const mapped = {
@@ -38,6 +39,7 @@ function mapBusiness(row: BusinessRow): Business {
     services: row.services ?? [],
     lat: row.lat === null ? null : Number(row.lat),
     lng: row.lng === null ? null : Number(row.lng),
+    whatsapp: row.whatsapp ?? null,
   };
 
   // El schema real permite null en rating/reviews/price/hours; la interfaz

@@ -114,6 +114,8 @@ export interface Business {
   description: string;
   tags: string[];
   services: string[];
+  /** Número de WhatsApp del negocio (solo si él lo compartió). */
+  whatsapp?: string | null;
 }
 
 export interface Album {

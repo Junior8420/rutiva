@@ -2,13 +2,14 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Icon, type IconName } from "@/components/app/Icon";
-import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Rating } from "@/components/ui/Rating";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DestinationCard } from "@/components/modules/DestinationCard";
+import { DestinationReviews } from "@/components/modules/DestinationReviews";
+import { PlacesMap } from "@/components/modules/PlacesMap";
 import { FavoriteButton } from "@/components/modules/FavoriteButton";
 import { CATEGORY_META } from "@/lib/rutivaData";
 import { getFavorites, getDestinationBySlug, getDestinations } from "@/lib/api";
@@ -262,36 +263,50 @@ export default async function DestinoPage({
         </section>
       ) : null}
 
+      {destination.lat != null && destination.lng != null ? (
+        <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
+          <SectionHeader
+            title="Ubicación"
+            description="Encuéntralo en el mapa y navega hasta el lugar."
+            icon="pin"
+          />
+          <div className="mt-4">
+            <PlacesMap
+              places={[
+                {
+                  key: `destino-${destination.slug}`,
+                  name: destination.name,
+                  lat: destination.lat,
+                  lng: destination.lng,
+                  color: CATEGORY_META[destination.category]?.className?.includes("amber")
+                    ? "#B8860B"
+                    : "#1B7A5E",
+                },
+              ]}
+              height="300px"
+            />
+          </div>
+          <div className="mt-3">
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${destination.lat},${destination.lng}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-amber-vivid px-4 text-sm font-semibold text-forest-deep"
+            >
+              <span aria-hidden>↗</span> Cómo llegar (Google Maps)
+            </a>
+          </div>
+        </section>
+      ) : null}
+
       <section className="rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:p-6">
         <SectionHeader
-          title="Reseñas"
-          description="Opiniones de viajeros que ya visitaron este lugar."
+          title="Reseñas de viajeros"
+          description="Opiniones reales de usuarios con cuenta en Rutiva."
           icon="star"
         />
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {detail.reviews.length === 0 ? (
-            <p className="text-body-sm text-on-surface-variant sm:col-span-3">
-              Aún no hay reseñas de este lugar. Las que aparezcan aquí serán de viajeros reales de
-              la comunidad.
-            </p>
-          ) : (
-            detail.reviews.map((review) => (
-              <div
-                key={review.name}
-                className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-4"
-              >
-                <div className="flex items-center gap-2">
-                  <Avatar name={review.name} tone={review.tone} className="h-9 w-9 text-[10px]" />
-                  <div className="min-w-0">
-                    <p className="text-label-sm text-on-surface">{review.name}</p>
-                    <Rating value={review.rating} />
-                  </div>
-                </div>
-                <p className="mt-1 text-label-sm text-on-surface-variant">{review.date}</p>
-                <p className="mt-2 text-body-sm leading-5 text-on-surface">{review.text}</p>
-              </div>
-            ))
-          )}
+        <div className="mt-4">
+          <DestinationReviews slug={destination.slug} />
         </div>
       </section>
 

@@ -15,6 +15,7 @@ const rateLimit = rateLimitImport as unknown as (options: {
   legacyHeaders: boolean;
 }) => RequestHandler;
 import destinationsRouter from "./routes/destinations.js";
+import { createDestinationReviewsRouter } from "./routes/destination-reviews.js";
 import businessesRouter from "./routes/businesses.js";
 import { createContentRouter } from "./routes/content.js";
 import routesRouter from "./routes/routes.js";
@@ -87,6 +88,7 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+app.use("/api/destinations", createDestinationReviewsRouter({ requireAuth: auth.requireAuth }));
 app.use("/api/destinations", destinationsRouter);
 app.use("/api/businesses", businessesRouter);
 app.use("/api/content", createContentRouter(auth.requireAuth));

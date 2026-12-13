@@ -28,6 +28,22 @@ create table if not exists destination_details (
   reviews jsonb not null default '[]'
 );
 
+-- Reseñas reales escritas por usuarios autenticados (una por usuario y lugar).
+create table if not exists destination_reviews (
+  id uuid primary key default uuid_generate_v4(),
+  user_id text not null,
+  destination_slug text not null references destinations(slug) on delete cascade,
+  author_name text not null,
+  rating int not null check (rating between 1 and 5),
+  body text not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, destination_slug)
+);
+create index if not exists destination_reviews_slug_idx on destination_reviews(destination_slug);
+
+-- Contacto por WhatsApp de las empresas (vacío hasta que el negocio lo comparta).
+alter table businesses add column if not exists whatsapp text;
+
 create table if not exists businesses (
   id uuid primary key default uuid_generate_v4(),
   slug text unique not null,

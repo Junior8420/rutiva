@@ -120,6 +120,8 @@ export interface Business {
   // Coordenadas reales para el mapa (geocodificadas; null si falta).
   lat?: number | null;
   lng?: number | null;
+  // Número de WhatsApp del negocio (solo si él lo compartió).
+  whatsapp?: string | null;
 }
 
 export interface Album {

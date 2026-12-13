@@ -384,6 +384,74 @@ describe("Rutiva backend", () => {
     });
   });
 
+
+  describe("Reseñas de destinos", () => {
+    const REVIEW_SLUG = "plaza-armas-piura";
+    const REVIEW_USER = "user-reviews-test-1";
+
+    it("GET /api/destinations/:slug/reviews es público", async () => {
+      const res = await request(app).get(`/api/destinations/${REVIEW_SLUG}/reviews`);
+      assert.equal(res.status, 200);
+      assert.ok(Array.isArray(res.body));
+    });
+
+    it("POST de reseña sin token devuelve 401", async () => {
+      const res = await request(app)
+        .post(`/api/destinations/${REVIEW_SLUG}/reviews`)
+        .send({ rating: 5, body: "Un lugar muy bonito." });
+      assert.equal(res.status, 401);
+    });
+
+    it("POST con rating fuera de rango devuelve 400", async () => {
+      const res = await request(app)
+        .post(`/api/destinations/${REVIEW_SLUG}/reviews`)
+        .set("Authorization", bearer(REVIEW_USER))
+        .send({ rating: 9, body: "Un lugar muy bonito." });
+      assert.equal(res.status, 400);
+      assert.equal(res.body.error.code, "VALIDATION");
+    });
+
+    it("POST con texto muy corto devuelve 400", async () => {
+      const res = await request(app)
+        .post(`/api/destinations/${REVIEW_SLUG}/reviews`)
+        .set("Authorization", bearer(REVIEW_USER))
+        .send({ rating: 4, body: "cort" });
+      assert.equal(res.status, 400);
+    });
+
+    it("POST de slug inexistente devuelve 404", async () => {
+      const res = await request(app)
+        .post("/api/destinations/slug-que-no-existe/reviews")
+        .set("Authorization", bearer(REVIEW_USER))
+        .send({ rating: 4, body: "Reseña para destino inexistente." });
+      assert.equal(res.status, 404);
+    });
+
+    it("Crea y actualiza la reseña del usuario del token", async () => {
+      const created = await request(app)
+        .post(`/api/destinations/${REVIEW_SLUG}/reviews`)
+        .set("Authorization", bearer(REVIEW_USER))
+        .send({ rating: 5, body: "Reseña de prueba automatica: la plaza es hermosa." });
+      assert.equal(created.status, 201);
+      assert.equal(created.body.rating, 5);
+
+      const updated = await request(app)
+        .post(`/api/destinations/${REVIEW_SLUG}/reviews`)
+        .set("Authorization", bearer(REVIEW_USER))
+        .send({ rating: 4, body: "Reseña de prueba automatica actualizada." });
+      assert.equal(updated.status, 201);
+      assert.equal(updated.body.rating, 4);
+
+      const list = await request(app).get(`/api/destinations/${REVIEW_SLUG}/reviews`);
+      const mine = list.body.filter(
+        (review: { body: string }) =>
+          review.body.includes("Reseña de prueba automatica")
+      );
+      assert.equal(mine.length, 1);
+      assert.equal(mine[0].rating, 4);
+    });
+  });
+
   it("GET /ruta-inexistente devuelve 404", async () => {
     const res = await request(app).get("/api/ruta-inexistente");
 

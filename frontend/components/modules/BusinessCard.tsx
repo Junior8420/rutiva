@@ -51,13 +51,26 @@ export function BusinessCard({ business }: { business: Business }) {
 
         <div className="mt-2 flex items-center justify-between gap-2 border-t border-outline-variant/60 pt-3">
           <span className="text-label-sm text-on-surface-variant">{business.price}</span>
-          <Link
-            href={`/empresas/${business.slug}`}
-            className="inline-flex items-center gap-1 text-label-sm font-semibold text-tertiary hover:underline"
-          >
-            Ver perfil
-            <Icon name="arrow-right" className="h-4 w-4" />
-          </Link>
+          <div className="flex items-center gap-2">
+            {business.whatsapp ? (
+              <a
+                href={`https://wa.me/${business.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Hola, los contacto desde Rutiva sobre ${business.name}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-emerald-vivid px-3 text-label-sm font-semibold text-white transition hover:opacity-90"
+              >
+                <Icon name="comment" className="h-4 w-4" />
+                WhatsApp
+              </a>
+            ) : null}
+            <Link
+              href={`/empresas/${business.slug}`}
+              className="inline-flex items-center gap-1 text-label-sm font-semibold text-tertiary hover:underline"
+            >
+              Ver perfil
+              <Icon name="arrow-right" className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>
