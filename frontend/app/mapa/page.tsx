@@ -44,7 +44,7 @@ export default async function MapaPage() {
       <PageHeader
         eyebrow="Explorar"
         title="Mapa"
-        description="Todos los lugares turísticos de Piura en un mapa real de Google: toca un marcador para ver el destino y navegar hasta él."
+        description="Todos los lugares turísticos de Piura en un mapa real: toca un marcador para ver el destino y navegar hasta él."
         actions={
           <>
             <Badge variant="green">
