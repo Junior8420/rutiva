@@ -8,9 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Rating } from "@/components/ui/Rating";
 import { ApiRequestError, createFavorite, deleteFavorite } from "@/lib/api";
-import {
-  GooglePlacesMap,
-} from "@/components/modules/GooglePlacesMap";
+import { PlacesMap } from "@/components/modules/PlacesMap";
 import {
   colorForCategory,
   type MapPlace,
@@ -46,7 +44,6 @@ type RouteExplorerProps = {
   accessToken?: string;
   /** nombre normalizado -> coordenadas reales, para marcar la ruta en el mapa */
   coordsByName?: Record<string, { lat: number; lng: number }>;
-  apiKey?: string;
 };
 
 export function RouteExplorer({
@@ -55,7 +52,6 @@ export function RouteExplorer({
   favoriteBySlug: initialFavoriteBySlug,
   accessToken,
   coordsByName = {},
-  apiKey,
 }: RouteExplorerProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -570,10 +566,9 @@ export function RouteExplorer({
                       navegar.
                     </p>
                     <div className="mt-3">
-                      <GooglePlacesMap
+                      <PlacesMap
                         places={routePlaces}
                         route={routePlaces}
-                        apiKey={apiKey}
                         height="380px"
                       />
                     </div>

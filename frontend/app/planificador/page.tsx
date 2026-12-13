@@ -120,7 +120,6 @@ export default async function PlanificadorPage() {
             : undefined
         }
         coordsByName={coordsByName}
-        apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
       />
 
       <div className="rounded-2xl border border-outline-variant/70 bg-white p-4 shadow-sm sm:p-5">

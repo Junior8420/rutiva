@@ -1,6 +1,5 @@
-import { GooglePlacesMap } from "@/components/modules/GooglePlacesMap";
-import { colorForCategory } from "@/lib/mapData";
-import { type MapPlace } from "@/lib/mapData";
+import { PlacesMap } from "@/components/modules/PlacesMap";
+import { colorForCategory, type MapPlace } from "@/lib/mapData";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/app/Icon";
@@ -40,8 +39,6 @@ export default async function MapaPage() {
       })),
   ];
 
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -73,7 +70,7 @@ export default async function MapaPage() {
           marcador para ver su nombre y entrar a su ficha.
         </p>
         <div className="mt-3">
-          <GooglePlacesMap places={places} apiKey={apiKey} height="520px" />
+          <PlacesMap places={places} height="520px" />
         </div>
       </section>
     </div>
