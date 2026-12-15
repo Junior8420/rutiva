@@ -25,10 +25,20 @@ export function HeroSearch({ items }: HeroSearchProps) {
   const blurTimer = useRef<number | null>(null);
 
   const suggestions = useMemo(() => {
-    const clean = query.trim().toLowerCase();
+    const clean = query
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
     if (clean.length < 2) return [];
     return items
-      .filter((item) => item.name.toLowerCase().includes(clean))
+      .filter((item) =>
+        item.name
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .includes(clean),
+      )
       .slice(0, 6);
   }, [items, query]);
 
