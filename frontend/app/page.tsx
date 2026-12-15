@@ -6,6 +6,7 @@ import { PlannerCard } from "@/components/home/PlannerCard";
 import { RouteCard } from "@/components/home/RouteCard";
 import { StickerCollection } from "@/components/home/StickerCollection";
 import { createClient } from "@/lib/supabase/server";
+import { getDestinations } from "@/lib/api";
 
 export const instant = false;
 
@@ -17,10 +18,16 @@ export default async function Home() {
     data: { session },
   } = await supabase.auth.getSession();
   const authenticated = Boolean(session?.user);
+  const destinations = await getDestinations();
+  const searchItems = destinations.map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    category: d.category,
+  }));
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
-      <HomeHero authenticated={authenticated} />
+      <HomeHero authenticated={authenticated} searchItems={searchItems} />
       <CategoryGrid />
 
       <section className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-6">

@@ -74,6 +74,26 @@ export function AuthScreen({
     // El modo inicial llega como prop desde el servidor (/auth?modo=registro).
   }, []);
 
+  /** Inicio de sesión social (Google, Facebook) vía OAuth de Supabase. */
+  async function handleSocial(provider: "google" | "facebook") {
+    setError("");
+    setNotice("");
+    setLoading(true);
+    const supabase = createClient();
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: `${window.location.origin}${nextTarget.current}`,
+      },
+    });
+    setLoading(false);
+    if (oauthError) {
+      setError(
+        "Este proveedor aún no está disponible. Mientras tanto, entra con tu correo y contraseña.",
+      );
+    }
+  }
+
   function redirectAfterAuth() {
     router.replace(nextTarget.current);
     router.refresh();
@@ -666,6 +686,38 @@ export function AuthScreen({
                   </Button>
                 </form>
               )}
+
+              {mode === "login" || mode === "register" ? (
+                <>
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="h-px flex-1 bg-outline-variant" />
+                    <span className="text-xs uppercase tracking-wider text-on-surface-variant">
+                      o continúa con
+                    </span>
+                    <span className="h-px flex-1 bg-outline-variant" />
+                  </div>
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleSocial("google")}
+                      disabled={loading}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-outline-variant bg-white px-4 text-sm font-semibold text-on-surface transition hover:bg-surface-container-low"
+                    >
+                      <Icon name="google" className="h-4 w-4" />
+                      Continuar con Google
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleSocial("facebook")}
+                      disabled={loading}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-outline-variant bg-white px-4 text-sm font-semibold text-on-surface transition hover:bg-surface-container-low"
+                    >
+                      <Icon name="facebook" className="h-4 w-4" />
+                      Continuar con Facebook
+                    </button>
+                  </div>
+                </>
+              ) : null}
 
               <div className="mt-3 flex flex-col gap-1 text-label-sm text-on-surface-variant">
                 {mode === "login" ? (

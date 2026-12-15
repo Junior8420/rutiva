@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import { RutivaShell } from "@/components/app/RutivaShell";
 import "./globals.css";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="flex min-h-full flex-col bg-surface text-on-surface">
         <RutivaShell>{children}</RutivaShell>
+        <Analytics />
       </body>
     </html>
   );

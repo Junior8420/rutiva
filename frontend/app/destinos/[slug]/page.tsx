@@ -91,8 +91,35 @@ export default async function DestinoPage({
     ),
   ].slice(0, 3);
 
+  // SEO: datos estructurados de atractivo turístico para Google.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: destination.name,
+    description: destination.description,
+    image: destination.image,
+    ...(destination.lat != null && destination.lng != null
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: destination.lat,
+            longitude: destination.lng,
+          },
+        }
+      : {}),
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Piura",
+      addressCountry: "PE",
+    },
+  };
+
   return (
     <div className="flex flex-col gap-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader
         backHref="/destinos"
         backLabel="Destinos"

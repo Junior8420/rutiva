@@ -1,8 +1,15 @@
 import Image from "next/image";
+import { HeroSearch, type SearchItem } from "@/components/home/HeroSearch";
 import Link from "next/link";
 import { Icon } from "@/components/app/Icon";
 
-export function HomeHero({ authenticated = false }: { authenticated?: boolean }) {
+export function HomeHero({
+  authenticated = false,
+  searchItems = [],
+}: {
+  authenticated?: boolean;
+  searchItems?: SearchItem[];
+}) {
   return (
     <section className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl shadow-sm sm:min-h-[320px] lg:min-h-[290px]">
       <Image
@@ -30,34 +37,7 @@ export function HomeHero({ authenticated = false }: { authenticated?: boolean })
             planificar.
           </p>
 
-          <form
-            action="/explorar"
-            method="get"
-            role="search"
-            className="flex max-w-lg items-center gap-2 rounded-full border border-outline-variant bg-white p-1.5 pl-4 shadow-md"
-          >
-            <Icon
-              name="search"
-              className="h-5 w-5 shrink-0 text-on-surface-variant"
-            />
-            <label htmlFor="hero-search" className="sr-only">
-              Buscar destinos, restaurantes, rutas
-            </label>
-            <input
-              id="hero-search"
-              name="q"
-              type="search"
-              placeholder="Buscar destinos, restaurantes, rutas..."
-              className="min-w-0 flex-1 border-0 bg-transparent text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0"
-            />
-            <button
-              type="submit"
-              aria-label="Buscar"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-tertiary text-on-tertiary hover:opacity-90"
-            >
-              <Icon name="search" className="h-5 w-5" />
-            </button>
-          </form>
+          <HeroSearch items={searchItems} />
 
           {authenticated ? null : (
             <div className="mt-1 flex flex-wrap items-center gap-2">
