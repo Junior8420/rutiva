@@ -28,12 +28,7 @@ export function AppSidebar() {
           label="Cómo moverte"
           icon="navigation"
         />
-        <NavLink
-          href="/exploradores"
-          label="Exploradores"
-          icon="users"
-          badge="Nuevo"
-        />
+        <NavLink href="/exploradores" label="Exploradores" icon="users" />
         <NavLink href="/para-negocios" label="Para negocios" icon="store" />
         <NavLink href="/ayuda" label="Ayuda" icon="comment" />
         <NavLink href="/auth" label="Cuenta" icon="user" />
@@ -42,7 +37,7 @@ export function AppSidebar() {
       <NavSection label="Descubrir">
         <NavLink href="/album" label="Mi Álbum" icon="album" />
         <NavLink href="/favoritos" label="Favoritos" icon="heart" />
-        <NavLink href="/estampitas" label="Stickers" icon="sticker" />
+        <NavLink href="/estampitas" label="Estampitas" icon="sticker" />
         <NavLink href="/comunidad" label="Comunidad" icon="community" />
         <NavLink href="/empresas" label="Empresas" icon="store" />
         <NavLink href="/perfil" label="Perfil" icon="user" />

@@ -93,7 +93,7 @@ export function MobileMenu() {
           <NavLink href="/auth" label="Cuenta" icon="user" />
           <NavLink href="/album" label="Mi Álbum" icon="album" />
           <NavLink href="/favoritos" label="Favoritos" icon="heart" />
-          <NavLink href="/estampitas" label="Stickers" icon="sticker" />
+          <NavLink href="/estampitas" label="Estampitas" icon="sticker" />
           <NavLink href="/comunidad" label="Comunidad" icon="community" />
           <NavLink href="/perfil" label="Perfil" icon="user" />
         </nav>
