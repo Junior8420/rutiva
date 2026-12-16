@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/app/Icon";
 
+// La 404 también pasa por el layout (que lee la sesión), así que es dinámica.
+export const instant = false;
+
 export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">

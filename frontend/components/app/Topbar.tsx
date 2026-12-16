@@ -12,7 +12,7 @@ import { MobileMenu } from "./MobileMenu";
  * (mejores prácticas: 3-7 ítems, cabecera con nombre y correo,
  * "Cerrar sesión" al final separado, cierre con clic fuera y Escape).
  */
-export function Topbar() {
+export function Topbar({ guestMode = false }: { guestMode?: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
   const [nombre, setNombre] = useState("");
@@ -106,7 +106,7 @@ export function Topbar() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-outline-variant bg-surface/95 px-4 backdrop-blur sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
-        <MobileMenu />
+        {guestMode ? null : <MobileMenu />}
         <Link
           href="/"
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-outline-variant bg-white px-3 text-sm font-medium text-on-surface shadow-sm sm:px-4"

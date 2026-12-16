@@ -4,6 +4,10 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { BusinessInterestForm } from "@/components/modules/BusinessInterestForm";
 import { BusinessPartnerLanding } from "@/components/modules/BusinessPartnerLanding";
 
+// El layout lee la sesion (visitante vs app), asi que esta pagina es dinamica.
+export const instant = false;
+
+
 export default function ParaNegociosPage() {
   return (
     <div className="flex flex-col gap-4 pb-24 lg:pb-0">

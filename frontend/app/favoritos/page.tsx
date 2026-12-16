@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { FavoritesExplorer } from "@/components/modules/FavoritesExplorer";
 
+
 export default function FavoritosPage() {
   const [copied, setCopied] = useState(false);
 

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { StatCard } from "@/components/ui/StatCard";
 import { type Favorite, type FavoriteType } from "@/lib/rutivaData";
 
+
 const TYPE_LABEL: Record<FavoriteType, string> = {
   destino: "Destino",
   ruta: "Ruta",

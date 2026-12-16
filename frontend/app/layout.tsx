@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import { RutivaShell } from "@/components/app/RutivaShell";
+import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -57,14 +58,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+// El shell depende de la sesion (visitante = solo portada, sin sidebar).
+export const instant = false;
+
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  // El shell depende de la sesion (visitante = solo portada, sin sidebar).
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
   return (
     <html
       lang="es"
       className={`${playfair.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-on-surface">
-        <RutivaShell>{children}</RutivaShell>
+        <RutivaShell authenticated={Boolean(session?.user)}>
+          {children}
+        </RutivaShell>
         <Analytics />
       </body>
     </html>

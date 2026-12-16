@@ -3,6 +3,10 @@ import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { TransportExplorer } from "@/components/modules/TransportExplorer";
 
+// El layout lee la sesion (visitante vs app), asi que esta pagina es dinamica.
+export const instant = false;
+
+
 export default function ComoMovertePage() {
   return (
     <div className="flex flex-col gap-4 pb-24 lg:pb-0">

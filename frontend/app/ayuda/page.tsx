@@ -6,6 +6,10 @@ import { ContactSection } from "@/components/modules/ContactSection";
 import { HelpExplorer } from "@/components/modules/HelpExplorer";
 import { HELP_LINKS } from "@/lib/rutivaData";
 
+// El layout lee la sesion (visitante vs app), asi que esta pagina es dinamica.
+export const instant = false;
+
+
 export default function AyudaPage() {
   return (
     <div className="flex flex-col gap-4 pb-24 lg:pb-0">

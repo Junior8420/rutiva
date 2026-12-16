@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+// El layout lee la sesion (visitante vs app), asi que esta pagina es dinamica.
+export const instant = false;
+
+
 export const metadata: Metadata = {
   title: "Términos de uso",
   description: "Términos de uso de Rutiva.",
