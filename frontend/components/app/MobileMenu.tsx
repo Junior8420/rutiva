@@ -88,7 +88,6 @@ export function MobileMenu() {
             icon="navigation"
           />
           <NavLink href="/exploradores" label="Exploradores" icon="users" />
-          <NavLink href="/para-negocios" label="Para negocios" icon="store" />
           <NavLink href="/ayuda" label="Ayuda" icon="comment" />
           <NavLink href="/auth" label="Cuenta" icon="user" />
           <NavLink href="/album" label="Mi Álbum" icon="album" />
