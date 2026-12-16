@@ -30,7 +30,6 @@ export function AppSidebar() {
         />
         <NavLink href="/exploradores" label="Exploradores" icon="users" />
         <NavLink href="/ayuda" label="Ayuda" icon="comment" />
-        <NavLink href="/auth" label="Cuenta" icon="user" />
       </NavSection>
 
       <NavSection label="Descubrir">

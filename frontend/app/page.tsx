@@ -5,6 +5,7 @@ import { MapCard } from "@/components/home/MapCard";
 import { PlannerCard } from "@/components/home/PlannerCard";
 import { RouteCard } from "@/components/home/RouteCard";
 import { StickerCollection } from "@/components/home/StickerCollection";
+import { LandingPresentacion } from "@/components/home/LandingPresentacion";
 import { createClient } from "@/lib/supabase/server";
 import { getDestinations } from "@/lib/api";
 
@@ -18,6 +19,13 @@ export default async function Home() {
     data: { session },
   } = await supabase.auth.getSession();
   const authenticated = Boolean(session?.user);
+
+  // Visitantes sin sesion ven la presentacion (que es Rutiva, mision,
+  // vision, como ayuda) antes que la app completa.
+  if (!authenticated) {
+    return <LandingPresentacion />;
+  }
+
   const destinations = await getDestinations();
   const searchItems = destinations.map((d) => ({
     slug: d.slug,
