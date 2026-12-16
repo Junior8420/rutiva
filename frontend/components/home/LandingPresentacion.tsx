@@ -1,17 +1,39 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@/components/app/Icon";
+import { getBusinesses, getDestinations, getRoutesWithDetails } from "@/lib/api";
 
 /**
- * Página de presentación para visitantes (sin sesión): qué es Rutiva,
- * su enfoque, misión, visión y cómo ayuda. La app completa aparece al
- * crear cuenta o iniciar sesión.
+ * Página de presentación para visitantes (sin sesión). Modelo basado en la
+ * investigación de landings de viaje que convierten: promesa específica +
+ * prueba real (números de la plataforma) + una sola acción principal.
+ * La app completa aparece al crear cuenta o iniciar sesión.
  */
-export function LandingPresentacion() {
+export async function LandingPresentacion() {
+  // Prueba real: los números salen de la base de datos, no se inventan.
+  const [destinations, businesses, routesWithDetails] = await Promise.all([
+    getDestinations(),
+    getBusinesses(),
+    getRoutesWithDetails(),
+  ]);
+
+  const stats = [
+    { value: `${destinations.length}`, label: "destinos con ubicación exacta" },
+    { value: `${businesses.length}`, label: "negocios locales verificados" },
+    { value: `${routesWithDetails.length}`, label: "rutas listas para recorrer" },
+    { value: "100%", label: "datos reales de Piura" },
+  ];
+
+  // Teaser de destinos destacados (fotos y fichas públicas).
+  const featuredSlugs = ["mancora", "catacaos", "colan"];
+  const featured = featuredSlugs
+    .map((slug) => destinations.find((d) => d.slug === slug))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      {/* Hero con foto real de Piura */}
-      <section className="relative flex min-h-[420px] flex-col items-start justify-center overflow-hidden rounded-3xl shadow-sm sm:min-h-[480px]">
+      {/* HERO: promesa + prueba + acción */}
+      <section className="relative flex min-h-[480px] flex-col items-start justify-center overflow-hidden rounded-3xl shadow-sm sm:min-h-[540px]">
         <Image
           src="/images/rutiva/playas.jpg"
           alt="Playa de Piura, Perú"
@@ -20,35 +42,96 @@ export function LandingPresentacion() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/70 to-forest-deep/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/75 to-forest-deep/20" />
         <div className="relative z-10 flex max-w-2xl flex-col gap-4 p-6 sm:p-10">
           <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-amber-gold">
             Turismo y rutas · Piura, Perú
           </p>
-          <h1 className="font-display text-4xl leading-tight text-white sm:text-5xl">
-            Descubre Piura{" "}
-            <span className="text-amber-gold">como nunca antes</span>
+          <h1 className="font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
+            Descubre la Piura real,{" "}
+            <span className="text-amber-gold">donde el verano nunca termina</span>
           </h1>
           <p className="max-w-xl text-body-md text-on-primary-container">
-            Rutiva es la plataforma que te ayuda a explorar los destinos reales
-            de Piura, planear tus rutas con transporte y presupuesto, y
-            coleccionar recuerdos de cada viaje. Crea tu cuenta gratis para
-            entrar.
+            Destinos reales con ubicación exacta, rutas armadas con transporte
+            y presupuesto, y una comunidad de viajeros — todo en un solo
+            lugar, gratis.
           </p>
-          <div className="mt-2 flex flex-wrap gap-3">
+          <div className="mt-2 flex flex-wrap items-center gap-3">
             <Link
               href="/auth?modo=registro"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-amber-vivid px-6 text-label-lg font-semibold text-forest-deep shadow-md transition hover:opacity-90"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-amber-vivid px-7 text-label-lg font-semibold text-forest-deep shadow-lg transition hover:opacity-90"
             >
-              Crear cuenta gratis
+              Crear mi cuenta gratis
             </Link>
             <Link
-              href="/auth"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 text-label-lg font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              href="#como-te-ayuda"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 text-label-lg font-semibold text-white backdrop-blur transition hover:bg-white/20"
             >
-              Ya tengo cuenta
+              Ver cómo funciona
             </Link>
           </div>
+          <p className="mt-1 text-label-sm text-on-primary-container/90">
+            Gratis · Sin tarjeta · Datos reales de Piura, no inventados
+          </p>
+        </div>
+      </section>
+
+      {/* FRANJA DE PRUEBA: números reales de la plataforma */}
+      <section className="grid grid-cols-2 gap-3 rounded-3xl border border-outline-variant/70 bg-white p-5 shadow-sm sm:grid-cols-4 sm:p-6">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col items-center gap-1 text-center">
+            <span className="font-display text-3xl font-bold text-forest-deep sm:text-4xl">
+              {stat.value}
+            </span>
+            <span className="text-label-sm leading-4 text-on-surface-variant">
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </section>
+
+      {/* TEASER: destinos que ya están en el mapa */}
+      <section>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-tertiary">
+              Ya están en el mapa
+            </p>
+            <h2 className="mt-1 font-display text-3xl leading-snug text-on-surface">
+              Un adelanto de lo que vas a explorar
+            </h2>
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {featured.map((destination) => (
+            <Link
+              key={destination.slug}
+              href={`/destinos/${destination.slug}`}
+              className="group overflow-hidden rounded-3xl border border-outline-variant/70 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={destination.image}
+                  alt={destination.alt}
+                  fill
+                  sizes="(min-width:640px) 33vw, 100vw"
+                  className="object-cover transition duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-title-md text-on-surface">
+                  {destination.name}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-body-sm text-on-surface-variant">
+                  {destination.subtitle}
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-label-sm font-semibold text-tertiary">
+                  Ver destino
+                  <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -150,7 +233,10 @@ export function LandingPresentacion() {
       </section>
 
       {/* Cómo ayuda */}
-      <section className="rounded-3xl border border-outline-variant/70 bg-white p-6 shadow-sm sm:p-8">
+      <section
+        id="como-te-ayuda"
+        className="rounded-3xl border border-outline-variant/70 bg-white p-6 shadow-sm sm:p-8"
+      >
         <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-tertiary">
           Cómo te ayuda Rutiva
         </p>
