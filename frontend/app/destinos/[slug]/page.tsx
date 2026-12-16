@@ -201,17 +201,10 @@ export default async function DestinoPage({
 
             <div className="mt-4 grid grid-cols-2 gap-2">
               <Fact icon="clock" label="Duración" value={destination.duration} />
-              <Fact icon="wallet" label="Presupuesto" value={destination.price ?? "Sin precio"} />
+              {destination.price ? (
+                <Fact icon="wallet" label="Presupuesto" value={destination.price} />
+              ) : null}
               <Fact icon="pin" label="Ubicación" value={destination.location} />
-              <Fact
-                icon="star"
-                label="Calificación"
-                value={
-                  destination.rating === null || destination.rating === undefined
-                    ? "Sin calificación"
-                    : `${destination.rating} · ${destination.reviews ?? 0}`
-                }
-              />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
