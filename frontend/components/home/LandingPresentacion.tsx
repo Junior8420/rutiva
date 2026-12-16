@@ -32,8 +32,8 @@ export async function LandingPresentacion() {
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      {/* HERO: promesa + prueba + acción */}
-      <section className="relative flex min-h-[480px] flex-col items-start justify-center overflow-hidden rounded-3xl shadow-sm sm:min-h-[540px]">
+      {/* HERO: promesa + prueba + acción (panel de vidrio sobre foto real) */}
+      <section className="glow-amber relative flex min-h-[480px] flex-col items-start justify-center overflow-hidden rounded-3xl shadow-sm sm:min-h-[540px]">
         <Image
           src="/images/rutiva/playas.jpg"
           alt="Playa de Piura, Perú"
@@ -42,37 +42,41 @@ export async function LandingPresentacion() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/75 to-forest-deep/20" />
-        <div className="relative z-10 flex max-w-2xl flex-col gap-4 p-6 sm:p-10">
-          <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-amber-gold">
-            Turismo y rutas · Piura, Perú
-          </p>
-          <h1 className="font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
-            Descubre la Piura real,{" "}
-            <span className="text-amber-gold">donde el verano nunca termina</span>
-          </h1>
-          <p className="max-w-xl text-body-md text-on-primary-container">
-            Destinos reales con ubicación exacta, rutas armadas con transporte
-            y presupuesto, y una comunidad de viajeros — todo en un solo
-            lugar, gratis.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <Link
-              href="/auth?modo=registro"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-amber-vivid px-7 text-label-lg font-semibold text-forest-deep shadow-lg transition hover:opacity-90"
-            >
-              Crear mi cuenta gratis
-            </Link>
-            <Link
-              href="#como-te-ayuda"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 text-label-lg font-semibold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              Ver cómo funciona
-            </Link>
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/55 to-transparent" />
+        <div className="relative z-10 max-w-2xl p-6 sm:p-10">
+          <div className="glass rounded-3xl p-6 sm:p-8">
+            <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-amber-gold">
+              Turismo y rutas · Piura, Perú
+            </p>
+            <h1 className="mt-3 font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
+              Descubre la Piura real,{" "}
+              <span className="text-amber-gold">
+                donde el verano nunca termina
+              </span>
+            </h1>
+            <p className="mt-4 max-w-xl text-body-md text-white/90">
+              Destinos reales con ubicación exacta, rutas armadas con
+              transporte y presupuesto, y una comunidad de viajeros — todo en
+              un solo lugar, gratis.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                href="/auth?modo=registro"
+                className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-amber-vivid px-7 text-label-lg font-semibold text-forest-deep shadow-lg transition hover:scale-[1.02] hover:opacity-90"
+              >
+                Crear mi cuenta gratis
+              </Link>
+              <Link
+                href="#como-te-ayuda"
+                className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 text-label-lg font-semibold text-white backdrop-blur transition hover:scale-[1.02] hover:bg-white/20"
+              >
+                Ver cómo funciona
+              </Link>
+            </div>
+            <p className="mt-3 text-label-sm text-white/80">
+              Gratis · Sin tarjeta · Datos reales de Piura, no inventados
+            </p>
           </div>
-          <p className="mt-1 text-label-sm text-on-primary-container/90">
-            Gratis · Sin tarjeta · Datos reales de Piura, no inventados
-          </p>
         </div>
       </section>
 
@@ -232,7 +236,7 @@ export async function LandingPresentacion() {
         </div>
       </section>
 
-      {/* Cómo ayuda */}
+      {/* Cómo ayuda — BENTO GRID (celdas de distintos tamaños) */}
       <section
         id="como-te-ayuda"
         className="rounded-3xl border border-outline-variant/70 bg-white p-6 shadow-sm sm:p-8"
@@ -243,36 +247,60 @@ export async function LandingPresentacion() {
         <h2 className="mt-2 font-display text-3xl leading-snug text-on-surface">
           De la idea al recorrido, paso a paso
         </h2>
-        <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-6">
+          {/* Celda grande con foto: Descubre */}
+          <div className="reveal relative min-h-[280px] overflow-hidden rounded-3xl md:col-span-3 md:row-span-2">
+            <Image
+              src="/images/rutiva/playas.jpg"
+              alt="Playa de Piura"
+              fill
+              sizes="(min-width:768px) 50vw, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/40 to-transparent" />
+            <div className="relative z-10 flex h-full flex-col justify-end p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur">
+                <Icon name="compass" className="h-5 w-5" />
+              </span>
+              <span className="mt-3 font-display text-2xl text-white/70">
+                01
+              </span>
+              <h3 className="mt-1 font-display text-3xl text-white">
+                Descubre
+              </h3>
+              <p className="mt-1 max-w-xs text-body-sm leading-5 text-white/85">
+                Explora destinos reales con fotos, ubicación en el mapa y
+                detalles de cada lugar.
+              </p>
+            </div>
+          </div>
+          {/* Celdas complementarias */}
           {[
-            {
-              n: "01",
-              icon: "compass" as const,
-              title: "Descubre",
-              text: "Explora destinos reales con fotos, ubicación en el mapa y detalles de cada lugar.",
-            },
             {
               n: "02",
               icon: "route" as const,
               title: "Planifica",
               text: "Elige qué visitar y cómo moverte; Rutiva te arma la ruta con tiempo y presupuesto.",
+              span: "md:col-span-3",
             },
             {
               n: "03",
               icon: "heart" as const,
               title: "Guarda",
-              text: "Marca tus favoritos, guarda el plan y llévalo contigo el día del viaje.",
+              text: "Marca tus favoritos y lleva tu plan el día del viaje.",
+              span: "md:col-span-2",
             },
             {
               n: "04",
               icon: "camera" as const,
               title: "Comparte",
-              text: "Sube tus fotos al álbum, coleciona estampitas y deja tu reseña para otros viajeros.",
+              text: "Sube tus fotos, coleciona estampitas y deja tu reseña.",
+              span: "md:col-span-1",
             },
           ].map((step) => (
-            <li
+            <div
               key={step.n}
-              className="rounded-2xl border border-outline-variant/60 bg-surface-cream p-5"
+              className={`reveal rounded-3xl border border-outline-variant/60 bg-surface-cream p-5 transition hover:-translate-y-0.5 hover:shadow-md ${step.span}`}
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-tertiary-container text-forest-deep">
@@ -286,9 +314,9 @@ export async function LandingPresentacion() {
               <p className="mt-1 text-body-sm leading-5 text-on-surface-variant">
                 {step.text}
               </p>
-            </li>
+            </div>
           ))}
-        </ol>
+        </div>
         <div className="mt-8 flex flex-col items-start gap-3 rounded-2xl bg-forest-deep p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <p className="text-body-md font-semibold text-white">
             ¿Listo para tu próxima aventura en Piura?
