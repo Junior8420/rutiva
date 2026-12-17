@@ -133,6 +133,24 @@ body {
   pointer-events: none;
 }
 
+/* Parallax: capas que se mueven a distinta velocidad al hacer scroll
+   (Chrome moderno; en otros navegadores la imagen queda fija y elegante) */
+@supports (animation-timeline: view()) {
+  .parallax-layer img {
+    animation: parallax-move linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes parallax-move {
+    from {
+      transform: translateY(-7%) scale(1.14);
+    }
+    to {
+      transform: translateY(7%) scale(1.14);
+    }
+  }
+}
+
 /* Aparicion suave al hacer scroll (Chrome moderno; en otros navegadores
    el contenido simplemente ya es visible) */
 @supports (animation-timeline: view()) {

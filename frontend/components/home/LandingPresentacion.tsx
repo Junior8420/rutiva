@@ -32,50 +32,49 @@ export async function LandingPresentacion() {
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      {/* HERO: promesa + prueba + acción (panel de vidrio sobre foto real) */}
-      <section className="glow-amber relative flex min-h-[480px] flex-col items-start justify-center overflow-hidden rounded-3xl shadow-sm sm:min-h-[540px]">
-        <Image
-          src="/images/rutiva/playas.jpg"
-          alt="Playa de Piura, Perú"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/55 to-transparent" />
-        <div className="relative z-10 max-w-2xl p-6 sm:p-10">
-          <div className="glass rounded-3xl p-6 sm:p-8">
-            <p className="text-label-sm font-semibold uppercase tracking-[0.2em] text-amber-gold">
-              Turismo y rutas · Piura, Perú
-            </p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.1] text-white sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
-              Descubre la Piura real,{" "}
-              <span className="text-amber-gold">
-                donde el verano nunca termina
-              </span>
-            </h1>
-            <p className="mt-4 max-w-xl text-body-md text-white/90">
-              Destinos reales con ubicación exacta, rutas armadas con
-              transporte y presupuesto, y una comunidad de viajeros — todo en
-              un solo lugar, gratis.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link
-                href="/auth?modo=registro"
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-amber-vivid px-7 text-label-lg font-semibold text-forest-deep shadow-lg transition hover:scale-[1.02] hover:opacity-90"
-              >
-                Crear mi cuenta gratis
-              </Link>
-              <Link
-                href="#como-te-ayuda"
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 text-label-lg font-semibold text-white backdrop-blur transition hover:scale-[1.02] hover:bg-white/20"
-              >
-                Ver cómo funciona
-              </Link>
-            </div>
-            <p className="mt-3 text-label-sm text-white/80">
-              Gratis · Sin tarjeta · Datos reales de Piura, no inventados
-            </p>
+      {/* HERO cinematográfico estilo parallax: a sangre, texto sobre la
+          foto, capas que se mueven a distinta velocidad al hacer scroll */}
+      <section className="relative -mx-4 flex min-h-[560px] flex-col justify-end overflow-hidden sm:-mx-6 sm:min-h-[640px] lg:min-h-[680px]">
+        <div className="parallax-layer absolute inset-0">
+          <Image
+            src="/images/rutiva/playas.jpg"
+            alt="Playa de Piura, Perú"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-forest-deep/20" />
+        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 pb-14 sm:px-10 sm:pb-20">
+          <p className="text-label-sm font-semibold uppercase tracking-[0.35em] text-white/80">
+            Turismo y rutas · Piura, Perú
+          </p>
+          <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.02] text-white sm:text-6xl lg:text-7xl">
+            Descubre la Piura real
+          </h1>
+          <p className="mt-2 max-w-3xl font-display text-5xl italic leading-[1.05] text-amber-gold sm:text-6xl lg:text-7xl">
+            donde el verano nunca termina
+          </p>
+          <p className="mt-5 max-w-md text-body-md leading-6 text-white/85">
+            Un viaje por playas, desiertos y bosques secos con rutas listas,
+            transporte y presupuesto — todo con datos reales.
+          </p>
+          <div className="mt-7 flex items-center gap-4">
+            <Link
+              href="/auth?modo=registro"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-amber-gold px-7 text-label-lg font-semibold text-forest-deep shadow-lg transition hover:scale-[1.03] hover:opacity-95"
+            >
+              Crear mi cuenta gratis
+              <Icon name="arrow-right" className="h-4 w-4 -rotate-45" />
+            </Link>
+            <Link
+              href="#como-te-ayuda"
+              aria-label="Ver cómo funciona"
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-white/50 text-white backdrop-blur transition hover:scale-[1.06] hover:bg-white/10"
+            >
+              <Icon name="arrow-down" className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -248,15 +247,17 @@ export async function LandingPresentacion() {
           De la idea al recorrido, paso a paso
         </h2>
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-6">
-          {/* Celda grande con foto: Descubre */}
+          {/* Celda grande con foto: Descubre (con parallax) */}
           <div className="reveal relative min-h-[280px] overflow-hidden rounded-3xl md:col-span-3 md:row-span-2">
-            <Image
-              src="/images/rutiva/playas.jpg"
-              alt="Playa de Piura"
-              fill
-              sizes="(min-width:768px) 50vw, 100vw"
-              className="object-cover"
-            />
+            <div className="parallax-layer absolute inset-0">
+              <Image
+                src="/images/rutiva/playas.jpg"
+                alt="Playa de Piura"
+                fill
+                sizes="(min-width:768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/40 to-transparent" />
             <div className="relative z-10 flex h-full flex-col justify-end p-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur">
